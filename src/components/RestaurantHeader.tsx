@@ -45,12 +45,8 @@ export const RestaurantHeader: React.FC = () => {
    * CURRENT TIME / OPEN STATUS
    * ============================================================
    *
-   * The restaurant currently operates:
-   *
    * Monday - Sunday
    * 11:00 AM - 11:00 PM
-   *
-   * This visual status is intentionally simple.
    */
 
   const [isOpen, setIsOpen] =
@@ -73,8 +69,8 @@ export const RestaurantHeader: React.FC = () => {
       setIsOpen(
         currentMinutes >=
           openingMinutes &&
-          currentMinutes <
-            closingMinutes
+        currentMinutes <
+          closingMinutes
       );
     };
 
@@ -97,6 +93,16 @@ export const RestaurantHeader: React.FC = () => {
    * ============================================================
    * SHARE MENU
    * ============================================================
+   *
+   * During local development:
+   *
+   * localhost -> computer Wi-Fi IP
+   *
+   * Current Vite LAN:
+   * http://10.22.206.105:5174/
+   *
+   * This allows the URL shared through WhatsApp to open
+   * on another device connected to the same network.
    */
 
   const showShareSuccess = () => {
@@ -108,19 +114,41 @@ export const RestaurantHeader: React.FC = () => {
   };
 
   const handleShare = async () => {
+    /*
+     * ==========================================================
+     * BUILD SHARE URL
+     * ==========================================================
+     */
+
+    const isLocalhost =
+      window.location.hostname ===
+        'localhost' ||
+      window.location.hostname ===
+        '127.0.0.1';
+
+    const hostname =
+      isLocalhost
+        ? '10.22.206.105'
+        : window.location.hostname;
+
+    const port =
+      window.location.port ||
+      '5174';
+
     const menuUrl =
-      window.location.href;
+      `${window.location.protocol}//${hostname}:${port}${window.location.pathname}${window.location.search}${window.location.hash}`;
 
     const shareData = {
       title: `${name} - Menu`,
-      text:
-        `${name} - ${tagline}`,
+      text: `${name} - ${tagline}`,
       url: menuUrl,
     };
 
     try {
       /*
-       * Native device share
+       * ========================================================
+       * NATIVE DEVICE SHARE
+       * ========================================================
        */
 
       if (
@@ -138,13 +166,16 @@ export const RestaurantHeader: React.FC = () => {
       }
 
       /*
-       * Clipboard API
+       * ========================================================
+       * CLIPBOARD API
+       * ========================================================
        */
 
       if (
         navigator.clipboard &&
         typeof navigator.clipboard
-          .writeText === 'function'
+          .writeText ===
+          'function'
       ) {
         await navigator.clipboard.writeText(
           menuUrl
@@ -156,7 +187,9 @@ export const RestaurantHeader: React.FC = () => {
       }
 
       /*
-       * Older-browser fallback
+       * ========================================================
+       * OLDER BROWSER FALLBACK
+       * ========================================================
        */
 
       const textArea =
@@ -194,9 +227,8 @@ export const RestaurantHeader: React.FC = () => {
       showShareSuccess();
     } catch (error) {
       /*
-       * Sharing can be cancelled by
-       * the user. Do not display an
-       * intrusive error.
+       * User cancelled sharing or sharing
+       * is unavailable.
        */
 
       console.log(
@@ -208,12 +240,10 @@ export const RestaurantHeader: React.FC = () => {
 
   /*
    * ============================================================
-   * PHONE
+   * PHONE NUMBERS
    * ============================================================
    *
-   * The configuration may contain
-   * one phone number or multiple
-   * comma-separated numbers.
+   * Supports one or multiple comma-separated numbers.
    */
 
   const phoneNumbers =
@@ -1016,6 +1046,7 @@ export const RestaurantHeader: React.FC = () => {
                   "
                   aria-label={`Call ${name} at ${number}`}
                 >
+
                   <Phone
                     className="
                       h-4
@@ -1029,6 +1060,7 @@ export const RestaurantHeader: React.FC = () => {
                       ? `Call ${index + 1}`
                       : 'Call Restaurant'}
                   </span>
+
                 </a>
               )
             )}

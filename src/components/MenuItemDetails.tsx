@@ -1,4 +1,8 @@
-import React, { useEffect, useRef } from 'react';
+import React, {
+  useEffect,
+  useRef,
+} from 'react';
+
 import {
   X,
   Sparkles,
@@ -39,20 +43,15 @@ export const MenuItemDetails: React.FC<
 
   const {
     currencySymbol,
+    currencyCode,
   } = RESTAURANT_INFO;
-
-  /*
-   * ============================================================
-   * DIALOG REFERENCE
-   * ============================================================
-   */
 
   const dialogRef =
     useRef<HTMLDivElement>(null);
 
   /*
    * ============================================================
-   * CLOSE WITH ESCAPE
+   * ESCAPE CLOSE
    * ============================================================
    */
 
@@ -81,7 +80,7 @@ export const MenuItemDetails: React.FC<
 
   /*
    * ============================================================
-   * PREVENT BACKGROUND SCROLL
+   * LOCK BACKGROUND SCROLL
    * ============================================================
    */
 
@@ -116,7 +115,7 @@ export const MenuItemDetails: React.FC<
 
   /*
    * ============================================================
-   * FOCUS MODAL
+   * FOCUS DIALOG
    * ============================================================
    */
 
@@ -183,6 +182,23 @@ export const MenuItemDetails: React.FC<
 
   /*
    * ============================================================
+   * BACKDROP CLICK
+   * ============================================================
+   */
+
+  const handleBackdropClick = (
+    event: React.MouseEvent<HTMLDivElement>
+  ) => {
+    if (
+      event.target ===
+      event.currentTarget
+    ) {
+      onClose();
+    }
+  };
+
+  /*
+   * ============================================================
    * UI
    * ============================================================
    */
@@ -196,12 +212,12 @@ export const MenuItemDetails: React.FC<
         flex
         items-end
         justify-center
-        bg-black/80
+        bg-black/75
         p-0
-        backdrop-blur-md
+        backdrop-blur-sm
+
         sm:items-center
         sm:p-4
-        md:p-6
       "
       role="dialog"
       aria-modal="true"
@@ -211,18 +227,13 @@ export const MenuItemDetails: React.FC<
           ? 'menu-item-description'
           : undefined
       }
-      onMouseDown={(event) => {
-        if (
-          event.target ===
-          event.currentTarget
-        ) {
-          onClose();
-        }
-      }}
+      onMouseDown={
+        handleBackdropClick
+      }
     >
 
       {/* ======================================================
-          PREMIUM MODAL
+          MAIN PANEL
           ====================================================== */}
 
       <div
@@ -231,30 +242,31 @@ export const MenuItemDetails: React.FC<
         className="
           relative
           flex
-          max-h-[94vh]
+          max-h-[92vh]
           w-full
           flex-col
           overflow-hidden
-          rounded-t-[2rem]
+          rounded-t-[1.5rem]
           border
           border-white/[0.09]
           bg-[#111111]
-          shadow-[0_30px_100px_rgba(0,0,0,0.65)]
+          shadow-[0_25px_80px_rgba(0,0,0,0.60)]
           outline-none
 
-          sm:max-w-2xl
-          sm:rounded-[2rem]
+          sm:max-w-xl
+          sm:rounded-[1.5rem]
 
-          lg:max-w-3xl
+          lg:max-w-2xl
         "
       >
 
-        {/* ====================================================
+        {/* ==================================================
             TOP ACCENT
-            ==================================================== */}
+            ================================================== */}
 
         <div
           className="
+            pointer-events-none
             absolute
             inset-x-0
             top-0
@@ -268,9 +280,9 @@ export const MenuItemDetails: React.FC<
           aria-hidden="true"
         />
 
-        {/* ====================================================
+        {/* ==================================================
             CLOSE BUTTON
-            ==================================================== */}
+            ================================================== */}
 
         <button
           type="button"
@@ -278,69 +290,60 @@ export const MenuItemDetails: React.FC<
           aria-label="Close food details"
           className="
             absolute
-            right-4
-            top-4
+            right-3
+            top-3
             z-40
             flex
-            h-11
-            w-11
+            h-10
+            w-10
             items-center
             justify-center
             rounded-full
             border
-            border-white/[0.12]
+            border-white/[0.14]
             bg-black/55
             text-zinc-300
-            shadow-xl
-            shadow-black/30
-            backdrop-blur-xl
-            transition-all
-            duration-200
-            hover:scale-105
-            hover:bg-black/80
+            backdrop-blur-md
+            transition
+            hover:bg-black/75
             hover:text-white
             active:scale-95
             focus:outline-none
             focus:ring-2
             focus:ring-brand-primary
-            focus:ring-offset-2
-            focus:ring-offset-[#111111]
           "
         >
           <X className="h-5 w-5" />
         </button>
 
-        {/* ====================================================
-            IMAGE HERO
-            ==================================================== */}
+        {/* ==================================================
+            FOOD IMAGE
+            ================================================== */}
 
         <div
           className="
             relative
-            h-[270px]
+            h-[235px]
             w-full
             shrink-0
             overflow-hidden
             bg-[#1b1b1b]
 
-            sm:h-[340px]
+            sm:h-[300px]
 
-            md:h-[380px]
+            md:h-[330px]
           "
         >
-
-          {/* Image */}
 
           {image ? (
             <img
               src={image}
               alt={name}
+              decoding="async"
               className={`
                 h-full
                 w-full
                 object-cover
-                transition-transform
-                duration-700
                 ${
                   isAvailable
                     ? ''
@@ -353,7 +356,7 @@ export const MenuItemDetails: React.FC<
             />
           ) : null}
 
-          {/* Image fallback */}
+          {/* IMAGE FALLBACK */}
 
           <div
             className={`
@@ -363,7 +366,11 @@ export const MenuItemDetails: React.FC<
               flex-col
               items-center
               justify-center
-              overflow-hidden
+              bg-gradient-to-br
+              from-[#252525]
+              via-[#181818]
+              to-[#101010]
+
               ${
                 image
                   ? 'hidden'
@@ -372,82 +379,44 @@ export const MenuItemDetails: React.FC<
             `}
             aria-hidden="true"
           >
-
-            {/* Decorative glow */}
-
             <div
               className="
-                absolute
-                h-48
-                w-48
-                rounded-full
-                bg-brand-primary/10
-                blur-3xl
-              "
-            />
-
-            <div
-              className="
-                relative
                 flex
-                h-20
-                w-20
+                h-16
+                w-16
                 items-center
                 justify-center
-                rounded-3xl
+                rounded-2xl
                 border
                 border-white/[0.08]
                 bg-white/[0.035]
                 text-zinc-600
-                shadow-2xl
               "
             >
               <UtensilsCrossed
                 className="
-                  h-9
-                  w-9
-                  stroke-[1.2]
+                  h-7
+                  w-7
+                  stroke-[1.3]
                 "
               />
             </div>
 
             <span
               className="
-                relative
-                mt-4
-                text-[9px]
+                mt-3
+                text-[8px]
                 font-black
                 uppercase
-                tracking-[0.2em]
-                text-zinc-600
+                tracking-[0.18em]
+                text-zinc-700
               "
             >
               Food image
             </span>
-
           </div>
 
-          {/* ==================================================
-              IMAGE TOP GRADIENT
-              ================================================== */}
-
-          <div
-            className="
-              pointer-events-none
-              absolute
-              inset-x-0
-              top-0
-              h-32
-              bg-gradient-to-b
-              from-black/50
-              to-transparent
-            "
-            aria-hidden="true"
-          />
-
-          {/* ==================================================
-              IMAGE BOTTOM GRADIENT
-              ================================================== */}
+          {/* BOTTOM IMAGE FADE */}
 
           <div
             className="
@@ -455,18 +424,16 @@ export const MenuItemDetails: React.FC<
               absolute
               inset-x-0
               bottom-0
-              h-48
+              h-28
               bg-gradient-to-t
               from-[#111111]
-              via-[#111111]/65
+              via-[#111111]/50
               to-transparent
             "
             aria-hidden="true"
           />
 
-          {/* ==================================================
-              HERO BADGES
-              ================================================== */}
+          {/* BADGES */}
 
           {(isPopular ||
             isNew ||
@@ -474,15 +441,13 @@ export const MenuItemDetails: React.FC<
             <div
               className="
                 absolute
-                left-4
-                top-4
+                left-3
+                top-3
                 z-20
                 flex
-                max-w-[calc(100%-5rem)]
+                max-w-[calc(100%-4.5rem)]
                 flex-wrap
-                gap-2
-                sm:left-5
-                sm:top-5
+                gap-1.5
               "
             >
 
@@ -491,26 +456,22 @@ export const MenuItemDetails: React.FC<
                   className="
                     inline-flex
                     items-center
-                    gap-1.5
+                    gap-1
                     rounded-full
-                    border
-                    border-amber-300/20
                     bg-amber-400
-                    px-3
-                    py-1.5
-                    text-[9px]
+                    px-2.5
+                    py-1
+                    text-[7px]
                     font-black
                     uppercase
-                    tracking-[0.12em]
+                    tracking-wide
                     text-black
-                    shadow-lg
-                    shadow-black/20
                   "
                 >
                   <Star
                     className="
-                      h-3.5
-                      w-3.5
+                      h-2.5
+                      w-2.5
                       fill-current
                     "
                   />
@@ -523,26 +484,22 @@ export const MenuItemDetails: React.FC<
                   className="
                     inline-flex
                     items-center
-                    gap-1.5
+                    gap-1
                     rounded-full
-                    border
-                    border-white/10
                     bg-brand-primary
-                    px-3
-                    py-1.5
-                    text-[9px]
+                    px-2.5
+                    py-1
+                    text-[7px]
                     font-black
                     uppercase
-                    tracking-[0.12em]
+                    tracking-wide
                     text-white
-                    shadow-lg
-                    shadow-black/20
                   "
                 >
                   <Sparkles
                     className="
-                      h-3.5
-                      w-3.5
+                      h-2.5
+                      w-2.5
                     "
                   />
                   New
@@ -553,19 +510,21 @@ export const MenuItemDetails: React.FC<
                 <span
                   className="
                     inline-flex
+                    max-w-[160px]
                     items-center
+                    truncate
                     rounded-full
                     border
                     border-white/[0.12]
                     bg-black/55
-                    px-3
-                    py-1.5
-                    text-[9px]
+                    px-2.5
+                    py-1
+                    text-[7px]
                     font-black
                     uppercase
-                    tracking-[0.12em]
+                    tracking-wide
                     text-white
-                    backdrop-blur-xl
+                    backdrop-blur-md
                   "
                 >
                   {badge}
@@ -577,9 +536,9 @@ export const MenuItemDetails: React.FC<
 
         </div>
 
-        {/* ====================================================
-            SCROLLABLE CONTENT
-            ==================================================== */}
+        {/* ==================================================
+            CONTENT
+            ================================================== */}
 
         <div
           className="
@@ -592,47 +551,45 @@ export const MenuItemDetails: React.FC<
 
           <div
             className="
-              px-5
-              pb-6
-              pt-1
+              px-4
+              pb-5
+              pt-4
 
-              sm:px-7
-              sm:pb-8
-
-              md:px-8
-              md:pb-9
+              sm:px-6
+              sm:pb-6
             "
           >
 
             {/* ==================================================
-                STATUS ROW
+                STATUS
                 ================================================== */}
 
             <div
               className="
-                mb-3
+                mb-2.5
                 flex
                 flex-wrap
                 items-center
-                gap-2
+                gap-1.5
               "
             >
 
-              {/* Veg / Non-Veg */}
+              {/* VEG / NON-VEG */}
 
               <span
                 className={`
                   inline-flex
                   items-center
-                  gap-2
+                  gap-1.5
                   rounded-full
                   border
-                  px-2.5
-                  py-1.5
-                  text-[9px]
+                  px-2
+                  py-1
+                  text-[7px]
                   font-black
                   uppercase
-                  tracking-[0.12em]
+                  tracking-[0.10em]
+
                   ${
                     isVeg
                       ? 'border-emerald-500/20 bg-emerald-500/10 text-emerald-400'
@@ -640,12 +597,11 @@ export const MenuItemDetails: React.FC<
                   }
                 `}
               >
-
                 {isVeg ? (
                   <Leaf
                     className="
-                      h-3
-                      w-3
+                      h-2.5
+                      w-2.5
                     "
                   />
                 ) : (
@@ -662,10 +618,9 @@ export const MenuItemDetails: React.FC<
                 {isVeg
                   ? 'Vegetarian'
                   : 'Non-Vegetarian'}
-
               </span>
 
-              {/* Availability */}
+              {/* AVAILABILITY */}
 
               {isAvailable ? (
                 <span
@@ -677,12 +632,12 @@ export const MenuItemDetails: React.FC<
                     border
                     border-emerald-500/15
                     bg-emerald-500/[0.06]
-                    px-2.5
-                    py-1.5
-                    text-[9px]
+                    px-2
+                    py-1
+                    text-[7px]
                     font-black
                     uppercase
-                    tracking-[0.12em]
+                    tracking-[0.10em]
                     text-emerald-400
                   "
                 >
@@ -706,44 +661,42 @@ export const MenuItemDetails: React.FC<
                     border
                     border-red-500/15
                     bg-red-500/[0.06]
-                    px-2.5
-                    py-1.5
-                    text-[9px]
+                    px-2
+                    py-1
+                    text-[7px]
                     font-black
                     uppercase
-                    tracking-[0.12em]
+                    tracking-[0.10em]
                     text-red-400
                   "
                 >
                   <CircleAlert
                     className="
-                      h-3
-                      w-3
+                      h-2.5
+                      w-2.5
                     "
                   />
-                  Currently unavailable
+                  Unavailable
                 </span>
               )}
 
             </div>
 
             {/* ==================================================
-                FOOD NAME
+                NAME
                 ================================================== */}
 
             <h2
               id="menu-item-title"
               className="
-                max-w-2xl
-                text-[1.75rem]
+                max-w-xl
+                text-[1.55rem]
                 font-black
-                leading-tight
+                leading-[1.12]
                 tracking-[-0.035em]
                 text-white
 
-                sm:text-3xl
-
-                md:text-[2.15rem]
+                sm:text-[1.8rem]
               "
             >
               {name}
@@ -753,304 +706,191 @@ export const MenuItemDetails: React.FC<
                 DESCRIPTION
                 ================================================== */}
 
-            {description ? (
-              <div
-                className="
-                  mt-4
-                  max-w-2xl
-                  rounded-2xl
-                  border
-                  border-white/[0.055]
-                  bg-white/[0.018]
-                  p-4
-
-                  sm:p-5
-                "
-              >
-
-                <p
-                  className="
-                    text-[13px]
-                    leading-6
-                    text-zinc-400
-
-                    sm:text-sm
-                    sm:leading-6
-                  "
-                  id="menu-item-description"
-                >
-                  {description}
-                </p>
-
-              </div>
-            ) : (
+            {description && (
               <p
+                id="menu-item-description"
                 className="
-                  mt-3
-                  text-xs
-                  italic
-                  text-zinc-600
+                  mt-2.5
+                  max-w-xl
+                  text-[12px]
+                  leading-5
+                  text-zinc-400
+
+                  sm:text-[13px]
+                  sm:leading-[21px]
                 "
               >
-                A delicious selection from
-                our menu.
+                {description}
               </p>
             )}
 
             {/* ==================================================
-                PRICE CARD
+                PRICE
                 ================================================== */}
 
             <div
               className="
-                mt-5
-                overflow-hidden
-                rounded-2xl
-                border
+                mt-4
+                flex
+                items-center
+                justify-between
+                gap-4
+                border-t
                 border-white/[0.07]
-                bg-gradient-to-br
-                from-white/[0.045]
-                to-white/[0.015]
+                pt-4
               "
             >
 
-              <div
-                className="
-                  flex
-                  items-center
-                  justify-between
-                  gap-4
-                  border-b
-                  border-white/[0.055]
-                  px-4
-                  py-3
-                "
-              >
+              <div className="min-w-0">
 
-                <span
+                <p
                   className="
-                    text-[9px]
+                    text-[7px]
                     font-black
                     uppercase
-                    tracking-[0.18em]
+                    tracking-[0.16em]
                     text-zinc-600
                   "
                 >
                   Price
-                </span>
+                  {currencyCode
+                    ? ` · ${currencyCode}`
+                    : ''}
+                </p>
 
-                <span
-                  className="
-                    text-[9px]
-                    font-bold
-                    uppercase
-                    tracking-wider
-                    text-zinc-700
-                  "
-                >
-                  {RESTAURANT_INFO.currencyCode}
-                </span>
-
-              </div>
-
-              <div
-                className="
-                  px-4
-                  py-4
-                "
-              >
-
-                {/* Special price label */}
+                {/* SPECIAL PRICE LABEL */}
 
                 {hasPriceLabel && (
-                  <div
+                  <p
                     className="
-                      flex
-                      items-center
-                      justify-between
-                      gap-4
+                      mt-1
+                      text-xl
+                      font-black
+                      tracking-tight
+                      text-white
                     "
                   >
-                    <span
-                      className="
-                        text-lg
-                        font-black
-                        text-white
-                        sm:text-xl
-                      "
-                    >
-                      {priceLabel}
-                    </span>
-                  </div>
+                    {priceLabel}
+                  </p>
                 )}
 
-                {/* Full / Half */}
+                {/* FULL / HALF */}
 
                 {!hasPriceLabel &&
                   hasFullHalfPrice && (
                     <div
                       className="
-                        grid
-                        grid-cols-2
-                        divide-x
-                        divide-white/[0.07]
+                        mt-1
+                        flex
+                        items-center
+                        gap-3
                       "
                     >
 
                       {fullPrice !==
                         undefined && (
-                        <div
-                          className="
-                            pr-4
-                          "
-                        >
-
-                          <p
+                        <div>
+                          <span
                             className="
-                              text-[9px]
+                              text-[7px]
                               font-black
                               uppercase
-                              tracking-[0.18em]
+                              tracking-wide
                               text-zinc-600
                             "
                           >
                             Full
-                          </p>
+                          </span>
 
                           <p
                             className="
-                              mt-1
-                              text-2xl
+                              text-xl
                               font-black
                               tracking-tight
                               text-white
-                              sm:text-3xl
                             "
                           >
                             {currencySymbol}
                             {fullPrice}
                           </p>
-
                         </div>
                       )}
 
+                      {fullPrice !==
+                        undefined &&
+                        halfPrice !==
+                          undefined && (
+                          <span
+                            className="
+                              h-8
+                              w-px
+                              bg-white/[0.08]
+                            "
+                          />
+                        )}
+
                       {halfPrice !==
                         undefined && (
-                        <div
-                          className="
-                            pl-4
-                          "
-                        >
-
-                          <p
+                        <div>
+                          <span
                             className="
-                              text-[9px]
+                              text-[7px]
                               font-black
                               uppercase
-                              tracking-[0.18em]
+                              tracking-wide
                               text-zinc-600
                             "
                           >
                             Half
-                          </p>
+                          </span>
 
                           <p
                             className="
-                              mt-1
-                              text-2xl
+                              text-xl
                               font-black
                               tracking-tight
                               text-white
-                              sm:text-3xl
                             "
                           >
                             {currencySymbol}
                             {halfPrice}
                           </p>
-
                         </div>
                       )}
 
                     </div>
                   )}
 
-                {/* Single price */}
+                {/* SINGLE PRICE */}
 
                 {!hasPriceLabel &&
                   !hasFullHalfPrice &&
                   hasSinglePrice && (
-                    <div
+                    <p
                       className="
-                        flex
-                        items-end
-                        justify-between
-                        gap-4
+                        mt-0.5
+                        text-2xl
+                        font-black
+                        tracking-[-0.03em]
+                        text-white
                       "
                     >
-
-                      <div>
-
-                        <p
-                          className="
-                            text-[9px]
-                            font-black
-                            uppercase
-                            tracking-[0.18em]
-                            text-zinc-600
-                          "
-                        >
-                          Price
-                        </p>
-
-                        <p
-                          className="
-                            mt-1
-                            text-3xl
-                            font-black
-                            tracking-[-0.04em]
-                            text-white
-                            sm:text-4xl
-                          "
-                        >
-                          {currencySymbol}
-                          {price}
-                        </p>
-
-                      </div>
-
-                      {isAvailable && (
-                        <span
-                          className="
-                            rounded-full
-                            border
-                            border-brand-primary/20
-                            bg-brand-primary/10
-                            px-3
-                            py-1.5
-                            text-[8px]
-                            font-black
-                            uppercase
-                            tracking-[0.14em]
-                            text-brand-primary
-                          "
-                        >
-                          Available
-                        </span>
-                      )}
-
-                    </div>
+                      {currencySymbol}
+                      {price}
+                    </p>
                   )}
 
-                {/* No price */}
+                {/* NO PRICE */}
 
                 {!hasPriceLabel &&
                   !hasFullHalfPrice &&
                   !hasSinglePrice && (
                     <p
                       className="
-                        text-sm
+                        mt-1
+                        text-xs
                         font-bold
-                        text-zinc-500
+                        text-zinc-600
                       "
                     >
                       Price unavailable
@@ -1058,6 +898,27 @@ export const MenuItemDetails: React.FC<
                   )}
 
               </div>
+
+              {/* AVAILABILITY INDICATOR */}
+
+              {isAvailable && (
+                <span
+                  className="
+                    shrink-0
+                    rounded-full
+                    bg-brand-primary/10
+                    px-2.5
+                    py-1.5
+                    text-[7px]
+                    font-black
+                    uppercase
+                    tracking-[0.12em]
+                    text-brand-primary
+                  "
+                >
+                  Ready to order
+                </span>
+              )}
 
             </div>
 
@@ -1071,15 +932,14 @@ export const MenuItemDetails: React.FC<
                   mt-4
                   flex
                   items-start
-                  gap-3
-                  rounded-2xl
+                  gap-2.5
+                  rounded-xl
                   border
                   border-red-500/10
-                  bg-red-500/[0.045]
-                  p-4
+                  bg-red-500/[0.04]
+                  p-3
                 "
               >
-
                 <CircleAlert
                   className="
                     mt-0.5
@@ -1091,10 +951,9 @@ export const MenuItemDetails: React.FC<
                 />
 
                 <div>
-
                   <p
                     className="
-                      text-xs
+                      text-[11px]
                       font-black
                       text-red-300
                     "
@@ -1104,9 +963,9 @@ export const MenuItemDetails: React.FC<
 
                   <p
                     className="
-                      mt-1
-                      text-[10px]
-                      leading-5
+                      mt-0.5
+                      text-[9px]
+                      leading-4
                       text-zinc-600
                     "
                   >
@@ -1114,44 +973,38 @@ export const MenuItemDetails: React.FC<
                     restaurant for current
                     availability.
                   </p>
-
                 </div>
-
               </div>
             )}
 
             {/* ==================================================
-                CLOSE ACTION
+                CLOSE
                 ================================================== */}
 
             <button
               type="button"
               onClick={onClose}
               className="
-                mt-6
+                mt-5
                 flex
-                h-12
+                h-11
                 w-full
                 items-center
                 justify-center
-                rounded-2xl
+                rounded-xl
                 border
                 border-white/[0.08]
-                bg-white/[0.045]
-                text-sm
+                bg-white/[0.035]
+                text-xs
                 font-black
-                text-zinc-200
-                transition-all
-                duration-200
-                hover:border-white/[0.13]
-                hover:bg-white/[0.075]
+                text-zinc-300
+                transition
+                hover:bg-white/[0.06]
                 hover:text-white
                 active:scale-[0.99]
                 focus:outline-none
                 focus:ring-2
                 focus:ring-brand-primary
-                focus:ring-offset-2
-                focus:ring-offset-[#111111]
               "
             >
               Close

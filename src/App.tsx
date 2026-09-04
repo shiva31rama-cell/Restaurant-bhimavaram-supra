@@ -22,21 +22,15 @@ import type { MenuItemData } from './data/menu';
  * ============================================================
  * LAZY-LOADED FOOD DETAILS
  * ============================================================
- *
- * The details modal is loaded only when the customer opens
- * a food item.
- *
- * This keeps the initial menu bundle smaller.
  */
 
 const MenuItemDetails = lazy(
   () =>
-    import(
-      './components/MenuItemDetails'
-    ).then((module) => ({
-      default:
-        module.MenuItemDetails,
-    }))
+    import('./components/MenuItemDetails').then(
+      (module) => ({
+        default: module.MenuItemDetails,
+      })
+    )
 );
 
 /*
@@ -57,20 +51,10 @@ export type MenuFilter =
  */
 
 function App() {
-
   /*
    * ============================================================
    * SEARCH
    * ============================================================
-   *
-   * searchQuery:
-   * The value currently shown inside the search box.
-   *
-   * deferredSearchQuery:
-   * A deferred version used for filtering the menu.
-   *
-   * This keeps typing responsive when the menu contains a
-   * large number of dishes.
    */
 
   const [searchQuery, setSearchQuery] =
@@ -92,33 +76,18 @@ function App() {
    * ============================================================
    * SELECTED MENU ITEM
    * ============================================================
-   *
-   * null:
-   * No details modal is open.
-   *
-   * MenuItemData:
-   * Details modal is open for this dish.
    */
 
   const [selectedItem, setSelectedItem] =
-    useState<MenuItemData | null>(
-      null
-    );
+    useState<MenuItemData | null>(null);
 
   /*
    * ============================================================
    * RESTAURANT THEME
    * ============================================================
-   *
-   * Theme values are supplied from restaurant.ts.
-   *
-   * This allows the same menu application to be reused for
-   * different restaurants without hard-coding the primary
-   * colors throughout the components.
    */
 
   useEffect(() => {
-
     const root =
       document.documentElement;
 
@@ -136,20 +105,15 @@ function App() {
       '--color-primary-light',
       RESTAURANT_INFO.theme.light
     );
-
   }, []);
 
   /*
    * ============================================================
    * BROWSER SCROLL RESTORATION
    * ============================================================
-   *
-   * Let the browser restore scroll position naturally when the
-   * customer navigates back to the menu.
    */
 
   useEffect(() => {
-
     if (
       'scrollRestoration' in
       window.history
@@ -159,7 +123,6 @@ function App() {
     }
 
     return () => {
-
       if (
         'scrollRestoration' in
         window.history
@@ -167,9 +130,7 @@ function App() {
         window.history.scrollRestoration =
           'auto';
       }
-
     };
-
   }, []);
 
   /*
@@ -177,22 +138,30 @@ function App() {
    * FILTER MENU
    * ============================================================
    *
-   * Search works against:
+   * IMPORTANT:
    *
-   * - Food name
-   * - Description
-   * - Badge
+   * ALL:
+   *   Show every category and every item.
    *
-   * The original MENU_DATA is never modified.
+   * VEG:
+   *   Show ONLY categories where EVERY item
+   *   is vegetarian.
    *
-   * The deferred search value is used so the input itself
-   * remains responsive while the menu filtering work happens
-   * separately.
+   * NON-VEG:
+   *   Show ONLY categories where EVERY item
+   *   is non-vegetarian.
+   *
+   * MIXED CATEGORIES:
+   *   Hidden completely in Veg/Non-Veg mode.
+   *
+   * SEARCH:
+   *   Search is applied before the category purity check.
+   *
+   * ============================================================
    */
 
   const filteredCategories =
     useMemo(() => {
-
       const normalizedSearch =
         deferredSearchQuery
           .trim()
@@ -200,33 +169,21 @@ function App() {
 
       return MENU_DATA
         .map((category) => {
+          /*
+           * ----------------------------------------------------
+           * STEP 1 — SEARCH FILTER
+           * ----------------------------------------------------
+           */
 
-          const filteredItems =
+          const searchedItems =
             category.items.filter(
               (item) => {
-
-                /*
-                 * ==================================================
-                 * DIET FILTER
-                 * ==================================================
-                 */
-
-                const matchesDiet =
-                  menuFilter === 'all' ||
-                  (
-                    menuFilter === 'veg' &&
-                    item.isVeg
-                  ) ||
-                  (
-                    menuFilter === 'nonveg' &&
-                    !item.isVeg
-                  );
-
-                /*
-                 * ==================================================
-                 * SEARCHABLE TEXT
-                 * ==================================================
-                 */
+                if (
+                  normalizedSearch.length ===
+                  0
+                ) {
+                  return true;
+                }
 
                 const searchableText = [
                   item.name,
@@ -236,40 +193,87 @@ function App() {
                   .join(' ')
                   .toLowerCase();
 
-                /*
-                 * ==================================================
-                 * SEARCH MATCH
-                 * ==================================================
-                 */
-
-                const matchesSearch =
-                  normalizedSearch.length === 0 ||
-                  searchableText.includes(
-                    normalizedSearch
-                  );
-
-                return (
-                  matchesDiet &&
-                  matchesSearch
+                return searchableText.includes(
+                  normalizedSearch
                 );
               }
             );
 
+          /*
+           * ----------------------------------------------------
+           * STEP 2 — REMOVE EMPTY CATEGORIES
+           * ----------------------------------------------------
+           */
+
+          if (
+            searchedItems.length === 0
+          ) {
+            return null;
+          }
+
+          /*
+           * ----------------------------------------------------
+           * STEP 3 — VEG FILTER
+           * ----------------------------------------------------
+           *
+           * The category must contain ONLY
+           * vegetarian dishes.
+           */
+
+          if (menuFilter === 'veg') {
+            const categoryIsPureVeg =
+              searchedItems.every(
+                (item) =>
+                  item.isVeg === true
+              );
+
+            if (!categoryIsPureVeg) {
+              return null;
+            }
+          }
+
+          /*
+           * ----------------------------------------------------
+           * STEP 4 — NON-VEG FILTER
+           * ----------------------------------------------------
+           *
+           * The category must contain ONLY
+           * non-vegetarian dishes.
+           */
+
+          if (
+            menuFilter === 'nonveg'
+          ) {
+            const categoryIsPureNonVeg =
+              searchedItems.every(
+                (item) =>
+                  item.isVeg === false
+              );
+
+            if (!categoryIsPureNonVeg) {
+              return null;
+            }
+          }
+
+          /*
+           * ----------------------------------------------------
+           * STEP 5 — RETURN CATEGORY
+           * ----------------------------------------------------
+           */
+
           return {
             ...category,
-            items: filteredItems,
+            items: searchedItems,
           };
-
         })
-        /*
-         * Remove empty categories after
-         * filtering.
-         */
         .filter(
-          (category) =>
-            category.items.length > 0
+          (
+            category
+          ): category is NonNullable<
+            typeof category
+          > =>
+            category !== null
         );
-
     }, [
       deferredSearchQuery,
       menuFilter,
@@ -312,20 +316,16 @@ function App() {
    * ============================================================
    */
 
-  const clearFilters = useCallback(() => {
-
-    setSearchQuery('');
-    setMenuFilter('all');
-
-  }, []);
+  const clearFilters =
+    useCallback(() => {
+      setSearchQuery('');
+      setMenuFilter('all');
+    }, []);
 
   /*
    * ============================================================
    * SEARCH CHANGE
    * ============================================================
-   *
-   * Kept as a stable callback so CategoryNavigation can remain
-   * memoized.
    */
 
   const handleSearchChange =
@@ -340,8 +340,6 @@ function App() {
    * ============================================================
    * FILTER CHANGE
    * ============================================================
-   *
-   * Stable callback for CategoryNavigation.
    */
 
   const handleFilterChange =
@@ -356,8 +354,6 @@ function App() {
    * ============================================================
    * OPEN FOOD DETAILS
    * ============================================================
-   *
-   * Stable callback for MenuSection / MenuItem.
    */
 
   const handleItemClick =
@@ -383,14 +379,9 @@ function App() {
    * ============================================================
    * BODY SCROLL LOCK
    * ============================================================
-   *
-   * The modal component also protects background scrolling.
-   * This additional state-aware guard prevents a visible
-   * background scroll while the modal is being loaded.
    */
 
   useEffect(() => {
-
     if (!selectedItem) {
       return;
     }
@@ -402,12 +393,9 @@ function App() {
       'hidden';
 
     return () => {
-
       document.body.style.overflow =
         previousOverflow;
-
     };
-
   }, [selectedItem]);
 
   /*
@@ -426,7 +414,6 @@ function App() {
         selection:text-white
       "
     >
-
       {/* ======================================================
           AMBIENT BACKGROUND
           ====================================================== */}
@@ -441,7 +428,6 @@ function App() {
         "
         aria-hidden="true"
       >
-
         <div
           className="
             absolute
@@ -468,11 +454,10 @@ function App() {
             blur-[120px]
           "
         />
-
       </div>
 
       {/* ======================================================
-          MAIN APPLICATION SURFACE
+          MAIN APPLICATION
           ====================================================== */}
 
       <div
@@ -492,7 +477,6 @@ function App() {
           xl:max-w-[1540px]
         "
       >
-
         {/* ====================================================
             RESTAURANT HEADER
             ==================================================== */}
@@ -531,19 +515,15 @@ function App() {
             bg-[#0d0d0d]
           "
         >
-
           {filteredCategories.length >
           0 ? (
-
             <div
               className="
                 animate-menu-enter
               "
             >
-
               {filteredCategories.map(
                 (category) => (
-
                   <MenuSection
                     key={category.id}
                     category={category}
@@ -551,17 +531,15 @@ function App() {
                       handleItemClick
                     }
                   />
-
                 )
               )}
-
             </div>
-
           ) : (
-
-            /* ==================================================
-               NO RESULTS
-               ================================================== */
+            /*
+             * ==================================================
+             * NO RESULTS
+             * ==================================================
+             */
 
             <section
               className="
@@ -575,7 +553,6 @@ function App() {
                 md:py-28
               "
             >
-
               <div
                 className="
                   mx-auto
@@ -586,9 +563,6 @@ function App() {
                   text-center
                 "
               >
-
-                {/* Search icon */}
-
                 <div
                   className="
                     mb-6
@@ -644,9 +618,10 @@ function App() {
                     text-zinc-500
                   "
                 >
-                  We couldn't find any dishes
-                  matching your search or
-                  selected food preference.
+                  We couldn't find any
+                  dishes matching your
+                  search or selected food
+                  preference.
                 </p>
 
                 <button
@@ -680,11 +655,8 @@ function App() {
                 >
                   Show All Dishes
                 </button>
-
               </div>
-
             </section>
-
           )}
 
           {/* ==================================================
@@ -694,7 +666,6 @@ function App() {
           {hasActiveFilter &&
             filteredCategories.length >
               0 && (
-
               <div
                 className="
                   border-t
@@ -707,7 +678,6 @@ function App() {
                   md:py-5
                 "
               >
-
                 <div
                   className="
                     mx-auto
@@ -726,13 +696,11 @@ function App() {
                     shadow-black/10
                   "
                 >
-
                   <div
                     className="
                       min-w-0
                     "
                   >
-
                     <p
                       className="
                         text-[10px]
@@ -755,7 +723,6 @@ function App() {
                       "
                     >
                       Showing{' '}
-
                       <span
                         className="
                           font-black
@@ -764,13 +731,11 @@ function App() {
                       >
                         {totalVisibleItems}
                       </span>{' '}
-
                       {totalVisibleItems ===
                       1
                         ? 'dish'
                         : 'dishes'}
                     </p>
-
                   </div>
 
                   <button
@@ -797,12 +762,9 @@ function App() {
                   >
                     Clear filters
                   </button>
-
                 </div>
-
               </div>
             )}
-
         </main>
 
         {/* ====================================================
@@ -810,7 +772,6 @@ function App() {
             ==================================================== */}
 
         <Footer />
-
       </div>
 
       {/* ======================================================
@@ -818,10 +779,8 @@ function App() {
           ====================================================== */}
 
       {selectedItem && (
-
         <Suspense
           fallback={
-
             <div
               className="
                 fixed
@@ -836,11 +795,8 @@ function App() {
               "
               role="status"
               aria-live="polite"
-              aria-label="
-                Loading food details
-              "
+              aria-label="Loading food details"
             >
-
               <div
                 className="
                   flex
@@ -858,7 +814,6 @@ function App() {
                   shadow-black/50
                 "
               >
-
                 <div
                   className="
                     h-9
@@ -876,7 +831,6 @@ function App() {
                     text-center
                   "
                 >
-
                   <p
                     className="
                       text-sm
@@ -897,28 +851,19 @@ function App() {
                   >
                     Preparing details...
                   </p>
-
                 </div>
-
               </div>
-
             </div>
           }
         >
-
           <MenuItemDetails
-            item={
-              selectedItem
-            }
+            item={selectedItem}
             onClose={
               handleCloseDetails
             }
           />
-
         </Suspense>
-
       )}
-
     </div>
   );
 }
