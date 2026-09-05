@@ -29,18 +29,13 @@ export const RestaurantHeader: React.FC = () => {
           </span>
         </div>
 
-        {/*
-         * The supplied Suprabhath artwork already contains the circular mark
-         * and wordmark. It is kept as one compact static asset so the browser
-         * does not need an additional 3D library or animation payload.
-         */}
         <div
-          className={`relative w-[min(86vw,340px)] sm:w-[min(72vw,410px)] motion-safe:animate-brand-logo-in ${
+          className={`relative w-[min(70vw,280px)] sm:w-[min(55vw,320px)] motion-safe:animate-brand-logo-in ${
             hasEntered ? '' : 'opacity-0'
           }`}
           style={{ perspective: '900px' }}
         >
-          <div className="relative overflow-hidden rounded-[1.35rem] border border-white/[0.07] bg-[#0b0b0b] shadow-[0_22px_65px_rgba(0,0,0,0.38)] [transform-style:preserve-3d]">
+          <div className="relative overflow-hidden rounded-[1.15rem] border border-white/[0.07] bg-[#0b0b0b] shadow-[0_18px_50px_rgba(0,0,0,0.32)] [transform-style:preserve-3d]">
             <img
               src={logo}
               alt={`${name} restaurant logo and wordmark`}
