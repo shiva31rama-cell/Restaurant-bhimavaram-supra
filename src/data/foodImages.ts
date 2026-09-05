@@ -1,42 +1,61 @@
 /*
  * Image registry for the digital menu.
  *
- * Category imagery is served from the repository itself. This keeps category
- * assets local to the Vite build and avoids routing image requests through
- * the Cloudflare Worker.
+ * Category imagery is imported from the repository itself. This keeps the
+ * category assets inside the Vite bundle and avoids routing image requests
+ * through the Cloudflare Worker.
  *
  * Food-item imagery can still use the existing static Unsplash URLs until
  * restaurant-owned item assets are added.
  */
 
+import breadsCategory from '../assets/categories/Screenshot 2026-09-05 111012.png';
+import chittiMutyaluRiceCategory from '../assets/categories/Screenshot 2026-09-05 111043.png';
+import dessertsCategory from '../assets/categories/Screenshot 2026-09-05 111116.png';
+import drinksCategory from '../assets/categories/Screenshot 2026-09-05 111147.png';
+import friedRiceNonVegCategory from '../assets/categories/Screenshot 2026-09-05 111228.png';
+import friedRiceVegCategory from '../assets/categories/Screenshot 2026-09-05 111255.png';
+import iceCreamsCategory from '../assets/categories/Screenshot 2026-09-05 111340.png';
+import mainCourseNonVegCategory from '../assets/categories/Screenshot 2026-09-05 111414.png';
+import mainCourseVegCategory from '../assets/categories/Screenshot 2026-09-05 111513.png';
+import mocktailsCategory from '../assets/categories/Screenshot 2026-09-05 111548.png';
+import nonVegSoupsCategory from '../assets/categories/Screenshot 2026-09-05 111628.png';
+import nonVegStartersTandooriCategory from '../assets/categories/Screenshot 2026-09-05 111931.png';
+import nonVegStartersCategory from '../assets/categories/Screenshot 2026-09-05 112015.png';
+import noodlesNonVegCategory from '../assets/categories/Screenshot 2026-09-05 112050.png';
+import noodlesVegCategory from '../assets/categories/Screenshot 2026-09-05 112133.png';
+import riceVarietiesNonVegCategory from '../assets/categories/Screenshot 2026-09-05 112244.png';
+import riceVarietiesVegCategory from '../assets/categories/Screenshot 2026-09-05 112359.png';
+import saladsCategory from '../assets/categories/Screenshot 2026-09-05 112510.png';
+import vegSoupsCategory from '../assets/categories/Screenshot 2026-09-05 112536.png';
+import vegStartersTandooriCategory from '../assets/categories/Screenshot 2026-09-05 112637.png';
+import vegStartersCategory from '../assets/categories/Screenshot 2026-09-05 112705.png';
+
 const image = (id: string, width = 900) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=76`;
 
-const categoryImage = (filename: string) =>
-  new URL(`../assets/categories/${filename}`, import.meta.url).href;
-
 const categoryImages = {
-  breads: categoryImage('Screenshot 2026-09-05 111012.png'),
-  'chitti-mutyalu-rice': categoryImage('Screenshot 2026-09-05 111043.png'),
-  desserts: categoryImage('Screenshot 2026-09-05 111116.png'),
-  drinks: categoryImage('Screenshot 2026-09-05 111147.png'),
-  'fried-rice-non-veg': categoryImage('Screenshot 2026-09-05 111228.png'),
-  'fried-rice-veg': categoryImage('Screenshot 2026-09-05 111255.png'),
-  'ice-creams': categoryImage('Screenshot 2026-09-05 111340.png'),
-  'main-course-non-veg': categoryImage('Screenshot 2026-09-05 111414.png'),
-  'main-course-veg': categoryImage('Screenshot 2026-09-05 111513.png'),
-  mocktails: categoryImage('Screenshot 2026-09-05 111548.png'),
-  'non-veg-soups': categoryImage('Screenshot 2026-09-05 111628.png'),
-  'non-veg-starters-tandoori': categoryImage('Screenshot 2026-09-05 111931.png'),
-  'non-veg-starters': categoryImage('Screenshot 2026-09-05 112015.png'),
-  'noodles-non-veg': categoryImage('Screenshot 2026-09-05 112050.png'),
-  'noodles-veg': categoryImage('Screenshot 2026-09-05 112133.png'),
-  'rice-varieties-non-veg': categoryImage('Screenshot 2026-09-05 112244.png'),
-  'rice-varieties-veg': categoryImage('Screenshot 2026-09-05 112359.png'),
-  salads: categoryImage('Screenshot 2026-09-05 112510.png'),
-  'veg-soups': categoryImage('Screenshot 2026-09-05 112536.png'),
-  'veg-starters-tandoori': categoryImage('Screenshot 2026-09-05 112637.png'),
-  'veg-starters': categoryImage('Screenshot 2026-09-05 112705.png'),
+  breads: breadsCategory,
+  'chitti-mutyalu-rice': chittiMutyaluRiceCategory,
+  desserts: dessertsCategory,
+  drinks: drinksCategory,
+  'fried-rice-non-veg': friedRiceNonVegCategory,
+  'fried-rice-veg': friedRiceVegCategory,
+  'ice-creams': iceCreamsCategory,
+  'main-course-non-veg': mainCourseNonVegCategory,
+  'main-course-veg': mainCourseVegCategory,
+  mocktails: mocktailsCategory,
+  'non-veg-soups': nonVegSoupsCategory,
+  'non-veg-starters-tandoori': nonVegStartersTandooriCategory,
+  'non-veg-starters': nonVegStartersCategory,
+  'noodles-non-veg': noodlesNonVegCategory,
+  'noodles-veg': noodlesVegCategory,
+  'rice-varieties-non-veg': riceVarietiesNonVegCategory,
+  'rice-varieties-veg': riceVarietiesVegCategory,
+  salads: saladsCategory,
+  'veg-soups': vegSoupsCategory,
+  'veg-starters-tandoori': vegStartersTandooriCategory,
+  'veg-starters': vegStartersCategory,
 } as const;
 
 const images = {
