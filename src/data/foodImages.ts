@@ -9,27 +9,27 @@
  * restaurant-owned item assets are added.
  */
 
-import breadsCategory from '../assets/categories/Screenshot 2026-09-05 111012.png';
-import chittiMutyaluRiceCategory from '../assets/categories/Screenshot 2026-09-05 111043.png';
-import dessertsCategory from '../assets/categories/Screenshot 2026-09-05 111116.png';
-import drinksCategory from '../assets/categories/Screenshot 2026-09-05 111147.png';
-import friedRiceNonVegCategory from '../assets/categories/Screenshot 2026-09-05 111228.png';
-import friedRiceVegCategory from '../assets/categories/Screenshot 2026-09-05 111255.png';
-import iceCreamsCategory from '../assets/categories/Screenshot 2026-09-05 111340.png';
-import mainCourseNonVegCategory from '../assets/categories/Screenshot 2026-09-05 111414.png';
-import mainCourseVegCategory from '../assets/categories/Screenshot 2026-09-05 111513.png';
-import mocktailsCategory from '../assets/categories/Screenshot 2026-09-05 111548.png';
-import nonVegSoupsCategory from '../assets/categories/Screenshot 2026-09-05 111628.png';
-import nonVegStartersTandooriCategory from '../assets/categories/Screenshot 2026-09-05 111547.png';
-import nonVegStartersCategory from '../assets/categories/Screenshot 2026-09-05 112015.png';
-import noodlesNonVegCategory from '../assets/categories/Screenshot 2026-09-05 111647.png';
-import noodlesVegCategory from '../assets/categories/Screenshot 2026-09-05 111716.png';
-import riceVarietiesNonVegCategory from '../assets/categories/Screenshot 2026-09-05 111746.png';
-import riceVarietiesVegCategory from '../assets/categories/Screenshot 2026-09-05 111815.png';
-import saladsCategory from '../assets/categories/Screenshot 2026-09-05 112510.png';
-import vegSoupsCategory from '../assets/categories/Screenshot 2026-09-05 112536.png';
-import vegStartersTandooriCategory from '../assets/categories/Screenshot 2026-09-05 112637.png';
-import vegStartersCategory from '../assets/categories/Screenshot 2026-09-05 112705.png';
+import breadsCategory from '../assets/categories/01 breads.webp';
+import chittiMutyaluRiceCategory from '../assets/categories/02 chitti-mutyalu-rice.webp';
+import dessertsCategory from '../assets/categories/03 desserts.webp';
+import drinksCategory from '../assets/categories/04 drinks.webp';
+import friedRiceNonVegCategory from '../assets/categories/05 fried-rice-non-veg.webp';
+import friedRiceVegCategory from '../assets/categories/06 fried-rice-veg.webp';
+import iceCreamsCategory from '../assets/categories/07 ice-creams.webp';
+import mainCourseNonVegCategory from '../assets/categories/08 main-course-non-veg.webp';
+import mainCourseVegCategory from '../assets/categories/09 main-course-veg.webp';
+import mocktailsCategory from '../assets/categories/10 mocktails.webp';
+import nonVegSoupsCategory from '../assets/categories/11 non-veg-soups.webp';
+import nonVegStartersTandooriCategory from '../assets/categories/12 non-veg-starters-tandoori.webp';
+import nonVegStartersCategory from '../assets/categories/13 non-veg-starters.webp';
+import noodlesNonVegCategory from '../assets/categories/14 noodles-non-veg.webp';
+import noodlesVegCategory from '../assets/categories/15 noodles-veg.webp';
+import riceVarietiesNonVegCategory from '../assets/categories/16 rice-varieties-non-veg.webp';
+import riceVarietiesVegCategory from '../assets/categories/17 rice-varieties-veg.webp';
+import saladsCategory from '../assets/categories/18 salads.webp';
+import vegSoupsCategory from '../assets/categories/19 veg-soups.webp';
+import vegStartersTandooriCategory from '../assets/categories/20 veg-starters-tandoori.webp';
+import vegStartersCategory from '../assets/categories/21 veg-starters.webp';
 
 const image = (id: string, width = 900) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=76`;
