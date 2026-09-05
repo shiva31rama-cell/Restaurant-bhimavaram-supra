@@ -20,12 +20,12 @@ import mainCourseNonVegCategory from '../assets/categories/Screenshot 2026-09-05
 import mainCourseVegCategory from '../assets/categories/Screenshot 2026-09-05 111513.png';
 import mocktailsCategory from '../assets/categories/Screenshot 2026-09-05 111548.png';
 import nonVegSoupsCategory from '../assets/categories/Screenshot 2026-09-05 111628.png';
-import nonVegStartersTandooriCategory from '../assets/categories/Screenshot 2026-09-05 111931.png';
+import nonVegStartersTandooriCategory from '../assets/categories/Screenshot 2026-09-05 111547.png';
 import nonVegStartersCategory from '../assets/categories/Screenshot 2026-09-05 112015.png';
-import noodlesNonVegCategory from '../assets/categories/Screenshot 2026-09-05 112050.png';
-import noodlesVegCategory from '../assets/categories/Screenshot 2026-09-05 112133.png';
-import riceVarietiesNonVegCategory from '../assets/categories/Screenshot 2026-09-05 112244.png';
-import riceVarietiesVegCategory from '../assets/categories/Screenshot 2026-09-05 112359.png';
+import noodlesNonVegCategory from '../assets/categories/Screenshot 2026-09-05 111647.png';
+import noodlesVegCategory from '../assets/categories/Screenshot 2026-09-05 111716.png';
+import riceVarietiesNonVegCategory from '../assets/categories/Screenshot 2026-09-05 111746.png';
+import riceVarietiesVegCategory from '../assets/categories/Screenshot 2026-09-05 111815.png';
 import saladsCategory from '../assets/categories/Screenshot 2026-09-05 112510.png';
 import vegSoupsCategory from '../assets/categories/Screenshot 2026-09-05 112536.png';
 import vegStartersTandooriCategory from '../assets/categories/Screenshot 2026-09-05 112637.png';
