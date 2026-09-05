@@ -4,6 +4,9 @@ export interface RestaurantTheme {
   primary: string;
   hover: string;
   light: string;
+  accent: string;
+  pageBackground: string;
+  surface: string;
 }
 
 export interface RestaurantConfig {
@@ -41,6 +44,9 @@ export const RESTAURANT_INFO: RestaurantConfig = {
   theme: {
     primary: '#c62828',
     hover: '#9f1d1d',
-    light: '#fff1f1',
+    light: '#fff4f2',
+    accent: '#e0a24a',
+    pageBackground: '#0b0a08',
+    surface: '#14110f',
   },
 };
