@@ -13,10 +13,7 @@ export const RestaurantHeader: React.FC = () => {
 
   return (
     <header className="relative overflow-hidden border-b border-white/[0.07] bg-[var(--menu-bg)]">
-      <div
-        className="pointer-events-none absolute inset-0"
-        aria-hidden="true"
-      >
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <div className="absolute left-1/2 top-0 h-44 w-[70%] -translate-x-1/2 rounded-full bg-brand-accent/[0.045] blur-[80px]" />
         <div className="absolute left-1/2 top-16 h-36 w-[55%] -translate-x-1/2 rounded-full bg-brand-primary/[0.03] blur-[70px]" />
       </div>
@@ -29,9 +26,8 @@ export const RestaurantHeader: React.FC = () => {
           </span>
         </div>
 
-        {/* The supplied logo is a rectangular brand lockup. This lightweight
-            CSS crop shows only its circular emblem without creating another
-            image asset or sending anything through the Cloudflare Worker. */}
+        {/* Lightweight CSS crop of the supplied rectangular logo: only the
+            circular emblem is displayed, so no new image asset is required. */}
         <div
           className={`motion-safe:animate-brand-logo-in ${
             hasEntered ? '' : 'opacity-0'
@@ -42,8 +38,7 @@ export const RestaurantHeader: React.FC = () => {
             <img
               src={logo}
               alt={`${name} restaurant logo`}
-              className="absolute left-0 top-0 block h-auto w-[240px] max-w-none sm:w-[288px]"
-              style={{ transform: 'translateX(-71px)' }}
+              className="absolute left-[-71px] top-0 block h-auto w-[240px] max-w-none sm:left-[-85px] sm:w-[288px]"
               width={565}
               height={405}
               loading="eager"
