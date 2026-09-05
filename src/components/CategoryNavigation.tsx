@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Search, X, Leaf, Utensils } from 'lucide-react';
+import { Search, X, Leaf, Utensils, Menu as MenuIcon, ChevronRight, Check } from 'lucide-react';
 
 import type { MenuCategory } from '../data/menu';
 import type { MenuFilter } from '../App';
@@ -20,7 +20,9 @@ export const CategoryNavigation: React.FC<CategoryNavigationProps> = ({
   onFilterChange,
 }) => {
   const [activeId, setActiveId] = useState(categories[0]?.id ?? '');
-  const stripRef = useRef<HTMLDivElement>(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const desktopStripRef = useRef<HTMLDivElement>(null);
+  const mobileStripRef = useRef<HTMLDivElement>(null);
   const clickScrolling = useRef(false);
   const categoryIds = useMemo(() => categories.map((category) => category.id), [categories]);
 
@@ -29,243 +31,216 @@ export const CategoryNavigation: React.FC<CategoryNavigationProps> = ({
       setActiveId('');
       return;
     }
-
     if (!categories.some((category) => category.id === activeId)) {
       setActiveId(categories[0].id);
     }
   }, [categories, activeId]);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [mobileOpen]);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileOpen]);
+
   const centerActive = useCallback((id: string) => {
-    const container = stripRef.current;
-    const item = document.getElementById(`category-pill-${id}`);
-
-    if (!container || !item) return;
-
-    const offset =
-      item.offsetLeft -
-      container.clientWidth / 2 +
-      item.clientWidth / 2;
-
-    container.scrollTo({
-      left: Math.max(0, offset),
-      behavior: 'smooth',
+    const targets = [desktopStripRef.current, mobileStripRef.current].filter(Boolean) as HTMLDivElement[];
+    targets.forEach((container) => {
+      const item = container.querySelector<HTMLElement>(`[data-category-id="${id}"]`);
+      if (!item) return;
+      const offset = item.offsetLeft - container.clientWidth / 2 + item.clientWidth / 2;
+      container.scrollTo({ left: Math.max(0, offset), behavior: 'smooth' });
     });
   }, []);
 
-  const goToCategory = useCallback(
-    (id: string) => {
-      const section = document.getElementById(id);
-      if (!section) return;
-
-      clickScrolling.current = true;
-      setActiveId(id);
-      centerActive(id);
-
-      section.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start',
-      });
-
-      window.setTimeout(() => {
-        clickScrolling.current = false;
-      }, 900);
-    },
-    [centerActive]
-  );
+  const goToCategory = useCallback((id: string) => {
+    const section = document.getElementById(id);
+    if (!section) return;
+    clickScrolling.current = true;
+    setActiveId(id);
+    centerActive(id);
+    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setMobileOpen(false);
+    window.setTimeout(() => {
+      clickScrolling.current = false;
+    }, 850);
+  }, [centerActive]);
 
   useEffect(() => {
     if (!categoryIds.length) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (clickScrolling.current) return;
-
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort(
-            (a, b) =>
-              Math.abs(a.boundingClientRect.top) -
-              Math.abs(b.boundingClientRect.top)
-          );
-
-        const id = visible[0]?.target.id;
-
-        if (id) {
-          setActiveId(id);
-          centerActive(id);
-        }
-      },
-      {
-        root: null,
-        rootMargin: '-18% 0px -68% 0px',
-        threshold: 0,
+    const observer = new IntersectionObserver((entries) => {
+      if (clickScrolling.current) return;
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => Math.abs(a.boundingClientRect.top) - Math.abs(b.boundingClientRect.top));
+      const id = visible[0]?.target.id;
+      if (id) {
+        setActiveId(id);
+        centerActive(id);
       }
-    );
+    }, { rootMargin: '-12% 0px -72% 0px', threshold: 0 });
 
     categoryIds.forEach((id) => {
       const section = document.getElementById(id);
       if (section) observer.observe(section);
     });
-
     return () => observer.disconnect();
   }, [categoryIds, centerActive]);
 
-  const filterButton = (filter: MenuFilter) => {
-    const active = menuFilter === filter;
+  const clearSearch = useCallback(() => onSearchChange(''), [onSearchChange]);
+  const filters = ['all', 'veg', 'nonveg'] as MenuFilter[];
 
+  const filterLabel = (filter: MenuFilter) => filter === 'all' ? 'All' : filter === 'veg' ? 'Veg' : 'Non-Veg';
+
+  const filterButton = (filter: MenuFilter, compact = false) => {
+    const active = menuFilter === filter;
     return (
       <button
         key={filter}
         type="button"
         onClick={() => onFilterChange(filter)}
         aria-pressed={active}
-        className={`
-          flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-3
-          text-[10px] font-black transition-all duration-200
-          ${
-            active
-              ? 'bg-white text-zinc-950 shadow-sm'
-              : 'text-zinc-500 hover:bg-white/[0.06] hover:text-zinc-200'
-          }
-        `}
+        className={`flex shrink-0 items-center justify-center gap-1.5 rounded-xl font-black transition-all ${compact ? 'h-8 px-2.5 text-[9px]' : 'h-9 px-3 text-[10px]'} ${active ? (filter === 'veg' ? 'bg-emerald-500 text-white' : filter === 'nonveg' ? 'bg-red-500 text-white' : 'bg-white text-zinc-950') : 'border border-white/[0.06] bg-white/[0.025] text-zinc-500 hover:bg-white/[0.06] hover:text-zinc-200'}`}
       >
-        {filter === 'all' ? (
-          <Utensils className="h-3 w-3" />
-        ) : filter === 'veg' ? (
-          <Leaf className="h-3 w-3" />
-        ) : (
-          <span className="h-3 w-3 rounded-full border border-current" />
-        )}
-
-        {filter === 'all' ? 'All' : filter === 'veg' ? 'Veg' : 'Non-Veg'}
+        {filter === 'all' ? <Utensils className={compact ? 'h-3 w-3' : 'h-3.5 w-3.5'} /> : filter === 'veg' ? <Leaf className={compact ? 'h-3 w-3' : 'h-3.5 w-3.5'} /> : <span className={compact ? 'h-3 w-3 rounded-full border border-current' : 'h-3.5 w-3.5 rounded-full border border-current'} />}
+        {filterLabel(filter)}
       </button>
     );
   };
 
   return (
-    <div
-      className="
-        sticky top-2 z-50 mx-auto w-full px-2 sm:top-3 sm:px-4 md:px-6
-      "
-    >
-      <div
-        className="
-          mx-auto max-w-6xl overflow-hidden rounded-2xl
-          border border-white/[0.10] bg-[#111111]/95
-          shadow-[0_16px_45px_rgba(0,0,0,0.42)]
-          backdrop-blur-2xl
-          supports-[backdrop-filter]:bg-[#111111]/82
-        "
-      >
-        {/* Search + filters */}
-        <div className="flex items-center gap-2 p-2 sm:p-2.5">
-          <div className="relative min-w-0 flex-1">
-            <Search
-              className="
-                pointer-events-none absolute left-3 top-1/2 h-4 w-4
-                -translate-y-1/2 text-zinc-600
-              "
-              aria-hidden="true"
-            />
+    <>
+      {/* =====================================================
+          DESKTOP / TABLET
+          ===================================================== */}
+      <nav className="sticky top-0 z-40 hidden border-b border-white/[0.06] bg-[#090909]/92 backdrop-blur-xl md:block" aria-label="Menu navigation">
+        <div className="mx-auto max-w-6xl px-4 py-2.5 lg:px-6">
+          <div className="flex items-center gap-2">
+            <div className="relative min-w-0 flex-1">
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-600" aria-hidden="true" />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(event) => onSearchChange(event.target.value)}
+                placeholder="Search dishes"
+                aria-label="Search menu items"
+                className="h-10 w-full rounded-xl border border-white/[0.07] bg-white/[0.035] pl-10 pr-10 text-xs font-medium text-white outline-none placeholder:text-zinc-600 focus:border-brand-primary/50 focus:bg-white/[0.05]"
+              />
+              {searchQuery && <button type="button" onClick={clearSearch} aria-label="Clear search" className="absolute right-1.5 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-lg text-zinc-500 hover:bg-white/[0.08] hover:text-white"><X className="h-3.5 w-3.5" /></button>}
+            </div>
+            <div className="flex shrink-0 items-center gap-1 rounded-xl border border-white/[0.07] bg-white/[0.025] p-1" role="group" aria-label="Food type filter">
+              {filters.map((filter) => filterButton(filter, true))}
+            </div>
+          </div>
 
+          <div ref={desktopStripRef} className="no-scrollbar mt-2 flex min-h-[42px] w-full items-center gap-1.5 overflow-x-auto overscroll-x-contain border-t border-white/[0.045] pt-2 touch-pan-x scroll-smooth" role="tablist" aria-label="Menu categories">
+            {categories.map((category) => {
+              const active = activeId === category.id;
+              return (
+                <button
+                  key={category.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => goToCategory(category.id)}
+                  data-category-id={category.id}
+                  className={`relative shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 text-[9px] font-black tracking-wide transition-all ${active ? 'bg-brand-primary text-white shadow-sm shadow-brand-primary/20' : 'bg-white/[0.035] text-zinc-500 hover:bg-white/[0.07] hover:text-zinc-200'}`}
+                >
+                  {category.name}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </nav>
+
+      {/* =====================================================
+          MOBILE
+          ===================================================== */}
+      <nav className="sticky top-0 z-40 border-b border-white/[0.06] bg-[#090909]/94 px-3 py-2 backdrop-blur-xl md:hidden" aria-label="Mobile menu navigation">
+        <div className="flex items-center gap-2">
+          <div className="relative min-w-0 flex-1">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-600" aria-hidden="true" />
             <input
               type="search"
               value={searchQuery}
               onChange={(event) => onSearchChange(event.target.value)}
               placeholder="Search dishes"
               aria-label="Search menu items"
-              className="
-                h-10 w-full rounded-xl border border-white/[0.07]
-                bg-white/[0.035] pl-9 pr-9 text-xs font-medium text-white
-                outline-none placeholder:text-zinc-600
-                focus:border-brand-primary/50 focus:bg-white/[0.055]
-              "
+              className="h-9 w-full rounded-xl border border-white/[0.07] bg-white/[0.035] pl-8 pr-8 text-[10px] font-medium text-white outline-none placeholder:text-zinc-600 focus:border-brand-primary/50"
             />
-
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => onSearchChange('')}
-                aria-label="Clear search"
-                className="
-                  absolute right-1.5 top-1/2 flex h-7 w-7
-                  -translate-y-1/2 items-center justify-center rounded-lg
-                  text-zinc-500 hover:bg-white/[0.08] hover:text-white
-                "
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            )}
+            {searchQuery && <button type="button" onClick={clearSearch} aria-label="Clear search" className="absolute right-1.5 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md text-zinc-500 hover:text-white"><X className="h-3 w-3" /></button>}
           </div>
-
-          {/* Desktop filter controls */}
-          <div
-            className="
-              hidden shrink-0 items-center gap-1 rounded-xl
-              border border-white/[0.07] bg-white/[0.025] p-1 sm:flex
-            "
-          >
-            {(['all', 'veg', 'nonveg'] as MenuFilter[]).map(filterButton)}
-          </div>
+          <button type="button" onClick={() => setMobileOpen(true)} aria-expanded={mobileOpen} aria-label="Open menu categories" className="flex h-9 shrink-0 items-center gap-1.5 rounded-xl border border-white/[0.07] bg-white/[0.04] px-2.5 text-[8px] font-black uppercase tracking-wide text-zinc-300 active:scale-[0.98]">
+            <MenuIcon className="h-3.5 w-3.5 text-brand-primary" />
+            Categories
+          </button>
         </div>
 
-        {/* Mobile filter controls — always visible, no hidden category drawer */}
-        <div
-          className="
-            flex items-center gap-1.5 overflow-x-auto border-t
-            border-white/[0.05] px-2 py-1.5 sm:hidden no-scrollbar
-          "
-          aria-label="Food preference filters"
-        >
-          {(['all', 'veg', 'nonveg'] as MenuFilter[]).map(filterButton)}
+        <div className="mt-1.5 flex gap-1.5 overflow-x-auto no-scrollbar" aria-label="Mobile food filters">
+          {filters.map((filter) => filterButton(filter, true))}
         </div>
 
-        {/*
-         * CATEGORY STRIP
-         *
-         * This row is intentionally always rendered on mobile and desktop.
-         * It is horizontally scrollable instead of being hidden behind a
-         * collapsed drawer, so every category remains reachable on phones.
-         */}
-        <div
-          ref={stripRef}
-          className="
-            no-scrollbar flex min-h-[48px] w-full items-center gap-1.5
-            overflow-x-auto overscroll-x-contain border-t border-white/[0.05]
-            px-2 py-1.5 touch-pan-x scroll-smooth
-            sm:min-h-[50px] sm:px-2.5
-          "
-          role="tablist"
-          aria-label="Menu categories"
-        >
-          {categories.map((category) => {
-            const active = category.id === activeId;
+        <button type="button" onClick={() => activeId && goToCategory(activeId)} className="mt-1.5 flex w-full items-center justify-between rounded-lg border border-brand-primary/15 bg-brand-primary/[0.06] px-2.5 py-1.5 text-left">
+          <span className="flex min-w-0 items-center gap-1.5">
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand-primary" />
+            <span className="truncate text-[9px] font-black text-zinc-300">{categories.find((category) => category.id === activeId)?.name ?? 'Browse menu'}</span>
+          </span>
+          <ChevronRight className="h-3.5 w-3.5 shrink-0 text-brand-primary" />
+        </button>
+      </nav>
 
-            return (
-              <button
-                key={category.id}
-                id={`category-pill-${category.id}`}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => goToCategory(category.id)}
-                className={`
-                  shrink-0 whitespace-nowrap rounded-lg px-3 py-2
-                  text-[9px] font-black transition-all duration-200
-                  sm:px-3.5
-                  ${
-                    active
-                      ? 'bg-brand-primary text-white shadow-md shadow-brand-primary/15'
-                      : 'bg-white/[0.035] text-zinc-500 hover:bg-white/[0.07] hover:text-zinc-200'
-                  }
-                `}
-              >
-                {category.name}
-              </button>
-            );
-          })}
+      {/* Mobile vertical category menu */}
+      {mobileOpen && (
+        <div className="fixed inset-0 z-[100] md:hidden" role="dialog" aria-modal="true" aria-label="Menu categories">
+          <button type="button" onClick={() => setMobileOpen(false)} aria-label="Close categories" className="absolute inset-0 bg-black/75 backdrop-blur-[2px]" />
+          <aside className="absolute inset-y-0 left-0 flex w-[86%] max-w-[360px] flex-col border-r border-white/[0.08] bg-[#0d0d0d] shadow-2xl shadow-black/60">
+            <div className="flex shrink-0 items-center justify-between border-b border-white/[0.06] px-4 py-4">
+              <div>
+                <p className="text-[8px] font-black uppercase tracking-[0.22em] text-brand-primary">Suprabhath Menu</p>
+                <h2 className="mt-1 text-xl font-black tracking-tight text-white">Categories</h2>
+              </div>
+              <button type="button" onClick={() => setMobileOpen(false)} aria-label="Close categories" className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/[0.07] bg-white/[0.035] text-zinc-400 hover:text-white"><X className="h-4 w-4" /></button>
+            </div>
+            <div className="shrink-0 border-b border-white/[0.06] p-3">
+              <div className="grid grid-cols-3 gap-2">
+                {filters.map((filter) => filterButton(filter, false))}
+              </div>
+            </div>
+            <div className="min-h-0 flex-1 overflow-y-auto px-3 py-3">
+              <div className="mb-2 px-2 text-[8px] font-black uppercase tracking-[0.2em] text-zinc-600">Food categories</div>
+              <div className="space-y-1.5">
+                {categories.map((category, index) => {
+                  const active = category.id === activeId;
+                  return (
+                    <button
+                      key={category.id}
+                      type="button"
+                      onClick={() => goToCategory(category.id)}
+                      className={`flex w-full items-center gap-3 rounded-xl border px-3 py-3 text-left transition ${active ? 'border-brand-primary/30 bg-brand-primary/[0.10]' : 'border-white/[0.05] bg-white/[0.02] hover:bg-white/[0.04]'}`}
+                    >
+                      <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[9px] font-black ${active ? 'bg-brand-primary text-white' : 'bg-white/[0.05] text-zinc-600'}`}>{String(index + 1).padStart(2, '0')}</span>
+                      <span className={`min-w-0 flex-1 truncate text-[11px] font-bold ${active ? 'text-white' : 'text-zinc-400'}`}>{category.name}</span>
+                      {active ? <Check className="h-4 w-4 text-brand-primary" /> : <ChevronRight className="h-3.5 w-3.5 text-zinc-700" />}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </aside>
         </div>
-      </div>
-    </div>
+      )}
+    </>
   );
 };
