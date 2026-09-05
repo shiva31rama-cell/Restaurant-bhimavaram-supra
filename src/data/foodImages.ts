@@ -12,24 +12,24 @@
 import breadsCategory from '../assets/categories/Screenshot 2026-09-05 111012.png';
 import chittiMutyaluRiceCategory from '../assets/categories/Screenshot 2026-09-05 111043.png';
 import dessertsCategory from '../assets/categories/Screenshot 2026-09-05 111116.png';
-import drinksCategory from '../assets/categories/Screenshot 2026-09-05 111151.png';
-import friedRiceNonVegCategory from '../assets/categories/Screenshot 2026-09-05 111220.png';
-import friedRiceVegCategory from '../assets/categories/Screenshot 2026-09-05 111252.png';
-import iceCreamsCategory from '../assets/categories/Screenshot 2026-09-05 111321.png';
-import mainCourseNonVegCategory from '../assets/categories/Screenshot 2026-09-05 111350.png';
-import mainCourseVegCategory from '../assets/categories/Screenshot 2026-09-05 111419.png';
-import mocktailsCategory from '../assets/categories/Screenshot 2026-09-05 111449.png';
-import nonVegSoupsCategory from '../assets/categories/Screenshot 2026-09-05 111518.png';
-import nonVegStartersTandooriCategory from '../assets/categories/Screenshot 2026-09-05 111547.png';
-import nonVegStartersCategory from '../assets/categories/Screenshot 2026-09-05 111617.png';
-import noodlesNonVegCategory from '../assets/categories/Screenshot 2026-09-05 111647.png';
-import noodlesVegCategory from '../assets/categories/Screenshot 2026-09-05 111716.png';
-import riceVarietiesNonVegCategory from '../assets/categories/Screenshot 2026-09-05 111746.png';
-import riceVarietiesVegCategory from '../assets/categories/Screenshot 2026-09-05 111815.png';
-import saladsCategory from '../assets/categories/Screenshot 2026-09-05 111845.png';
-import vegSoupsCategory from '../assets/categories/Screenshot 2026-09-05 111914.png';
-import vegStartersTandooriCategory from '../assets/categories/Screenshot 2026-09-05 111944.png';
-import vegStartersCategory from '../assets/categories/Screenshot 2026-09-05 112014.png';
+import drinksCategory from '../assets/categories/Screenshot 2026-09-05 111147.png';
+import friedRiceNonVegCategory from '../assets/categories/Screenshot 2026-09-05 111228.png';
+import friedRiceVegCategory from '../assets/categories/Screenshot 2026-09-05 111255.png';
+import iceCreamsCategory from '../assets/categories/Screenshot 2026-09-05 111340.png';
+import mainCourseNonVegCategory from '../assets/categories/Screenshot 2026-09-05 111414.png';
+import mainCourseVegCategory from '../assets/categories/Screenshot 2026-09-05 111513.png';
+import mocktailsCategory from '../assets/categories/Screenshot 2026-09-05 111548.png';
+import nonVegSoupsCategory from '../assets/categories/Screenshot 2026-09-05 111617.png';
+import nonVegStartersTandooriCategory from '../assets/categories/Screenshot 2026-09-05 111647.png';
+import nonVegStartersCategory from '../assets/categories/Screenshot 2026-09-05 111716.png';
+import noodlesNonVegCategory from '../assets/categories/Screenshot 2026-09-05 111746.png';
+import noodlesVegCategory from '../assets/categories/Screenshot 2026-09-05 111815.png';
+import riceVarietiesNonVegCategory from '../assets/categories/Screenshot 2026-09-05 111845.png';
+import riceVarietiesVegCategory from '../assets/categories/Screenshot 2026-09-05 111914.png';
+import saladsCategory from '../assets/categories/Screenshot 2026-09-05 111944.png';
+import vegSoupsCategory from '../assets/categories/Screenshot 2026-09-05 112014.png';
+import vegStartersTandooriCategory from '../assets/categories/Screenshot 2026-09-05 112044.png';
+import vegStartersCategory from '../assets/categories/Screenshot 2026-09-05 112114.png';
 
 const image = (id: string, width = 900) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=76`;
@@ -106,8 +106,16 @@ export const CATEGORY_IMAGES: Record<string, string> = {
   mocktails: categoryImages.mocktails,
 };
 
+const normalizeCategoryKey = (categoryName: string) =>
+  categoryName
+    .trim()
+    .toLowerCase()
+    .replace(/[—–-]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
 export const getCategoryImage = (categoryName: string, fallback?: string) => {
-  const key = categoryName.trim().toLowerCase();
+  const key = normalizeCategoryKey(categoryName);
   return CATEGORY_IMAGES[key] ?? fallback ?? categoryImages.salads;
 };
 
