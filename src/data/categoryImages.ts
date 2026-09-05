@@ -1,24 +1,24 @@
 import breads from '../assets/categories/Screenshot 2026-09-05 111012.png';
 import chittiMutyaluRice from '../assets/categories/Screenshot 2026-09-05 111043.png';
 import desserts from '../assets/categories/Screenshot 2026-09-05 111116.png';
-import drinks from '../assets/categories/Screenshot 2026-09-05 111151.png';
-import friedRiceNonVeg from '../assets/categories/Screenshot 2026-09-05 111220.png';
-import friedRiceVeg from '../assets/categories/Screenshot 2026-09-05 111252.png';
-import iceCreams from '../assets/categories/Screenshot 2026-09-05 111321.png';
-import mainCourseNonVeg from '../assets/categories/Screenshot 2026-09-05 111350.png';
-import mainCourseVeg from '../assets/categories/Screenshot 2026-09-05 111419.png';
-import mocktails from '../assets/categories/Screenshot 2026-09-05 111449.png';
-import nonVegSoups from '../assets/categories/Screenshot 2026-09-05 111518.png';
-import nonVegStartersTandoori from '../assets/categories/Screenshot 2026-09-05 111547.png';
-import nonVegStarters from '../assets/categories/Screenshot 2026-09-05 111617.png';
-import noodlesNonVeg from '../assets/categories/Screenshot 2026-09-05 111647.png';
-import noodlesVeg from '../assets/categories/Screenshot 2026-09-05 111716.png';
-import riceVarietiesNonVeg from '../assets/categories/Screenshot 2026-09-05 111746.png';
-import riceVarietiesVeg from '../assets/categories/Screenshot 2026-09-05 111815.png';
-import salads from '../assets/categories/Screenshot 2026-09-05 111845.png';
-import vegSoups from '../assets/categories/Screenshot 2026-09-05 111914.png';
-import vegStartersTandoori from '../assets/categories/Screenshot 2026-09-05 111944.png';
-import vegStarters from '../assets/categories/Screenshot 2026-09-05 112014.png';
+import drinks from '../assets/categories/Screenshot 2026-09-05 111147.png';
+import friedRiceNonVeg from '../assets/categories/Screenshot 2026-09-05 111228.png';
+import friedRiceVeg from '../assets/categories/Screenshot 2026-09-05 111255.png';
+import iceCreams from '../assets/categories/Screenshot 2026-09-05 111340.png';
+import mainCourseNonVeg from '../assets/categories/Screenshot 2026-09-05 111414.png';
+import mainCourseVeg from '../assets/categories/Screenshot 2026-09-05 111513.png';
+import mocktails from '../assets/categories/Screenshot 2026-09-05 111548.png';
+import nonVegSoups from '../assets/categories/Screenshot 2026-09-05 111628.png';
+import nonVegStartersTandoori from '../assets/categories/Screenshot 2026-09-05 111931.png';
+import nonVegStarters from '../assets/categories/Screenshot 2026-09-05 112015.png';
+import noodlesNonVeg from '../assets/categories/Screenshot 2026-09-05 112050.png';
+import noodlesVeg from '../assets/categories/Screenshot 2026-09-05 112133.png';
+import riceVarietiesNonVeg from '../assets/categories/Screenshot 2026-09-05 112244.png';
+import riceVarietiesVeg from '../assets/categories/Screenshot 2026-09-05 112359.png';
+import salads from '../assets/categories/Screenshot 2026-09-05 112510.png';
+import vegSoups from '../assets/categories/Screenshot 2026-09-05 112536.png';
+import vegStartersTandoori from '../assets/categories/Screenshot 2026-09-05 112637.png';
+import vegStarters from '../assets/categories/Screenshot 2026-09-05 112705.png';
 
 export const categoryImages: Record<string, string> = {
   Breads: breads,
