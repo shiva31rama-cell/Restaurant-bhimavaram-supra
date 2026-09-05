@@ -26,19 +26,18 @@ export const RestaurantHeader: React.FC = () => {
           </span>
         </div>
 
-        {/* Compact circular emblem. The supplied Suprabhath mark is already cropped
-            to its artwork, so no fragile CSS cropping is needed. */}
+        {/* Compact circular emblem, sized for stronger brand visibility while remaining lightweight. */}
         <div
           className={`motion-safe:animate-brand-logo-in ${hasEntered ? '' : 'opacity-0'}`}
           style={{ perspective: '900px' }}
         >
-          <div className="relative h-10 w-10 overflow-hidden rounded-full border border-brand-accent/30 bg-slate-950 shadow-[0_6px_18px_rgba(2,132,199,0.16)] [transform-style:preserve-3d] sm:h-11 sm:w-11 md:h-12 md:w-12">
+          <div className="relative h-16 w-16 overflow-hidden rounded-full border border-brand-accent/30 bg-slate-950 shadow-[0_6px_18px_rgba(2,132,199,0.16)] [transform-style:preserve-3d] sm:h-[72px] sm:w-[72px] md:h-20 md:w-20">
             <img
               src={logo}
               alt={`${name} restaurant logo`}
               className="h-full w-full object-contain p-0.5"
-              width={48}
-              height={48}
+              width={80}
+              height={80}
               loading="eager"
               decoding="async"
             />
