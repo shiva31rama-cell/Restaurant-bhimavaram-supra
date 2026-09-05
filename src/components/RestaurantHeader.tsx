@@ -32,11 +32,11 @@ export const RestaurantHeader: React.FC = () => {
           className={`motion-safe:animate-brand-logo-in ${hasEntered ? '' : 'opacity-0'}`}
           style={{ perspective: '900px' }}
         >
-          <div className="relative h-11 w-11 overflow-hidden rounded-full border border-brand-accent/30 bg-[#0b0b0b] shadow-[0_6px_18px_rgba(0,0,0,0.25)] [transform-style:preserve-3d] sm:h-13 sm:w-13 md:h-14 md:w-14">
+          <div className="relative h-11 w-11 overflow-hidden rounded-full border border-brand-accent/30 bg-[#0b0b0b] shadow-[0_6px_18px_rgba(0,0,0,0.25)] [transform-style:preserve-3d] sm:h-12 sm:w-12 md:h-14 md:w-14">
             <img
               src={logo}
               alt={`${name} restaurant logo`}
-              className="absolute left-[-39px] top-0 block h-auto w-[132px] max-w-none sm:left-[-46px] sm:w-[156px] md:left-[-48px] md:w-[160px]"
+              className="absolute left-[-39px] top-0 block h-auto w-[132px] max-w-none sm:left-[-42px] sm:w-[144px] md:left-[-48px] md:w-[160px]"
               width={565}
               height={405}
               loading="eager"
