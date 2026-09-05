@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Suprabhath Restaurant logo</title>
+  <desc id="desc">A premium gold flame and leaf emblem with the word Suprabhath</desc>
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff0a6"/>
+      <stop offset="0.45" stop-color="#d8a83e"/>
+      <stop offset="1" stop-color="#8b641b"/>
+    </linearGradient>
+    <radialGradient id="bg" cx="50%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#2b2b2b"/>
+      <stop offset="1" stop-color="#111111"/>
+    </radialGradient>
+  </defs>
+  <circle cx="256" cy="256" r="246" fill="#090909" stroke="#7f2020" stroke-width="8"/>
+  <circle cx="256" cy="256" r="222" fill="url(#bg)" stroke="#d8a83e" stroke-opacity=".45" stroke-width="2"/>
+  <path d="M258 100c-12 40-49 62-49 102 0 27 18 47 47 47 35 0 59-25 59-57 0-22-14-48-35-69 4 25-8 40-22 49 3-27 0-50 0-72z" fill="url(#gold)"/>
+  <path d="M235 258c-19 10-33 28-33 48 0 31 24 55 54 55 34 0 57-24 57-55 0-13-5-27-13-39-5 24-21 39-43 39-12 0-21-8-22-20z" fill="#f1c65a" opacity=".92"/>
+  <path d="M170 235c-4-36 11-63 42-82-8 32 2 54 20 67-20 3-40 8-62 15z" fill="none" stroke="url(#gold)" stroke-width="7" stroke-linecap="round"/>
+  <path d="M171 218c-29 8-46 28-51 54 30 2 53-8 68-28-5-10-10-18-17-26z" fill="none" stroke="url(#gold)" stroke-width="6" stroke-linejoin="round"/>
+  <text x="256" y="394" text-anchor="middle" fill="#f2d27b" font-family="Georgia, 'Times New Roman', serif" font-size="45" font-weight="700" letter-spacing="2">SUPRABHATH</text>
+  <text x="256" y="425" text-anchor="middle" fill="#b89a55" font-family="Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="5">RESTAURANT</text>
+</svg>
