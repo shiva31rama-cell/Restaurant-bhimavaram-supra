@@ -1,14 +1,43 @@
 /*
- * Static-first food imagery.
+ * Image registry for the digital menu.
  *
- * Each URL is a direct browser request to a public image CDN. No image
- * processing or API call is routed through the Cloudflare Worker.
- * Replace these URLs with restaurant-owned WebP/AVIF assets later without
- * changing the UI or menu data model.
+ * Category imagery is served from the repository itself. This keeps category
+ * assets local to the Vite build and avoids routing image requests through
+ * the Cloudflare Worker.
+ *
+ * Food-item imagery can still use the existing static Unsplash URLs until
+ * restaurant-owned item assets are added.
  */
 
 const image = (id: string, width = 900) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=76`;
+
+const categoryImage = (filename: string) =>
+  new URL(`../assets/categories/${filename}`, import.meta.url).href;
+
+const categoryImages = {
+  breads: categoryImage('Screenshot 2026-09-05 111012.png'),
+  'chitti-mutyalu-rice': categoryImage('Screenshot 2026-09-05 111043.png'),
+  desserts: categoryImage('Screenshot 2026-09-05 111116.png'),
+  drinks: categoryImage('Screenshot 2026-09-05 111147.png'),
+  'fried-rice-non-veg': categoryImage('Screenshot 2026-09-05 111228.png'),
+  'fried-rice-veg': categoryImage('Screenshot 2026-09-05 111255.png'),
+  'ice-creams': categoryImage('Screenshot 2026-09-05 111340.png'),
+  'main-course-non-veg': categoryImage('Screenshot 2026-09-05 111414.png'),
+  'main-course-veg': categoryImage('Screenshot 2026-09-05 111513.png'),
+  mocktails: categoryImage('Screenshot 2026-09-05 111548.png'),
+  'non-veg-soups': categoryImage('Screenshot 2026-09-05 111628.png'),
+  'non-veg-starters-tandoori': categoryImage('Screenshot 2026-09-05 111931.png'),
+  'non-veg-starters': categoryImage('Screenshot 2026-09-05 112015.png'),
+  'noodles-non-veg': categoryImage('Screenshot 2026-09-05 112050.png'),
+  'noodles-veg': categoryImage('Screenshot 2026-09-05 112133.png'),
+  'rice-varieties-non-veg': categoryImage('Screenshot 2026-09-05 112244.png'),
+  'rice-varieties-veg': categoryImage('Screenshot 2026-09-05 112359.png'),
+  salads: categoryImage('Screenshot 2026-09-05 112510.png'),
+  'veg-soups': categoryImage('Screenshot 2026-09-05 112536.png'),
+  'veg-starters-tandoori': categoryImage('Screenshot 2026-09-05 112637.png'),
+  'veg-starters': categoryImage('Screenshot 2026-09-05 112705.png'),
+} as const;
 
 const images = {
   salad: image('photo-1546793665-c74683f339c1'),
@@ -35,32 +64,32 @@ const images = {
 } as const;
 
 export const CATEGORY_IMAGES: Record<string, string> = {
-  salads: images.salad,
-  'veg soups': images.soup,
-  'non veg soups': images.soup,
-  'veg starters': images.paneer,
-  'veg starters — tandoori': images.tandoori,
-  'non veg starters': images.chickenStarter,
-  'non veg starters — tandoori': images.tandoori,
-  breads: images.roti,
-  'main course veg': images.curry,
-  'main course non veg': images.chickenStarter,
-  'rice varieties veg': images.rice,
-  'rice varieties non veg': images.biryani,
-  'fried rice veg': images.friedRice,
-  'fried rice non veg': images.friedRice,
-  'noodles veg': images.noodles,
-  'noodles non veg': images.noodles,
-  'chitti mutyalu rice': images.rice,
-  desserts: images.dessert,
-  'ice creams': images.iceCream,
-  drinks: images.drinks,
-  mocktails: images.mocktail,
+  salads: categoryImages.salads,
+  'veg soups': categoryImages['veg-soups'],
+  'non veg soups': categoryImages['non-veg-soups'],
+  'veg starters': categoryImages['veg-starters'],
+  'veg starters — tandoori': categoryImages['veg-starters-tandoori'],
+  'non veg starters': categoryImages['non-veg-starters'],
+  'non veg starters — tandoori': categoryImages['non-veg-starters-tandoori'],
+  breads: categoryImages.breads,
+  'main course veg': categoryImages['main-course-veg'],
+  'main course non veg': categoryImages['main-course-non-veg'],
+  'rice varieties veg': categoryImages['rice-varieties-veg'],
+  'rice varieties non veg': categoryImages['rice-varieties-non-veg'],
+  'fried rice veg': categoryImages['fried-rice-veg'],
+  'fried rice non veg': categoryImages['fried-rice-non-veg'],
+  'noodles veg': categoryImages['noodles-veg'],
+  'noodles non veg': categoryImages['noodles-non-veg'],
+  'chitti mutyalu rice': categoryImages['chitti-mutyalu-rice'],
+  desserts: categoryImages.desserts,
+  'ice creams': categoryImages['ice-creams'],
+  drinks: categoryImages.drinks,
+  mocktails: categoryImages.mocktails,
 };
 
 export const getCategoryImage = (categoryName: string, fallback?: string) => {
   const key = categoryName.trim().toLowerCase();
-  return CATEGORY_IMAGES[key] ?? fallback ?? images.curry;
+  return CATEGORY_IMAGES[key] ?? fallback ?? categoryImages.salads;
 };
 
 export const getFoodImage = (
