@@ -1,18 +1,12 @@
 @import "tailwindcss";
 
-/* =========================================================
-   SUPRABHATH DIGITAL MENU
-   Global Design System
-   ========================================================= */
-
 :root {
-  --color-primary: #b45309;
-  --color-primary-hover: #92400e;
-  --color-primary-light: #fffbeb;
-
-  --menu-bg: #101010;
-  --menu-surface: #151515;
-  --menu-card: #181818;
+  --color-primary: #d12b2b;
+  --color-primary-hover: #a91f1f;
+  --color-primary-light: #fff1f1;
+  --menu-bg: #090909;
+  --menu-surface: #111111;
+  --menu-card: #151515;
   --menu-border: rgba(255, 255, 255, 0.07);
 }
 
@@ -22,28 +16,21 @@
   --color-brand-primary-light: var(--color-primary-light);
 }
 
-/* =========================================================
-   BASE
-   ========================================================= */
-
 html {
   scroll-behavior: smooth;
-  background: #090909;
+  background: var(--menu-bg);
+  scroll-padding-top: 90px;
 }
 
 body {
   margin: 0;
   min-width: 320px;
-  background: #090909;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 50% -10%, rgba(209, 43, 43, 0.055), transparent 34%),
+    var(--menu-bg);
   color: #f4f4f5;
-  font-family:
-    Inter,
-    ui-sans-serif,
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -57,18 +44,14 @@ button {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* =========================================================
-   SCROLLBAR
-   ========================================================= */
-
 * {
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
 }
 
 *::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 
 *::-webkit-scrollbar-track {
@@ -80,14 +63,6 @@ button {
   background: rgba(255, 255, 255, 0.12);
 }
 
-*::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.22);
-}
-
-/* =========================================================
-   HORIZONTAL CATEGORY SCROLLER
-   ========================================================= */
-
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -97,32 +72,14 @@ button {
   scrollbar-width: none;
 }
 
-/* =========================================================
-   MENU ANIMATIONS
-   ========================================================= */
-
 @keyframes menuEnter {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes menuItemEnter {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .animate-menu-enter {
@@ -133,99 +90,33 @@ button {
   animation: menuItemEnter 420ms ease-out both;
 }
 
-/* =========================================================
-   FOCUS ACCESSIBILITY
-   ========================================================= */
-
 :focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 3px;
 }
 
-/* =========================================================
-   MOBILE OPTIMIZATION
-   ========================================================= */
-
-@media (max-width: 640px) {
-  html {
-    scroll-padding-top: 150px;
-  }
-
-  body {
-    overflow-x: hidden;
-  }
-}
-
-/* =========================================================
-   REDUCED MOTION
-   ========================================================= */
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-/* ============================================================
-   PERFORMANCE OPTIMIZATION
-   ============================================================ */
-
-/*
- * Allow the browser to skip rendering work for content
- * that is outside the visible viewport.
- */
-
 .menu-performance-section {
   content-visibility: auto;
-  contain-intrinsic-size: auto 500px;
+  contain-intrinsic-size: auto 620px;
 }
-
-/*
- * Improve rendering isolation for individual menu cards.
- */
 
 .menu-performance-item {
   content-visibility: auto;
-  contain-intrinsic-size: auto 140px;
+  contain-intrinsic-size: auto 280px;
 }
 
-/*
- * Respect users who prefer reduced motion.
- */
+@media (max-width: 640px) {
+  html {
+    scroll-padding-top: 88px;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-/*
- * Avoid unnecessary horizontal overflow.
- */
-
-html,
-body {
-  overflow-x: hidden;
-}
-
-/*
- * Improve touch scrolling on mobile devices.
- */
-
-body {
-  -webkit-tap-highlight-color: transparent;
 }
