@@ -67,6 +67,7 @@ function App() {
         const matchingItems = category.items.filter((item) => {
           if (normalizedSearch.length > 0) {
             const searchableText = [
+              category.name,
               item.name,
               item.description ?? '',
               item.badge ?? '',
