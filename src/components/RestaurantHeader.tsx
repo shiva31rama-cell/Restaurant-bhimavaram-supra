@@ -17,11 +17,11 @@ export const RestaurantHeader: React.FC = () => {
         className="pointer-events-none absolute inset-0"
         aria-hidden="true"
       >
-        <div className="absolute left-1/2 top-0 h-56 w-[90%] -translate-x-1/2 rounded-full bg-brand-accent/[0.055] blur-[90px]" />
-        <div className="absolute left-1/2 top-20 h-48 w-[70%] -translate-x-1/2 rounded-full bg-brand-primary/[0.035] blur-[80px]" />
+        <div className="absolute left-1/2 top-0 h-44 w-[70%] -translate-x-1/2 rounded-full bg-brand-accent/[0.045] blur-[80px]" />
+        <div className="absolute left-1/2 top-16 h-36 w-[55%] -translate-x-1/2 rounded-full bg-brand-primary/[0.03] blur-[70px]" />
       </div>
 
-      <div className="relative mx-auto flex max-w-7xl flex-col items-center px-4 pb-6 pt-6 text-center sm:px-5 sm:pb-8 sm:pt-8 md:pb-9 md:pt-9">
+      <div className="relative mx-auto flex max-w-7xl flex-col items-center px-4 pb-5 pt-5 text-center sm:px-5 sm:pb-7 sm:pt-7 md:pb-8 md:pt-8">
         <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.025] px-3 py-1.5">
           <Sparkles className="h-3 w-3 text-brand-accent" />
           <span className="text-[8px] font-semibold uppercase tracking-[0.22em] text-zinc-500">
@@ -29,24 +29,28 @@ export const RestaurantHeader: React.FC = () => {
           </span>
         </div>
 
+        {/* The supplied logo is a rectangular brand lockup. This lightweight
+            CSS crop shows only its circular emblem without creating another
+            image asset or sending anything through the Cloudflare Worker. */}
         <div
-          className={`relative w-[min(70vw,280px)] sm:w-[min(55vw,320px)] motion-safe:animate-brand-logo-in ${
+          className={`motion-safe:animate-brand-logo-in ${
             hasEntered ? '' : 'opacity-0'
           }`}
           style={{ perspective: '900px' }}
         >
-          <div className="relative overflow-hidden rounded-[1.15rem] border border-white/[0.07] bg-[#0b0b0b] shadow-[0_18px_50px_rgba(0,0,0,0.32)] [transform-style:preserve-3d]">
+          <div className="relative h-20 w-20 overflow-hidden rounded-full border border-brand-accent/30 bg-[#0b0b0b] shadow-[0_10px_32px_rgba(0,0,0,0.3)] [transform-style:preserve-3d] sm:h-24 sm:w-24">
             <img
               src={logo}
-              alt={`${name} restaurant logo and wordmark`}
-              className="block h-auto w-full object-contain"
+              alt={`${name} restaurant logo`}
+              className="absolute left-0 top-0 block h-auto w-[240px] max-w-none sm:w-[288px]"
+              style={{ transform: 'translateX(-71px)' }}
               width={565}
               height={405}
               loading="eager"
               decoding="async"
             />
             <div
-              className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-white/[0.04] via-transparent to-brand-accent/[0.06]"
+              className="pointer-events-none absolute inset-0 rounded-full ring-1 ring-inset ring-white/[0.08]"
               aria-hidden="true"
             />
           </div>
@@ -57,12 +61,14 @@ export const RestaurantHeader: React.FC = () => {
             hasEntered ? '' : 'opacity-0'
           }`}
         >
-          <h1 className="sr-only">{name}</h1>
-          <p className="mt-3 text-xs font-semibold tracking-wide text-brand-accent sm:text-sm">
+          <h1 className="mt-3 text-2xl font-black tracking-[-0.04em] text-white sm:text-3xl">
+            {name}
+          </h1>
+          <p className="mt-1 text-[11px] font-semibold tracking-wide text-brand-accent sm:text-sm">
             {tagline}
           </p>
           {description && (
-            <p className="mx-auto mt-2 max-w-xl text-[11px] leading-5 text-zinc-500 sm:text-xs sm:leading-6">
+            <p className="mx-auto mt-2 max-w-xl text-[10px] leading-5 text-zinc-500 sm:text-xs sm:leading-6">
               {description}
             </p>
           )}
