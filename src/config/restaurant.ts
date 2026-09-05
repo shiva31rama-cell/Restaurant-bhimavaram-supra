@@ -1,4 +1,4 @@
-import logoAsset from '../assets/logo/logo.png';
+import logoAsset from '../assets/logo/suprabhath-logo.svg';
 
 export interface RestaurantTheme {
   primary: string;
