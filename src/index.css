@@ -38,56 +38,21 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-button,
-input {
-  font: inherit;
-}
+button, input { font: inherit; }
+button { -webkit-tap-highlight-color: transparent; }
 
-button {
-  -webkit-tap-highlight-color: transparent;
-}
-
-* {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
-}
-
-*::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
-}
-
+* { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.14) transparent; }
+*::-webkit-scrollbar { width: 7px; height: 7px; }
 *::-webkit-scrollbar-track { background: transparent; }
 *::-webkit-scrollbar-thumb { border-radius: 999px; background: rgba(255, 255, 255, 0.12); }
-
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-@keyframes menuEnter {
-  from { opacity: 0; transform: translateY(7px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes menuItemEnter {
-  from { opacity: 0; transform: translateY(7px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes brandReveal {
-  from { opacity: 0; transform: perspective(900px) rotateY(-18deg) translateY(8px) scale(.985); filter: blur(2px); }
-  to { opacity: 1; transform: perspective(900px) rotateY(0deg) translateY(0) scale(1); filter: blur(0); }
-}
-
-@keyframes brandLogoIn {
-  0% { opacity: 0; transform: perspective(900px) rotateY(-55deg) rotateX(8deg) scale(.88); }
-  55% { opacity: 1; transform: perspective(900px) rotateY(8deg) rotateX(0deg) scale(1.02); }
-  100% { opacity: 1; transform: perspective(900px) rotateY(0deg) rotateX(0deg) scale(1); }
-}
-
-@keyframes mobileDrawerIn {
-  from { opacity: 0; transform: translateX(-10px); }
-  to { opacity: 1; transform: translateX(0); }
-}
+@keyframes menuEnter { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes menuItemEnter { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes brandReveal { from { opacity: 0; transform: translateY(5px); filter: blur(1.5px); } to { opacity: 1; transform: translateY(0); filter: blur(0); } }
+@keyframes brandLogoIn { 0% { opacity: 0; transform: perspective(900px) rotateY(-58deg) rotateX(7deg) scale(.88); } 55% { opacity: 1; transform: perspective(900px) rotateY(8deg) rotateX(0) scale(1.02); } 100% { opacity: 1; transform: perspective(900px) rotateY(0) rotateX(0) scale(1); } }
+@keyframes mobileDrawerIn { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } }
 
 .animate-menu-enter { animation: menuEnter 260ms ease-out both; }
 .animate-menu-item { animation: menuItemEnter 260ms ease-out both; }
@@ -95,31 +60,11 @@ button {
 .animate-brand-logo-in { animation: brandLogoIn 240ms cubic-bezier(.22,.7,.26,1) both; transform-style: preserve-3d; }
 .animate-mobile-drawer { animation: mobileDrawerIn 160ms ease-out both; }
 
-:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 3px;
-}
-
-.menu-performance-section {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 620px;
-}
-
-.menu-performance-item {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 280px;
-}
-
-@media (max-width: 640px) {
-  html { scroll-padding-top: 92px; }
-}
-
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.menu-performance-section { content-visibility: auto; contain-intrinsic-size: auto 620px; }
+.menu-performance-item { content-visibility: auto; contain-intrinsic-size: auto 280px; }
+@media (max-width: 640px) { html { scroll-padding-top: 92px; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
