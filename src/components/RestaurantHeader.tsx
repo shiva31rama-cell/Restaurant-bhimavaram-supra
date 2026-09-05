@@ -14,31 +14,29 @@ export const RestaurantHeader: React.FC = () => {
   return (
     <header className="relative overflow-hidden border-b border-white/[0.07] bg-[var(--menu-bg)]">
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <div className="absolute left-1/2 top-0 h-44 w-[70%] -translate-x-1/2 rounded-full bg-brand-accent/[0.045] blur-[80px]" />
-        <div className="absolute left-1/2 top-16 h-36 w-[55%] -translate-x-1/2 rounded-full bg-brand-primary/[0.03] blur-[70px]" />
+        <div className="absolute left-1/2 top-0 h-32 w-[60%] -translate-x-1/2 rounded-full bg-brand-accent/[0.045] blur-[70px]" />
+        <div className="absolute left-1/2 top-12 h-28 w-[45%] -translate-x-1/2 rounded-full bg-brand-primary/[0.03] blur-[60px]" />
       </div>
 
-      <div className="relative mx-auto flex max-w-7xl flex-col items-center px-4 pb-5 pt-5 text-center sm:px-5 sm:pb-7 sm:pt-7 md:pb-8 md:pt-8">
-        <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.025] px-3 py-1.5">
-          <Sparkles className="h-3 w-3 text-brand-accent" />
-          <span className="text-[8px] font-semibold uppercase tracking-[0.22em] text-zinc-500">
+      <div className="relative mx-auto flex max-w-7xl flex-col items-center px-4 pb-4 pt-4 text-center sm:px-5 sm:pb-5 sm:pt-5 md:pb-6 md:pt-6">
+        <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.025] px-2.5 py-1">
+          <Sparkles className="h-2.5 w-2.5 text-brand-accent" />
+          <span className="text-[7px] font-semibold uppercase tracking-[0.2em] text-zinc-500">
             Authentic Multi-Cuisine
           </span>
         </div>
 
-        {/* Small, lightweight CSS crop of the supplied logo. The crop keeps
-            only the circular emblem and avoids adding another image asset. */}
+        {/* Lightweight CSS crop of the supplied rectangular logo. Only the
+            circular emblem is displayed; no extra image asset is generated. */}
         <div
-          className={`motion-safe:animate-brand-logo-in ${
-            hasEntered ? '' : 'opacity-0'
-          }`}
+          className={`motion-safe:animate-brand-logo-in ${hasEntered ? '' : 'opacity-0'}`}
           style={{ perspective: '900px' }}
         >
-          <div className="relative h-14 w-14 overflow-hidden rounded-full border border-brand-accent/30 bg-[#0b0b0b] shadow-[0_8px_24px_rgba(0,0,0,0.28)] [transform-style:preserve-3d] sm:h-16 sm:w-16 md:h-[68px] md:w-[68px]">
+          <div className="relative h-11 w-11 overflow-hidden rounded-full border border-brand-accent/30 bg-[#0b0b0b] shadow-[0_6px_18px_rgba(0,0,0,0.25)] [transform-style:preserve-3d] sm:h-13 sm:w-13 md:h-14 md:w-14">
             <img
               src={logo}
               alt={`${name} restaurant logo`}
-              className="absolute left-[-50px] top-0 block h-auto w-[168px] max-w-none sm:left-[-57px] sm:w-[192px] md:left-[-60px] md:w-[202px]"
+              className="absolute left-[-39px] top-0 block h-auto w-[132px] max-w-none sm:left-[-46px] sm:w-[156px] md:left-[-48px] md:w-[160px]"
               width={565}
               height={405}
               loading="eager"
@@ -51,27 +49,22 @@ export const RestaurantHeader: React.FC = () => {
           </div>
         </div>
 
-        {/* Restaurant name intentionally sits immediately below the small
-            circular emblem for a compact QR-menu brand lockup. */}
-        <div
-          className={`motion-safe:animate-brand-reveal ${
-            hasEntered ? '' : 'opacity-0'
-          }`}
-        >
-          <h1 className="mt-2 text-[22px] font-black tracking-[-0.045em] text-white sm:text-2xl md:text-3xl">
+        {/* Compact brand lockup: restaurant name directly below the emblem. */}
+        <div className={`motion-safe:animate-brand-reveal ${hasEntered ? '' : 'opacity-0'}`}>
+          <h1 className="mt-1.5 text-[19px] font-black uppercase tracking-[-0.035em] text-white sm:text-[21px] md:text-2xl">
             {name}
           </h1>
-          <p className="mt-0.5 text-[10px] font-semibold tracking-wide text-brand-accent sm:text-xs md:text-sm">
+          <p className="mt-0.5 text-[9px] font-semibold tracking-wide text-brand-accent sm:text-[10px] md:text-xs">
             {tagline}
           </p>
           {description && (
-            <p className="mx-auto mt-2 max-w-xl text-[10px] leading-5 text-zinc-500 sm:text-xs sm:leading-6">
+            <p className="mx-auto mt-1.5 max-w-xl text-[9px] leading-4 text-zinc-500 sm:text-[10px] sm:leading-5">
               {description}
             </p>
           )}
         </div>
 
-        <div className="mt-3 flex items-center gap-2 text-[8px] font-semibold uppercase tracking-[0.2em] text-zinc-600">
+        <div className="mt-2.5 flex items-center gap-1.5 text-[7px] font-semibold uppercase tracking-[0.18em] text-zinc-600">
           <span className="h-1.5 w-1.5 rounded-full bg-brand-primary" />
           <span>Digital Menu</span>
           <span className="text-zinc-800">•</span>
