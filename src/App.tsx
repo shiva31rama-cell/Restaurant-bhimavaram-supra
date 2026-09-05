@@ -27,10 +27,7 @@ const MenuItemDetails = lazy(
     )
 );
 
-export type MenuFilter =
-  | 'all'
-  | 'veg'
-  | 'nonveg';
+export type MenuFilter = 'all' | 'veg' | 'nonveg';
 
 function App() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -40,9 +37,14 @@ function App() {
 
   useEffect(() => {
     const root = document.documentElement;
-    root.style.setProperty('--color-primary', RESTAURANT_INFO.theme.primary);
-    root.style.setProperty('--color-primary-hover', RESTAURANT_INFO.theme.hover);
-    root.style.setProperty('--color-primary-light', RESTAURANT_INFO.theme.light);
+    const { theme } = RESTAURANT_INFO;
+
+    root.style.setProperty('--color-primary', theme.primary);
+    root.style.setProperty('--color-primary-hover', theme.hover);
+    root.style.setProperty('--color-primary-light', theme.light);
+    root.style.setProperty('--color-accent', theme.accent);
+    root.style.setProperty('--menu-bg', theme.pageBackground);
+    root.style.setProperty('--menu-surface', theme.surface);
   }, []);
 
   useEffect(() => {
@@ -57,11 +59,6 @@ function App() {
     };
   }, []);
 
-  /*
-   * Dietary filters are item-level filters. Keeping the category whenever it
-   * still contains matching dishes means Veg / Non-Veg navigation always has
-   * a real first section to jump to instead of hiding mixed categories.
-   */
   const filteredCategories = useMemo(() => {
     const normalizedSearch = deferredSearchQuery.trim().toLowerCase();
 
@@ -87,10 +84,7 @@ function App() {
 
         if (matchingItems.length === 0) return null;
 
-        return {
-          ...category,
-          items: matchingItems,
-        };
+        return { ...category, items: matchingItems };
       })
       .filter(
         (category): category is NonNullable<typeof category> =>
@@ -148,7 +142,7 @@ function App() {
         className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
         aria-hidden="true"
       >
-        <div className="absolute left-1/2 top-[-260px] h-[520px] w-[760px] -translate-x-1/2 rounded-full bg-brand-primary/[0.045] blur-[120px]" />
+        <div className="absolute left-1/2 top-[-260px] h-[520px] w-[760px] -translate-x-1/2 rounded-full bg-brand-accent/[0.05] blur-[120px]" />
         <div className="absolute bottom-[-300px] right-[-180px] h-[520px] w-[520px] rounded-full bg-brand-primary/[0.025] blur-[120px]" />
       </div>
 
