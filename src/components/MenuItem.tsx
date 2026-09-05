@@ -34,20 +34,21 @@ export const MenuItem: React.FC<MenuItemProps> = React.memo(({ item, categoryNam
   };
 
   return (
-    <article className={`group relative min-w-0 overflow-hidden rounded-2xl border bg-[#151515] transition duration-200 ${item.isAvailable ? 'border-white/[0.075] hover:-translate-y-0.5 hover:border-white/[0.13]' : 'border-white/[0.04] opacity-50'}`}>
+    <article className={`group relative min-w-0 overflow-hidden rounded-2xl border bg-[var(--menu-card)] transition duration-200 ${item.isAvailable ? 'border-white/[0.075] hover:-translate-y-0.5 hover:border-brand-accent/25' : 'border-white/[0.04] opacity-50'}`}>
       <button
         type="button"
         disabled={!item.isAvailable}
         onClick={() => onClick(item)}
         aria-label={`View details for ${item.name}`}
-        className="block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary/60"
+        className="block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent/70"
       >
-        <div className="relative aspect-[1.18/1] w-full overflow-hidden bg-[#1b1b1b]">
+        <div className="relative aspect-[1.18/1] w-full overflow-hidden bg-[#1b1814]">
           <img
             src={image}
             alt={item.name}
             loading="lazy"
             decoding="async"
+            sizes="(max-width: 639px) 46vw, (max-width: 1023px) 31vw, 30vw"
             className={`absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.035] ${item.isAvailable ? '' : 'grayscale'}`}
             onError={(event) => {
               event.currentTarget.style.display = 'none';
@@ -55,15 +56,18 @@ export const MenuItem: React.FC<MenuItemProps> = React.memo(({ item, categoryNam
               if (fallback instanceof HTMLElement) fallback.classList.remove('hidden');
             }}
           />
-          <div className="absolute inset-0 hidden items-center justify-center bg-gradient-to-br from-[#242424] via-[#191919] to-[#111111]" aria-hidden="true">
+          <div className="absolute inset-0 hidden items-center justify-center bg-gradient-to-br from-[#29231d] via-[#191713] to-[#11100d]" aria-hidden="true">
             <UtensilsCrossed className="h-7 w-7 text-zinc-700" />
           </div>
           <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/65 to-transparent" />
 
-          <span className={`absolute right-2.5 top-2.5 h-2 w-2 rounded-full border border-black/40 ${item.isAvailable ? item.isVeg ? 'bg-emerald-400' : 'bg-red-400' : 'bg-zinc-600'}`} aria-hidden="true" />
+          <span
+            className={`absolute right-2.5 top-2.5 h-2 w-2 rounded-full border border-black/40 ${item.isAvailable ? item.isVeg ? 'bg-emerald-400' : 'bg-red-400' : 'bg-zinc-600'}`}
+            aria-label={item.isVeg ? 'Vegetarian' : 'Non-Vegetarian'}
+          />
 
           {item.isPopular && (
-            <span className="absolute left-2.5 top-2 inline-flex items-center gap-1 rounded-full border border-white/10 bg-black/55 px-2 py-1 text-[7px] font-black uppercase tracking-wide text-amber-300 backdrop-blur-md">
+            <span className="absolute left-2.5 top-2 inline-flex items-center gap-1 rounded-full border border-brand-accent/20 bg-black/55 px-2 py-1 text-[7px] font-black uppercase tracking-wide text-brand-accent backdrop-blur-md">
               <Star className="h-2.5 w-2.5 fill-current" /> Popular
             </span>
           )}
@@ -76,9 +80,10 @@ export const MenuItem: React.FC<MenuItemProps> = React.memo(({ item, categoryNam
 
         <div className="p-3">
           <div className="mb-1.5 flex min-h-[14px] items-center gap-1.5">
-            <span className={`flex h-3.5 w-3.5 items-center justify-center rounded-[3px] border ${item.isVeg ? 'border-emerald-500/80' : 'border-red-500/80'}`} aria-label={item.isVeg ? 'Vegetarian' : 'Non-Vegetarian'}>
+            <span className={`flex h-3.5 w-3.5 items-center justify-center rounded-[3px] border ${item.isVeg ? 'border-emerald-500/80' : 'border-red-500/80'}`}>
               <span className={`h-1.5 w-1.5 rounded-full ${item.isVeg ? 'bg-emerald-500' : 'bg-red-500'}`} />
             </span>
+            <span className="sr-only">{item.isVeg ? 'Vegetarian' : 'Non-Vegetarian'}</span>
             {item.badge && <span className="max-w-[72%] truncate rounded-full bg-brand-primary/[0.09] px-1.5 py-0.5 text-[6px] font-black uppercase tracking-wide text-brand-primary">{item.badge}</span>}
           </div>
 
