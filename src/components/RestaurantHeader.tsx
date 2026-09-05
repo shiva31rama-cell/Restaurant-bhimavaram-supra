@@ -26,19 +26,19 @@ export const RestaurantHeader: React.FC = () => {
           </span>
         </div>
 
-        {/* The repository's compact logo.png is the circular emblem. Using the
-            dedicated asset avoids fragile CSS cropping of the full wordmark. */}
+        {/* Compact circular emblem. The supplied Suprabhath mark is already cropped
+            to its artwork, so no fragile CSS cropping is needed. */}
         <div
           className={`motion-safe:animate-brand-logo-in ${hasEntered ? '' : 'opacity-0'}`}
           style={{ perspective: '900px' }}
         >
-          <div className="relative h-12 w-12 overflow-hidden rounded-full border border-brand-accent/30 bg-slate-950 shadow-[0_8px_22px_rgba(2,132,199,0.18)] [transform-style:preserve-3d] sm:h-14 sm:w-14 md:h-16 md:w-16">
+          <div className="relative h-10 w-10 overflow-hidden rounded-full border border-brand-accent/30 bg-slate-950 shadow-[0_6px_18px_rgba(2,132,199,0.16)] [transform-style:preserve-3d] sm:h-11 sm:w-11 md:h-12 md:w-12">
             <img
               src={logo}
               alt={`${name} restaurant logo`}
               className="h-full w-full object-contain p-0.5"
-              width={128}
-              height={128}
+              width={48}
+              height={48}
               loading="eager"
               decoding="async"
             />
@@ -49,7 +49,6 @@ export const RestaurantHeader: React.FC = () => {
           </div>
         </div>
 
-        {/* Restaurant name is intentionally kept directly below the emblem. */}
         <div className={`motion-safe:animate-brand-reveal ${hasEntered ? '' : 'opacity-0'}`}>
           <h1 className="mt-2 text-[20px] font-black uppercase tracking-[-0.035em] text-white sm:text-[22px] md:text-2xl">
             {name}
