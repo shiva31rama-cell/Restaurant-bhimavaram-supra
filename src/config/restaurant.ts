@@ -1,4 +1,4 @@
-import logoAsset from '../assets/logo/Screenshot 2026-09-05 063640.png';
+import logoAsset from '../assets/logo/logo.png';
 
 export interface RestaurantTheme {
   primary: string;
@@ -42,11 +42,11 @@ export const RESTAURANT_INFO: RestaurantConfig = {
   currencyCode: 'INR',
   openingHours: 'Monday – Sunday: 11:00 AM – 11:00 PM',
   theme: {
-    primary: '#b42318',
-    hover: '#8f1d16',
-    light: '#fff4ef',
-    accent: '#d6aa63',
-    pageBackground: '#090806',
-    surface: '#11100d',
+    primary: '#38BDF8',
+    hover: '#0284C7',
+    light: '#E0F2FE',
+    accent: '#7DD3FC',
+    pageBackground: '#06131D',
+    surface: '#0B1B27',
   },
 };
