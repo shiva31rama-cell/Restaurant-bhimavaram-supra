@@ -1,523 +1,102 @@
 import React from 'react';
-import {
-  ChevronRight,
-  Sparkles,
-  Star,
-  UtensilsCrossed,
-} from 'lucide-react';
+import { ChevronRight, Sparkles, Star, UtensilsCrossed } from 'lucide-react';
 
 import type { MenuItemData } from '../data/menu';
 import { RESTAURANT_INFO } from '../config/restaurant';
+import { getFoodImage } from '../data/foodImages';
 
 interface MenuItemProps {
   item: MenuItemData;
+  categoryName?: string;
   onClick: (item: MenuItemData) => void;
 }
 
-const MenuItemComponent: React.FC<MenuItemProps> = ({
-  item,
-  onClick,
-}) => {
-  const {
-    name,
-    description,
-    price,
-    fullPrice,
-    halfPrice,
-    priceLabel,
-    image,
-    isVeg,
-    isPopular,
-    isNew,
-    badge,
-    isAvailable,
-  } = item;
-
+export const MenuItem: React.FC<MenuItemProps> = React.memo(({ item, categoryName = '', onClick }) => {
   const { currencySymbol } = RESTAURANT_INFO;
-
-  const hasFullHalfPrice =
-    fullPrice !== undefined ||
-    halfPrice !== undefined;
-
-  const hasSinglePrice =
-    price !== undefined;
-
-  const hasPriceLabel =
-    typeof priceLabel === 'string' &&
-    priceLabel.trim().length > 0;
-
-  /*
-   * ============================================================
-   * PRICE
-   * ============================================================
-   */
+  const image = getFoodImage(item.name, categoryName, item.image);
+  const hasFullHalfPrice = item.fullPrice !== undefined || item.halfPrice !== undefined;
+  const hasSinglePrice = item.price !== undefined;
+  const hasPriceLabel = typeof item.priceLabel === 'string' && item.priceLabel.trim().length > 0;
 
   const renderPrice = () => {
-    if (hasPriceLabel) {
-      return (
-        <span className="truncate text-[13px] font-extrabold text-white">
-          {priceLabel}
-        </span>
-      );
-    }
-
+    if (hasPriceLabel) return <span className="truncate text-xs font-extrabold text-white">{item.priceLabel}</span>;
     if (hasFullHalfPrice) {
       return (
-        <div className="flex flex-wrap items-center gap-1 text-[9px] font-bold leading-4 text-white">
-          {fullPrice !== undefined && (
-            <span>
-              Full {currencySymbol}
-              {fullPrice}
-            </span>
-          )}
-
-          {fullPrice !== undefined &&
-            halfPrice !== undefined && (
-              <span className="text-zinc-700">•</span>
-            )}
-
-          {halfPrice !== undefined && (
-            <span>
-              Half {currencySymbol}
-              {halfPrice}
-            </span>
-          )}
+        <div className="flex flex-wrap items-center gap-1 text-[10px] font-bold leading-4 text-white">
+          {item.fullPrice !== undefined && <span>Full {currencySymbol}{item.fullPrice}</span>}
+          {item.fullPrice !== undefined && item.halfPrice !== undefined && <span className="text-zinc-700">•</span>}
+          {item.halfPrice !== undefined && <span>Half {currencySymbol}{item.halfPrice}</span>}
         </div>
       );
     }
-
-    if (hasSinglePrice) {
-      return (
-        <span className="text-[15px] font-black tracking-tight text-white">
-          {currencySymbol}
-          {price}
-        </span>
-      );
-    }
-
-    return (
-      <span className="text-[9px] font-semibold text-zinc-600">
-        Price unavailable
-      </span>
-    );
+    if (hasSinglePrice) return <span className="text-sm font-black tracking-tight text-white">{currencySymbol}{item.price}</span>;
+    return <span className="text-[9px] font-semibold text-zinc-600">Price unavailable</span>;
   };
 
-  /*
-   * ============================================================
-   * CARD
-   * ============================================================
-   */
-
   return (
-    <article
-      className={`
-        group
-        relative
-        min-w-0
-        overflow-hidden
-        rounded-[15px]
-        border
-        bg-[#151515]
-        transition-transform
-        duration-150
-        ${ 
-          isAvailable
-            ? `
-              border-white/[0.075]
-              active:scale-[0.985]
-            `
-            : `
-              border-white/[0.04]
-              opacity-50
-            `
-        }
-      `}
-    >
+    <article className={`group relative min-w-0 overflow-hidden rounded-2xl border bg-[#151515] transition duration-200 ${item.isAvailable ? 'border-white/[0.075] hover:-translate-y-0.5 hover:border-white/[0.13]' : 'border-white/[0.04] opacity-50'}`}>
       <button
         type="button"
-        disabled={!isAvailable}
+        disabled={!item.isAvailable}
         onClick={() => onClick(item)}
-        aria-label={`View details for ${name}`}
-        className="
-          block
-          w-full
-          text-left
-          focus:outline-none
-          focus-visible:ring-2
-          focus-visible:ring-brand-primary/60
-        "
+        aria-label={`View details for ${item.name}`}
+        className="block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary/60"
       >
-        {/* ====================================================
-            IMAGE
-        ==================================================== */}
-
-        <div
-          className="
-            relative
-            aspect-[1.12/1]
-            w-full
-            overflow-hidden
-            bg-[#1d1d1d]
-          "
-        >
-          {image ? (
-            <img
-              src={image}
-              alt={name}
-              loading="lazy"
-              decoding="async"
-              className={`
-                absolute
-                inset-0
-                h-full
-                w-full
-                object-cover
-                transition-transform
-                duration-300
-                ${isAvailable ? 'group-active:scale-[1.025]' : 'grayscale'}
-              `}
-              onError={(event) => {
-                const target = event.currentTarget;
-
-                target.style.display = 'none';
-
-                const fallback =
-                  target.nextElementSibling;
-
-                if (fallback instanceof HTMLElement) {
-                  fallback.classList.remove('hidden');
-                }
-              }}
-            />
-          ) : null}
-
-          {/* Image fallback */}
-
-          <div
-            className={`
-              absolute
-              inset-0
-              flex
-              flex-col
-              items-center
-              justify-center
-              bg-gradient-to-br
-              from-[#242424]
-              via-[#191919]
-              to-[#111111]
-              ${image ? 'hidden' : ''}
-            `}
-            aria-hidden="true"
-          >
-            <div
-              className="
-                flex
-                h-10
-                w-10
-                items-center
-                justify-center
-                rounded-xl
-                border
-                border-white/[0.06]
-                bg-white/[0.025]
-              "
-            >
-              <UtensilsCrossed
-                className="
-                  h-[17px]
-                  w-[17px]
-                  text-zinc-700
-                "
-              />
-            </div>
-
-            <span
-              className="
-                mt-1.5
-                text-[6px]
-                font-bold
-                uppercase
-                tracking-[0.18em]
-                text-zinc-700
-              "
-            >
-              Food image
-            </span>
-          </div>
-
-          {/* ==================================================
-              AVAILABILITY DOT
-              ================================================== */}
-
-          <span
-            className={`
-              absolute
-              right-2
-              top-2
-              h-2
-              w-2
-              rounded-full
-              border
-              border-black/50
-              ${
-                isAvailable
-                  ? isVeg
-                    ? 'bg-emerald-400'
-                    : 'bg-red-400'
-                  : 'bg-zinc-600'
-              }
-            `}
-            aria-hidden="true"
+        <div className="relative aspect-[1.18/1] w-full overflow-hidden bg-[#1b1b1b]">
+          <img
+            src={image}
+            alt={item.name}
+            loading="lazy"
+            decoding="async"
+            className={`absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.035] ${item.isAvailable ? '' : 'grayscale'}`}
+            onError={(event) => {
+              event.currentTarget.style.display = 'none';
+              const fallback = event.currentTarget.nextElementSibling;
+              if (fallback instanceof HTMLElement) fallback.classList.remove('hidden');
+            }}
           />
+          <div className="absolute inset-0 hidden items-center justify-center bg-gradient-to-br from-[#242424] via-[#191919] to-[#111111]" aria-hidden="true">
+            <UtensilsCrossed className="h-7 w-7 text-zinc-700" />
+          </div>
+          <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/65 to-transparent" />
 
-          {/* ==================================================
-              POPULAR / NEW
-              ================================================== */}
+          <span className={`absolute right-2.5 top-2.5 h-2 w-2 rounded-full border border-black/40 ${item.isAvailable ? item.isVeg ? 'bg-emerald-400' : 'bg-red-400' : 'bg-zinc-600'}`} aria-hidden="true" />
 
-          {isPopular && (
-            <span
-              className="
-                absolute
-                left-2
-                top-2
-                inline-flex
-                items-center
-                gap-1
-                rounded-full
-                border
-                border-black/20
-                bg-black/65
-                px-1.5
-                py-1
-                text-[6px]
-                font-black
-                uppercase
-                tracking-wide
-                text-amber-300
-                backdrop-blur-sm
-              "
-            >
-              <Star
-                className="
-                  h-2
-                  w-2
-                  fill-current
-                "
-              />
-              Popular
+          {item.isPopular && (
+            <span className="absolute left-2.5 top-2 inline-flex items-center gap-1 rounded-full border border-white/10 bg-black/55 px-2 py-1 text-[7px] font-black uppercase tracking-wide text-amber-300 backdrop-blur-md">
+              <Star className="h-2.5 w-2.5 fill-current" /> Popular
             </span>
           )}
-
-          {!isPopular && isNew && (
-            <span
-              className="
-                absolute
-                left-2
-                top-2
-                inline-flex
-                items-center
-                gap-1
-                rounded-full
-                border
-                border-black/20
-                bg-black/65
-                px-1.5
-                py-1
-                text-[6px]
-                font-black
-                uppercase
-                tracking-wide
-                text-brand-primary
-                backdrop-blur-sm
-              "
-            >
-              <Sparkles
-                className="
-                  h-2
-                  w-2
-                "
-              />
-              New
+          {!item.isPopular && item.isNew && (
+            <span className="absolute left-2.5 top-2 inline-flex items-center gap-1 rounded-full border border-white/10 bg-black/55 px-2 py-1 text-[7px] font-black uppercase tracking-wide text-brand-primary backdrop-blur-md">
+              <Sparkles className="h-2.5 w-2.5" /> New
             </span>
           )}
         </div>
 
-        {/* ====================================================
-            CONTENT
-        ==================================================== */}
-
-        <div className="p-2.5">
-          {/* Veg indicator + badge */}
-
-          <div
-            className="
-              mb-1.5
-              flex
-              min-h-[13px]
-              items-center
-              gap-1.5
-            "
-          >
-            <span
-              className={`
-                flex
-                h-3.5
-                w-3.5
-                shrink-0
-                items-center
-                justify-center
-                rounded-[3px]
-                border
-                ${
-                  isVeg
-                    ? 'border-emerald-500/80'
-                    : 'border-red-500/80'
-                }
-              `}
-              aria-label={
-                isVeg
-                  ? 'Vegetarian'
-                  : 'Non-Vegetarian'
-              }
-            >
-              <span
-                className={`
-                  h-1.5
-                  w-1.5
-                  rounded-full
-                  ${
-                    isVeg
-                      ? 'bg-emerald-500'
-                      : 'bg-red-500'
-                  }
-                `}
-              />
+        <div className="p-3">
+          <div className="mb-1.5 flex min-h-[14px] items-center gap-1.5">
+            <span className={`flex h-3.5 w-3.5 items-center justify-center rounded-[3px] border ${item.isVeg ? 'border-emerald-500/80' : 'border-red-500/80'}`} aria-label={item.isVeg ? 'Vegetarian' : 'Non-Vegetarian'}>
+              <span className={`h-1.5 w-1.5 rounded-full ${item.isVeg ? 'bg-emerald-500' : 'bg-red-500'}`} />
             </span>
-
-            {badge && (
-              <span
-                className="
-                  max-w-[70%]
-                  truncate
-                  rounded-full
-                  bg-brand-primary/[0.09]
-                  px-1.5
-                  py-0.5
-                  text-[6px]
-                  font-black
-                  uppercase
-                  tracking-wide
-                  text-brand-primary
-                "
-              >
-                {badge}
-              </span>
-            )}
+            {item.badge && <span className="max-w-[72%] truncate rounded-full bg-brand-primary/[0.09] px-1.5 py-0.5 text-[6px] font-black uppercase tracking-wide text-brand-primary">{item.badge}</span>}
           </div>
 
-          {/* Dish name */}
+          <h3 className="line-clamp-2 min-h-[34px] text-[12px] font-extrabold leading-[17px] tracking-tight text-zinc-100 sm:text-[13px]">{item.name}</h3>
+          {item.description && <p className="mt-1 line-clamp-2 min-h-[24px] text-[8px] leading-[12px] text-zinc-500 sm:text-[9px]">{item.description}</p>}
 
-          <h3
-            className="
-              line-clamp-1
-              min-h-[18px]
-              text-[12px]
-              font-extrabold
-              leading-[18px]
-              tracking-tight
-              text-zinc-100
-            "
-          >
-            {name}
-          </h3>
-
-          {/* Description */}
-
-          {description && (
-            <p
-              className="
-                mt-0.5
-                line-clamp-2
-                min-h-[24px]
-                text-[8px]
-                leading-[12px]
-                text-zinc-500
-              "
-            >
-              {description}
-            </p>
-          )}
-
-          {/* ==================================================
-              PRICE + ACTION
-              ================================================== */}
-
-          <div
-            className="
-              mt-2.5
-              flex
-              min-h-[27px]
-              items-center
-              justify-between
-              gap-2
-            "
-          >
-            <div className="min-w-0">
-              {renderPrice()}
-            </div>
-
-            {isAvailable ? (
-              <span
-                className="
-                  flex
-                  h-7
-                  w-7
-                  shrink-0
-                  items-center
-                  justify-center
-                  rounded-lg
-                  border
-                  border-brand-primary/20
-                  bg-brand-primary/[0.10]
-                  text-brand-primary
-                  transition-all
-                  duration-150
-                  group-active:bg-brand-primary
-                  group-active:text-white
-                "
-                aria-hidden="true"
-              >
-                <ChevronRight
-                  className="
-                    h-3.5
-                    w-3.5
-                  "
-                />
+          <div className="mt-3 flex min-h-[28px] items-center justify-between gap-2">
+            <div className="min-w-0">{renderPrice()}</div>
+            {item.isAvailable ? (
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-brand-primary/20 bg-brand-primary/[0.10] text-brand-primary transition group-hover:bg-brand-primary group-hover:text-white" aria-hidden="true">
+                <ChevronRight className="h-3.5 w-3.5" />
               </span>
             ) : (
-              <span
-                className="
-                  rounded-md
-                  bg-white/[0.05]
-                  px-1.5
-                  py-1
-                  text-[6px]
-                  font-black
-                  uppercase
-                  tracking-wide
-                  text-zinc-600
-                "
-              >
-                Unavailable
-              </span>
+              <span className="rounded-md bg-white/[0.05] px-1.5 py-1 text-[6px] font-black uppercase tracking-wide text-zinc-600">Unavailable</span>
             )}
           </div>
         </div>
       </button>
     </article>
   );
-};
-
-export const MenuItem = React.memo(
-  MenuItemComponent
-);
+});
