@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Check,
   ChevronRight,
   Leaf,
   Menu as MenuIcon,
@@ -11,6 +10,7 @@ import {
 
 import type { MenuCategory } from '../data/menu';
 import type { MenuFilter } from '../App';
+import { getCategoryImage } from '../data/foodImages';
 
 interface CategoryNavigationProps {
   categories: MenuCategory[];
@@ -29,8 +29,6 @@ export const CategoryNavigation: React.FC<CategoryNavigationProps> = ({
 }) => {
   const [activeId, setActiveId] = useState(categories[0]?.id ?? '');
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [mobileCategoryListOpen, setMobileCategoryListOpen] = useState(false);
-
   const desktopStripRef = useRef<HTMLDivElement>(null);
   const clickScrolling = useRef(false);
 
@@ -61,7 +59,6 @@ export const CategoryNavigation: React.FC<CategoryNavigationProps> = ({
     };
 
     window.addEventListener('keydown', onKeyDown);
-
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', onKeyDown);
@@ -75,7 +72,6 @@ export const CategoryNavigation: React.FC<CategoryNavigationProps> = ({
     const item = container.querySelector<HTMLElement>(
       `[data-category-id="${id}"]`
     );
-
     if (!item) return;
 
     const left =
@@ -102,7 +98,6 @@ export const CategoryNavigation: React.FC<CategoryNavigationProps> = ({
       });
 
       setMobileOpen(false);
-      setMobileCategoryListOpen(false);
 
       window.setTimeout(() => {
         clickScrolling.current = false;
@@ -127,7 +122,6 @@ export const CategoryNavigation: React.FC<CategoryNavigationProps> = ({
           );
 
         const id = visible[0]?.target.id;
-
         if (!id) return;
 
         setActiveId(id);
@@ -148,11 +142,7 @@ export const CategoryNavigation: React.FC<CategoryNavigationProps> = ({
     return () => observer.disconnect();
   }, [categoryIds, centerActive]);
 
-  const clearSearch = useCallback(
-    () => onSearchChange(''),
-    [onSearchChange]
-  );
-
+  const clearSearch = useCallback(() => onSearchChange(''), [onSearchChange]);
   const filters: MenuFilter[] = ['all', 'veg', 'nonveg'];
 
   const filterLabel = (filter: MenuFilter) => {
@@ -189,11 +179,10 @@ export const CategoryNavigation: React.FC<CategoryNavigationProps> = ({
           <Leaf className={compact ? 'h-3 w-3' : 'h-3.5 w-3.5'} />
         ) : (
           <span
-            className={
-              compact
-                ? 'h-3 w-3 rounded-full border border-current'
-                : 'h-3.5 w-3.5 rounded-full border border-current'
-            }
+            className={[
+              'rounded-full border border-current',
+              compact ? 'h-3 w-3' : 'h-3.5 w-3.5',
+            ].join(' ')}
           />
         )}
         {filterLabel(filter)}
@@ -203,11 +192,9 @@ export const CategoryNavigation: React.FC<CategoryNavigationProps> = ({
 
   return (
     <>
-      {/* =====================================================
-          DESKTOP / TABLET
-          ===================================================== */}
+      {/* DESKTOP / TABLET */}
       <nav
-        className="sticky top-0 z-50 hidden border-b border-white/[0.06] bg-[#0a0a0a]/92 backdrop-blur-xl md:block"
+        className="sticky top-0 z-50 hidden border-b border-white/[0.06] bg-[#0a0a0a]/94 backdrop-blur-xl md:block"
         aria-label="Menu navigation"
       >
         <div className="mx-auto max-w-6xl px-4 py-2.5 lg:px-6">
@@ -217,7 +204,6 @@ export const CategoryNavigation: React.FC<CategoryNavigationProps> = ({
                 className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-600"
                 aria-hidden="true"
               />
-
               <input
                 type="search"
                 value={searchQuery}
@@ -226,7 +212,6 @@ export const CategoryNavigation: React.FC<CategoryNavigationProps> = ({
                 aria-label="Search menu items"
                 className="h-10 w-full rounded-xl border border-white/[0.07] bg-[#101010] pl-10 pr-10 text-xs font-medium text-white outline-none placeholder:text-zinc-600 focus:border-brand-primary/50 focus:bg-white/[0.04]"
               />
-
               {searchQuery && (
                 <button
                   type="button"
@@ -250,12 +235,13 @@ export const CategoryNavigation: React.FC<CategoryNavigationProps> = ({
 
           <div
             ref={desktopStripRef}
-            className="no-scrollbar mt-2 flex min-h-[42px] items-center gap-1.5 overflow-x-auto overscroll-x-contain border-t border-white/[0.045] pt-2 touch-pan-x scroll-smooth"
+            className="no-scrollbar mt-2 flex min-h-[56px] items-center gap-2 overflow-x-auto overscroll-x-contain border-t border-white/[0.045] pt-2 touch-pan-x scroll-smooth"
             role="tablist"
             aria-label="Menu categories"
           >
             {categories.map((category) => {
               const active = activeId === category.id;
+              const image = getCategoryImage(category.name);
 
               return (
                 <button
@@ -267,14 +253,26 @@ export const CategoryNavigation: React.FC<CategoryNavigationProps> = ({
                   onClick={() => goToCategory(category.id)}
                   data-category-id={category.id}
                   className={[
-                    'relative shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 text-[9px]',
-                    'font-black tracking-wide transition-all',
+                    'group relative flex h-11 shrink-0 items-center gap-2 overflow-hidden rounded-xl border px-2 pr-3',
+                    'transition-all duration-200',
                     active
-                      ? 'bg-brand-primary text-white shadow-sm shadow-brand-primary/20'
-                      : 'bg-white/[0.035] text-zinc-500 hover:bg-white/[0.07] hover:text-zinc-200',
+                      ? 'border-brand-primary/45 bg-brand-primary/[0.12] text-white shadow-sm shadow-brand-primary/15'
+                      : 'border-white/[0.06] bg-white/[0.025] text-zinc-500 hover:border-white/[0.12] hover:bg-white/[0.06] hover:text-zinc-200',
                   ].join(' ')}
                 >
-                  {category.name}
+                  <span className="relative h-8 w-8 shrink-0 overflow-hidden rounded-lg border border-white/[0.08] bg-black/30">
+                    <img
+                      src={image}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                    <span className="absolute inset-0 bg-black/20" />
+                  </span>
+                  <span className="max-w-[150px] truncate text-[9px] font-black tracking-wide">
+                    {category.name}
+                  </span>
                 </button>
               );
             })}
@@ -282,9 +280,7 @@ export const CategoryNavigation: React.FC<CategoryNavigationProps> = ({
         </div>
       </nav>
 
-      {/* =====================================================
-          MOBILE
-          ===================================================== */}
+      {/* MOBILE */}
       <nav
         className="sticky top-0 z-50 border-b border-white/[0.06] bg-[#0a0a0a]/96 px-3 py-2 backdrop-blur-xl md:hidden"
         aria-label="Mobile menu navigation"
@@ -295,7 +291,6 @@ export const CategoryNavigation: React.FC<CategoryNavigationProps> = ({
               className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-600"
               aria-hidden="true"
             />
-
             <input
               type="search"
               value={searchQuery}
@@ -304,7 +299,6 @@ export const CategoryNavigation: React.FC<CategoryNavigationProps> = ({
               aria-label="Search menu items"
               className="h-9 w-full rounded-xl border border-white/[0.07] bg-[#101010] pl-8 pr-8 text-[10px] font-medium text-white outline-none placeholder:text-zinc-600 focus:border-brand-primary/50"
             />
-
             {searchQuery && (
               <button
                 type="button"
@@ -345,14 +339,11 @@ export const CategoryNavigation: React.FC<CategoryNavigationProps> = ({
                 'Browse menu'}
             </span>
           </span>
-
           <ChevronRight className="h-3.5 w-3.5 shrink-0 text-brand-primary" />
         </button>
       </nav>
 
-      {/* =====================================================
-          MOBILE VERTICAL CATEGORY MENU
-          ===================================================== */}
+      {/* MOBILE VERTICAL CATEGORY MENU */}
       {mobileOpen && (
         <div
           className="fixed inset-0 z-[100]"
@@ -367,7 +358,7 @@ export const CategoryNavigation: React.FC<CategoryNavigationProps> = ({
             className="absolute inset-0 bg-black/75 backdrop-blur-sm"
           />
 
-          <aside className="absolute inset-y-0 left-0 flex w-[88%] max-w-[370px] flex-col border-r border-white/[0.08] bg-[#0b0b0b] shadow-[20px_0_70px_rgba(0,0,0,0.55)]">
+          <aside className="absolute inset-y-0 left-0 flex w-[88%] max-w-[390px] flex-col border-r border-white/[0.08] bg-[#0b0b0b] shadow-[20px_0_70px_rgba(0,0,0,0.55)]">
             <div className="flex shrink-0 items-center justify-between border-b border-white/[0.06] px-4 py-4">
               <div>
                 <p className="text-[8px] font-black uppercase tracking-[0.22em] text-brand-primary">
@@ -399,9 +390,10 @@ export const CategoryNavigation: React.FC<CategoryNavigationProps> = ({
                 Food categories
               </div>
 
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 {categories.map((category, index) => {
                   const active = category.id === activeId;
+                  const image = getCategoryImage(category.name);
 
                   return (
                     <button
@@ -409,51 +401,48 @@ export const CategoryNavigation: React.FC<CategoryNavigationProps> = ({
                       type="button"
                       onClick={() => goToCategory(category.id)}
                       className={[
-                        'flex w-full items-center gap-3 rounded-xl border px-3 py-3 text-left transition-all',
+                        'flex w-full items-center gap-3 rounded-2xl border p-2.5 text-left transition-all',
                         active
-                          ? 'border-brand-primary/30 bg-brand-primary/[0.10]'
-                          : 'border-white/[0.05] bg-white/[0.02] hover:bg-white/[0.04]',
+                          ? 'border-brand-primary/35 bg-brand-primary/[0.10] shadow-lg shadow-brand-primary/5'
+                          : 'border-white/[0.05] bg-white/[0.02] hover:bg-white/[0.045]',
                       ].join(' ')}
                     >
-                      <span
-                        className={[
-                          'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[9px] font-black',
-                          active
-                            ? 'bg-brand-primary text-white'
-                            : 'bg-white/[0.05] text-zinc-600',
-                        ].join(' ')}
-                      >
-                        {String(index + 1).padStart(2, '0')}
+                      <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-white/[0.08] bg-black/30">
+                        <img
+                          src={image}
+                          alt=""
+                          loading="lazy"
+                          decoding="async"
+                          className="h-full w-full object-cover"
+                        />
+                        <span className="absolute inset-0 bg-black/15" />
+                        <span className="absolute bottom-1 left-1 rounded-md bg-black/65 px-1 py-0.5 text-[7px] font-black text-white backdrop-blur-sm">
+                          {String(index + 1).padStart(2, '0')}
+                        </span>
                       </span>
 
                       <span
                         className={[
-                          'min-w-0 flex-1 truncate text-[11px] font-bold',
+                          'min-w-0 flex-1 text-[11px] font-bold',
                           active ? 'text-white' : 'text-zinc-400',
                         ].join(' ')}
                       >
                         {category.name}
+                        <span className="mt-0.5 block text-[8px] font-medium text-zinc-600">
+                          {category.items.length} dishes
+                        </span>
                       </span>
 
-                      {active ? (
-                        <Check className="h-4 w-4 text-brand-primary" />
-                      ) : (
-                        <ChevronRight className="h-3.5 w-3.5 text-zinc-700" />
-                      )}
+                      <ChevronRight
+                        className={[
+                          'h-4 w-4 shrink-0',
+                          active ? 'text-brand-primary' : 'text-zinc-700',
+                        ].join(' ')}
+                      />
                     </button>
                   );
                 })}
               </div>
-            </div>
-
-            <div className="shrink-0 border-t border-white/[0.06] px-4 py-3">
-              <button
-                type="button"
-                onClick={() => setMobileOpen(false)}
-                className="flex h-10 w-full items-center justify-center rounded-xl bg-brand-primary text-[10px] font-black uppercase tracking-wider text-white"
-              >
-                Back to menu
-              </button>
             </div>
           </aside>
         </div>
