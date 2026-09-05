@@ -42,11 +42,11 @@ export const RESTAURANT_INFO: RestaurantConfig = {
   currencyCode: 'INR',
   openingHours: 'Monday – Sunday: 11:00 AM – 11:00 PM',
   theme: {
-    primary: '#c62828',
-    hover: '#9f1d1d',
-    light: '#fff4f2',
-    accent: '#e0a24a',
-    pageBackground: '#0b0a08',
-    surface: '#14110f',
+    primary: '#b42318',
+    hover: '#8f1d16',
+    light: '#fff4ef',
+    accent: '#d6aa63',
+    pageBackground: '#090806',
+    surface: '#11100d',
   },
 };
