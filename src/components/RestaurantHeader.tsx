@@ -26,19 +26,19 @@ export const RestaurantHeader: React.FC = () => {
           </span>
         </div>
 
-        {/* Lightweight CSS crop of the supplied rectangular logo: only the
-            circular emblem is displayed, so no new image asset is required. */}
+        {/* Small, lightweight CSS crop of the supplied logo. The crop keeps
+            only the circular emblem and avoids adding another image asset. */}
         <div
           className={`motion-safe:animate-brand-logo-in ${
             hasEntered ? '' : 'opacity-0'
           }`}
           style={{ perspective: '900px' }}
         >
-          <div className="relative h-20 w-20 overflow-hidden rounded-full border border-brand-accent/30 bg-[#0b0b0b] shadow-[0_10px_32px_rgba(0,0,0,0.3)] [transform-style:preserve-3d] sm:h-24 sm:w-24">
+          <div className="relative h-14 w-14 overflow-hidden rounded-full border border-brand-accent/30 bg-[#0b0b0b] shadow-[0_8px_24px_rgba(0,0,0,0.28)] [transform-style:preserve-3d] sm:h-16 sm:w-16 md:h-[68px] md:w-[68px]">
             <img
               src={logo}
               alt={`${name} restaurant logo`}
-              className="absolute left-[-71px] top-0 block h-auto w-[240px] max-w-none sm:left-[-85px] sm:w-[288px]"
+              className="absolute left-[-50px] top-0 block h-auto w-[168px] max-w-none sm:left-[-57px] sm:w-[192px] md:left-[-60px] md:w-[202px]"
               width={565}
               height={405}
               loading="eager"
@@ -51,15 +51,17 @@ export const RestaurantHeader: React.FC = () => {
           </div>
         </div>
 
+        {/* Restaurant name intentionally sits immediately below the small
+            circular emblem for a compact QR-menu brand lockup. */}
         <div
           className={`motion-safe:animate-brand-reveal ${
             hasEntered ? '' : 'opacity-0'
           }`}
         >
-          <h1 className="mt-3 text-2xl font-black tracking-[-0.04em] text-white sm:text-3xl">
+          <h1 className="mt-2 text-[22px] font-black tracking-[-0.045em] text-white sm:text-2xl md:text-3xl">
             {name}
           </h1>
-          <p className="mt-1 text-[11px] font-semibold tracking-wide text-brand-accent sm:text-sm">
+          <p className="mt-0.5 text-[10px] font-semibold tracking-wide text-brand-accent sm:text-xs md:text-sm">
             {tagline}
           </p>
           {description && (
