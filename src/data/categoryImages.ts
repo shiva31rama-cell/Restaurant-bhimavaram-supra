@@ -44,4 +44,17 @@ export const categoryImages: Record<string, string> = {
   'Veg Starters': vegStarters,
 };
 
-export const getCategoryImage = (category: string) => categoryImages[category];
+const normalizeCategoryKey = (category: string) =>
+  category
+    .trim()
+    .toLowerCase()
+    .replace(/[—–-]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+const normalizedCategoryImages: Record<string, string> = Object.fromEntries(
+  Object.entries(categoryImages).map(([name, image]) => [normalizeCategoryKey(name), image])
+);
+
+export const getCategoryImage = (category: string) =>
+  normalizedCategoryImages[normalizeCategoryKey(category)];
