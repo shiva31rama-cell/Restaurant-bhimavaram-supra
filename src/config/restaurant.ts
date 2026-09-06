@@ -1,4 +1,4 @@
-import logoAsset from '../assets/logo/image.png';
+import logoAsset from '../assets/logo/suprabhath-logo.svg';
 
 export interface RestaurantTheme {
   primary: string;
@@ -22,6 +22,7 @@ export interface RestaurantConfig {
   currencySymbol: string;
   currencyCode: string;
   openingHours?: string;
+  specialItemIds: string[];
   theme: RestaurantTheme;
 }
 
@@ -37,16 +38,17 @@ export const RESTAURANT_INFO: RestaurantConfig = {
   secondaryPhone: '8816222239',
   instagramUrl: undefined,
   googleMapsUrl:
-    'https://www.google.com/maps/place/Suprabath+Restaurant/@16.5453424,81.5179814,17z/data=!3m1!4b1!4m6!3m5!1s0x3a37d2ab66b8ec6b:0xd03b102343d49a96!8m2!3d16.5453424!4d81.5179814!16s%2Fg%2F11bwz05g8l!18m1!1e1?entry=ttu&g_ep=EgoyMDI2MDgyNi4wIKXMDSoASAFQAw%3D%3D',
+    'https://www.google.com/maps/place/Suprabath+Restaurant/@16.5453424,81.5179814,17z/data=!3m1!4b1!4m6!3m5!1s0x3a37d2ab66b8ec6b:0xd03b102343d49a96!8m2!3d16.5453424!4d81.5179814!16s%2Fg%2F11bwz05g8l!18m1!1e1?entry=ttu',
   currencySymbol: '₹',
   currencyCode: 'INR',
   openingHours: 'Monday – Sunday: 11:00 AM – 11:00 PM',
+  specialItemIds: [],
   theme: {
-    primary: '#38BDF8',
-    hover: '#0284C7',
-    light: '#E0F2FE',
-    accent: '#7DD3FC',
-    pageBackground: '#06131D',
-    surface: '#0B1B27',
+    primary: '#111827',
+    hover: '#000000',
+    light: '#F3F4F6',
+    accent: '#374151',
+    pageBackground: '#FFFFFF',
+    surface: '#FAFAFA',
   },
 };
