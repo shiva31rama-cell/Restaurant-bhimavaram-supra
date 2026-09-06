@@ -96,7 +96,17 @@ function App() {
 
       <Footer />
 
-      {selectedItem && <Suspense fallback={<div className="fixed inset-0 z-[100] grid place-items-center bg-[#3a170d]/50 backdrop-blur-sm" role="status"><div className="rounded-2xl bg-white px-6 py-5 text-sm font-bold shadow-2xl">Loading dish details…</div></Suspense>}><MenuItemDetails item={selectedItem} onClose={handleCloseDetails} /></Suspense>}
+      {selectedItem && (
+        <Suspense
+          fallback={
+            <div className="fixed inset-0 z-[100] grid place-items-center bg-[#3a170d]/50 backdrop-blur-sm" role="status">
+              <div className="rounded-2xl bg-white px-6 py-5 text-sm font-bold shadow-2xl">Loading dish details…</div>
+            </div>
+          }
+        >
+          <MenuItemDetails item={selectedItem} onClose={handleCloseDetails} />
+        </Suspense>
+      )}
     </div>
   );
 }
