@@ -4,69 +4,36 @@ import { RESTAURANT_INFO } from '../config/restaurant';
 
 export const RestaurantHeader: React.FC = () => {
   const { name, logo, tagline, description } = RESTAURANT_INFO;
-  const [hasEntered, setHasEntered] = useState(false);
+  const [entered, setEntered] = useState(false);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setHasEntered(true), 20);
+    const timer = window.setTimeout(() => setEntered(true), 20);
     return () => window.clearTimeout(timer);
   }, []);
 
   return (
-    <header className="relative overflow-hidden border-b border-brand-accent/10 bg-[var(--menu-bg)]">
-      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <div className="absolute left-1/2 top-0 h-32 w-[60%] -translate-x-1/2 rounded-full bg-brand-accent/[0.07] blur-[70px]" />
-        <div className="absolute left-1/2 top-12 h-28 w-[45%] -translate-x-1/2 rounded-full bg-brand-primary/[0.05] blur-[60px]" />
-      </div>
-
-      <div className="relative mx-auto flex max-w-7xl flex-col items-center px-4 pb-5 pt-4 text-center sm:px-5 sm:pb-6 sm:pt-5 md:pb-7 md:pt-6">
-        <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-brand-accent/15 bg-brand-primary/[0.035] px-2.5 py-1">
-          <Sparkles className="h-2.5 w-2.5 text-brand-accent" />
-          <span className="text-[7px] font-semibold uppercase tracking-[0.2em] text-slate-400">
-            Authentic Multi-Cuisine
-          </span>
+    <header className="border-b border-slate-200 bg-white">
+      <div className="mx-auto flex max-w-5xl flex-col items-center px-4 pb-5 pt-5 text-center sm:pb-7 sm:pt-7">
+        <div className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5">
+          <Sparkles className="h-3 w-3 text-slate-500" />
+          <span className="text-[9px] font-bold uppercase tracking-[.18em] text-slate-500">Authentic Multi-Cuisine</span>
         </div>
 
-        {/* Compact circular emblem, sized for stronger brand visibility while remaining lightweight. */}
-        <div
-          className={`motion-safe:animate-brand-logo-in ${hasEntered ? '' : 'opacity-0'}`}
-          style={{ perspective: '900px' }}
-        >
-          <div className="relative h-16 w-16 overflow-hidden rounded-full border border-brand-accent/30 bg-slate-950 shadow-[0_6px_18px_rgba(2,132,199,0.16)] [transform-style:preserve-3d] sm:h-[72px] sm:w-[72px] md:h-20 md:w-20">
-            <img
-              src={logo}
-              alt={`${name} restaurant logo`}
-              className="h-full w-full object-contain p-0.5"
-              width={80}
-              height={80}
-              loading="eager"
-              decoding="async"
-            />
-            <div
-              className="pointer-events-none absolute inset-0 rounded-full ring-1 ring-inset ring-white/[0.12]"
-              aria-hidden="true"
-            />
+        <div className={`motion-safe:animate-brand-logo-in ${entered ? '' : 'opacity-0'}`} style={{ perspective: '700px' }}>
+          <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-full border border-slate-200 bg-white shadow-sm sm:h-24 sm:w-24">
+            <img src={logo} alt={`${name} restaurant logo`} width={96} height={96} loading="eager" decoding="async" className="h-full w-full object-contain p-2" />
           </div>
         </div>
 
-        <div className={`motion-safe:animate-brand-reveal ${hasEntered ? '' : 'opacity-0'}`}>
-          <h1 className="mt-2 text-[20px] font-black uppercase tracking-[-0.035em] text-white sm:text-[22px] md:text-2xl">
-            {name}
-          </h1>
-          <p className="mt-0.5 text-[9px] font-semibold tracking-wide text-brand-accent sm:text-[10px] md:text-xs">
-            {tagline}
-          </p>
-          {description && (
-            <p className="mx-auto mt-1.5 max-w-xl text-[9px] leading-4 text-slate-400 sm:text-[10px] sm:leading-5">
-              {description}
-            </p>
-          )}
+        <div className={`motion-safe:animate-brand-reveal ${entered ? '' : 'opacity-0'}`}>
+          <h1 className="mt-3 text-2xl font-black uppercase tracking-[-.035em] text-slate-950 sm:text-3xl">{name}</h1>
+          <p className="mt-1 text-sm font-semibold text-slate-600 sm:text-base">{tagline}</p>
+          {description && <p className="mx-auto mt-2 max-w-xl text-xs leading-5 text-slate-500 sm:text-sm">{description}</p>}
         </div>
 
-        <div className="mt-2.5 flex items-center gap-1.5 text-[7px] font-semibold uppercase tracking-[0.18em] text-slate-500">
-          <span className="h-1.5 w-1.5 rounded-full bg-brand-primary" />
-          <span>Digital Menu</span>
-          <span className="text-slate-700">•</span>
-          <span>Scroll to explore</span>
+        <div className="mt-3 flex items-center gap-2 text-[9px] font-bold uppercase tracking-[.18em] text-slate-400">
+          <span className="h-1.5 w-1.5 rounded-full bg-slate-900" />
+          <span>Digital Menu</span><span>•</span><span>Choose a category to jump</span>
         </div>
       </div>
     </header>
