@@ -55,7 +55,7 @@ export const CategoryNavigation: React.FC<Props> = ({ categories, searchQuery, o
   };
 
   return (
-    <div className="sticky top-[59px] z-40 border-b border-[#e9ddd5] bg-white shadow-[0_2px_10px_rgba(73,37,24,.055)] backdrop-blur-md">
+    <div className="sticky top-[66px] z-40 border-b border-[#e9ddd5] bg-white shadow-[0_2px_10px_rgba(73,37,24,.055)] backdrop-blur-md md:top-[59px]">
       <div className="mx-auto max-w-5xl px-4 py-2.5 sm:px-5">
         <div className="flex items-center gap-2">
           <div ref={stripRef} className="no-scrollbar flex min-w-0 flex-1 gap-2 overflow-x-auto px-0.5" role="tablist" aria-label="Menu categories">
@@ -71,7 +71,7 @@ export const CategoryNavigation: React.FC<Props> = ({ categories, searchQuery, o
           <FilterButton filter="all" /><FilterButton filter="veg" /><FilterButton filter="nonveg" />
           {menuFilter !== 'all' && <span className="ml-auto shrink-0 rounded-full bg-[#fff7f2] px-3 py-1 text-[9px] font-bold text-[#ae3524]">{menuFilter === 'veg' ? 'Vegetarian' : 'Non-Vegetarian'}</span>}
         </div>
-        {searchOpen && <div className="relative mt-2"><Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#a98a7d]" /><input autoFocus type="search" value={searchQuery} onChange={(e) => onSearchChange(e.target.value)} placeholder="Search dishes…" aria-label="Search menu items" className="h-9 w-full rounded-lg border border-[#e6d7cf] bg-white pl-9 pr-10 text-xs text-[#3c2922] outline-none placeholder:text-[#b99b8d] focus:border-[#c64a2d]" /><button type="button" onClick={() => { onSearchChange(''); setSearchOpen(false); }} aria-label="Close search" className="absolute right-2 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-full text-[#8f7062] hover:bg-[#fff7f2]"><X className="h-4 w-4" /></button></div>}
+        {searchOpen && <div className="relative mt-2"><Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#a98a7d]" /><input autoFocus type="search" value={searchQuery} onChange={(e) => onSearchChange(e.target.value)} placeholder="Search dishes…" aria-label="Search menu items" className="h-9 w-full rounded-lg border border-[#e6d7cf] bg-white pl-9 pr-10 text-xs text-[#3c2922] outline-none placeholder:text-[#b99b8d] focus:border-[#c64a2d]" /><button type="button" onClick={() => { onSearchChange(''); setSearchOpen(false); }} aria-label="Close search" className="absolute right-2 top-1/2 grid h-7 w-7 -translate-y-1/2 rounded-full text-[#8f7062] hover:bg-[#fff7f2]"><X className="h-4 w-4" /></button></div>}
       </div>
     </div>
   );
