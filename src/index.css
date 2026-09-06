@@ -26,6 +26,7 @@ body { margin: 0; min-width: 320px; overflow-x: hidden; background: #ffffff; col
 button, input { font: inherit; }
 button { -webkit-tap-highlight-color: transparent; }
 img { display: block; max-width: 100%; }
+*, *::before, *::after { box-sizing: border-box; }
 * { scrollbar-width: thin; scrollbar-color: #c8a99a transparent; }
 *::-webkit-scrollbar { width: 6px; height: 6px; }
 *::-webkit-scrollbar-track { background: transparent; }
@@ -53,16 +54,22 @@ img { display: block; max-width: 100%; }
 
 :focus-visible { outline: 2px solid #bd3024; outline-offset: 3px; }
 
-/* Compact phone layout: keep the same two-column menu density as the desktop reference. */
+/* Compact phone layout: preserve the two-column density while keeping every child fluid. */
 @media (max-width: 640px) {
   html { scroll-padding-top: 126px; }
   .menu-performance-section { padding-top: 18px !important; padding-bottom: 18px !important; }
   .menu-performance-section > div > header { margin-bottom: 10px !important; }
-  .menu-performance-section > div > .grid { gap: 10px !important; }
-  .menu-performance-section > div > .grid > div:first-child { border-radius: 12px; }
+  .menu-performance-section > div > .grid { gap: 10px !important; min-width: 0; }
+  .menu-performance-section > div > .grid > div:first-child { min-width: 0; border-radius: 12px; }
   .menu-performance-section > div > .grid > div:first-child > div { aspect-ratio: 3 / 1; }
   .menu-performance-section > div > .grid > div:last-child { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; min-width: 0; }
-  .menu-performance-section > div > .grid > div:last-child > * { min-width: 0; }
+  .menu-performance-section > div > .grid > div:last-child > * { min-width: 0; max-width: 100%; }
+}
+
+@media (max-width: 320px) {
+  body { min-width: 0; }
+  .menu-performance-section > div > .grid { grid-template-columns: 1fr !important; }
+  .menu-performance-section > div > .grid > div:last-child { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
