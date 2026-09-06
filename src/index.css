@@ -54,7 +54,7 @@ img { display: block; max-width: 100%; }
 
 :focus-visible { outline: 2px solid #bd3024; outline-offset: 3px; }
 
-/* Compact phone layout: preserve the two-column density while keeping every child fluid. */
+/* Compact phone layout: preserve the two-column menu density while letting long names grow only their own card. */
 @media (max-width: 640px) {
   html { scroll-padding-top: 126px; }
   .menu-performance-section { padding-top: 18px !important; padding-bottom: 18px !important; }
@@ -62,8 +62,20 @@ img { display: block; max-width: 100%; }
   .menu-performance-section > div > .grid { gap: 10px !important; min-width: 0; }
   .menu-performance-section > div > .grid > div:first-child { min-width: 0; border-radius: 12px; }
   .menu-performance-section > div > .grid > div:first-child > div { aspect-ratio: 3 / 1; }
-  .menu-performance-section > div > .grid > div:last-child { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; min-width: 0; }
-  .menu-performance-section > div > .grid > div:last-child > * { min-width: 0; max-width: 100%; }
+  .menu-performance-section > div > .grid > div:last-child {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    min-width: 0;
+    align-items: start;
+    grid-auto-rows: max-content;
+  }
+  .menu-performance-section > div > .grid > div:last-child > * {
+    min-width: 0;
+    max-width: 100%;
+    height: fit-content;
+    align-self: start;
+  }
 }
 
 @media (max-width: 320px) {
