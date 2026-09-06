@@ -21,7 +21,7 @@ export const MenuSection: React.FC<MenuSectionProps> = React.memo(({ category, o
           <span className="hidden shrink-0 text-[9px] font-semibold uppercase tracking-[.16em] text-[#aa897b] sm:block">Multi Cuisine</span>
         </header>
 
-        <div className="grid grid-cols-[76px_minmax(0,1fr)] items-start gap-2 sm:gap-4 lg:grid-cols-[150px_minmax(0,1fr)]">
+        <div className="grid grid-cols-[112px_minmax(0,1fr)] items-start gap-2 sm:gap-4 lg:grid-cols-[150px_minmax(0,1fr)]">
           <div className="overflow-hidden rounded-lg border border-[#eadfd7] bg-white shadow-[0_3px_10px_rgba(81,47,31,.045)] sm:rounded-xl lg:sticky lg:top-[118px]">
             <div className="relative aspect-square overflow-hidden sm:aspect-[4/3]">
               <img src={categoryImage} alt={`${category.name} at Suprabhath`} loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-500 hover:scale-[1.02]" />
