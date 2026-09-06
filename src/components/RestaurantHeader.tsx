@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { MapPin, Phone } from 'lucide-react';
 import { RESTAURANT_INFO } from '../config/restaurant';
 
-const InstagramIcon: React.FC<{ className?: string }> = ({ className = 'h-3.5 w-3.5' }) => (
+const InstagramIcon: React.FC<{ className?: string }> = ({ className = 'h-4 w-4' }) => (
   <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>
     <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" strokeWidth="2" />
     <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="2" />
@@ -10,7 +10,7 @@ const InstagramIcon: React.FC<{ className?: string }> = ({ className = 'h-3.5 w-
   </svg>
 );
 
-const FacebookIcon: React.FC<{ className?: string }> = ({ className = 'h-3.5 w-3.5' }) => (
+const FacebookIcon: React.FC<{ className?: string }> = ({ className = 'h-4 w-4' }) => (
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
     <path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.6 1.7-1.6h1.7V3.8c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5V10H7v3h2.9v8h3.6Z" />
   </svg>
@@ -63,15 +63,13 @@ export const RestaurantHeader: React.FC = () => {
             </a>
           )}
           {instagramUrl && (
-            <a href={instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Suprabhath on Instagram" title="Instagram" className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#e7d4c9] bg-white text-[#674c40] transition hover:border-[#c94a2b] hover:text-[#c33a22] sm:w-auto sm:gap-1.5 sm:px-3 sm:text-[10px] sm:font-semibold">
+            <a href={instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Suprabhath on Instagram" title="Instagram" className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#e7d4c9] bg-white text-[#674c40] transition hover:border-[#c94a2b] hover:text-[#c33a22]">
               <InstagramIcon />
-              <span className="hidden sm:inline">Instagram</span>
             </a>
           )}
           {facebookUrl && (
-            <a href={facebookUrl} target="_blank" rel="noopener noreferrer" aria-label="Suprabhath on Facebook" title="Facebook" className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#e7d4c9] bg-white text-[#674c40] transition hover:border-[#c94a2b] hover:text-[#c33a22] sm:w-auto sm:gap-1.5 sm:px-3 sm:text-[10px] sm:font-semibold">
+            <a href={facebookUrl} target="_blank" rel="noopener noreferrer" aria-label="Suprabhath on Facebook" title="Facebook" className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#e7d4c9] bg-white text-[#674c40] transition hover:border-[#c94a2b] hover:text-[#c33a22]">
               <FacebookIcon />
-              <span className="hidden sm:inline">Facebook</span>
             </a>
           )}
         </div>
