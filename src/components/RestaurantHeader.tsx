@@ -35,8 +35,11 @@ export const RestaurantHeader: React.FC = () => {
     <header id="top" className="sticky top-0 z-50 border-b border-[#eadfd7] bg-white/98 shadow-[0_2px_12px_rgba(91,45,27,.07)] backdrop-blur-md">
       <div className="mx-auto flex h-[58px] max-w-5xl items-center justify-between gap-3 px-4 sm:px-5">
         <a href="#top" className="flex min-w-0 items-center gap-2.5" aria-label={`${name} home`}>
-          <div className={`h-10 w-10 shrink-0 overflow-hidden bg-white ${entered ? 'motion-safe:animate-brand-logo-in' : 'opacity-0'}`}>
-            <img src={logo} onError={handleLogoError} alt={`${name} restaurant logo`} className="h-full w-full object-contain" width={40} height={40} />
+          <div className={`relative h-10 w-10 shrink-0 rounded-full bg-white p-[2px] ring-1 ring-[#eadfd7] shadow-[0_3px_7px_rgba(91,45,27,.20),inset_0_1px_2px_rgba(255,255,255,.95)] ${entered ? 'motion-safe:animate-brand-logo-in' : 'opacity-0'}`}>
+            <div className="h-full w-full overflow-hidden rounded-full bg-[#fff7d0] shadow-[inset_0_1px_3px_rgba(91,45,27,.16)]">
+              <img src={logo} onError={handleLogoError} alt={`${name} restaurant logo`} className="h-full w-full rounded-full object-cover" width={40} height={40} />
+            </div>
+            <span aria-hidden="true" className="pointer-events-none absolute inset-[3px] rounded-full border border-white/45" />
           </div>
           <div className="min-w-0 leading-none">
             <div className="font-display truncate text-[19px] font-bold tracking-tight text-[#c33a22] sm:text-[21px]">Suprabhath</div>
@@ -53,7 +56,7 @@ export const RestaurantHeader: React.FC = () => {
 
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           {phone && (
-            <a href={`tel:${phone}`} className="hidden h-8 items-center gap-1.5 rounded-lg border border-[#e7d4c9] bg-white px-3 text-[11px] font-semibold text-[#674c40] transition hover:border-[#c94a2b] hover:text-[#c33a22] sm:inline-flex" aria-label="Call Suprabhath">
+            <a href={`tel:${phone}`} className="hidden h-8 items-center gap-1.5 rounded-lg border border-[#e7d4c9] bg-white px-3 text-[11px] font-semibold text-[#674c40] transition hover:border-[#c94a2b] hover:text-[#c33a22]" aria-label="Call Suprabhath">
               <Phone className="h-3.5 w-3.5" /> Call Us
             </a>
           )}
