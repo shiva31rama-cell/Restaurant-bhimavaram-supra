@@ -59,33 +59,53 @@ img { display: block; max-width: 100%; }
   .menu-performance-section { padding-top: 18px !important; padding-bottom: 18px !important; }
   .menu-performance-section > div > header { margin-bottom: 10px !important; }
 
-  /* Keep the category photo vertical. Do not force it into the old 3:1 banner shape. */
-  .menu-performance-section > div > .grid {
-    min-width: 0;
+  /* Mobile category layout: vertical image column + two independent menu-item columns. */
+  .category-mobile-layout {
+    grid-template-columns: clamp(104px, 30vw, 150px) minmax(0, 1fr) !important;
     gap: 8px !important;
-  }
-
-  .menu-performance-section > div > .grid > div:first-child {
     min-width: 0;
-    border-radius: 12px;
+    align-items: start;
   }
 
-  .menu-performance-section > div > .grid > div:first-child > div {
-    aspect-ratio: 3 / 4 !important;
-    height: auto !important;
+  .category-mobile-image-column {
+    min-width: 0;
+    width: 100%;
+    align-self: start;
+  }
+
+  /* Explicit dimensions prevent any inherited banner/image rule from collapsing the photo height. */
+  .category-mobile-image-shell {
+    width: 100%;
+    height: clamp(138px, 42vw, 190px) !important;
+    min-height: 138px !important;
+    max-height: 190px !important;
+    aspect-ratio: auto !important;
+  }
+
+  .category-mobile-image-frame {
+    width: 100%;
+    height: 100% !important;
     min-height: 0 !important;
+    aspect-ratio: auto !important;
   }
 
-  .menu-performance-section > div > .grid > div:last-child {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px;
+  .category-mobile-image {
+    width: 100%;
+    height: 100% !important;
+    min-height: 0 !important;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .category-mobile-items {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px !important;
     min-width: 0;
     align-items: start;
     grid-auto-rows: max-content;
   }
 
-  .menu-performance-section > div > .grid > div:last-child > * {
+  .category-mobile-items > * {
     min-width: 0;
     max-width: 100%;
     height: fit-content;
@@ -101,10 +121,15 @@ img { display: block; max-width: 100%; }
   }
 }
 
+@media (max-width: 360px) {
+  .category-mobile-layout { grid-template-columns: 96px minmax(0, 1fr) !important; }
+  .category-mobile-image-shell { height: 132px !important; min-height: 132px !important; max-height: 132px !important; }
+}
+
 @media (max-width: 320px) {
   body { min-width: 0; }
-  .menu-performance-section > div > .grid { grid-template-columns: clamp(76px, 24vw, 90px) minmax(0, 1fr) !important; }
-  .menu-performance-section > div > .grid > div:last-child { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .category-mobile-layout { grid-template-columns: 88px minmax(0, 1fr) !important; }
+  .category-mobile-image-shell { height: 122px !important; min-height: 122px !important; max-height: 122px !important; }
 }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
