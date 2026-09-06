@@ -1,3 +1,5 @@
+import logoAsset from '../assets/logo/suprabhath-logo.png';
+
 export interface RestaurantTheme {
   primary: string;
   hover: string;
@@ -26,13 +28,12 @@ export interface RestaurantConfig {
   theme: RestaurantTheme;
 }
 
-// Public root asset containing the exact supplied Suprabhath logo.
-// Keeping this outside the Vite module graph avoids broken filename/path rewriting in deployment.
-const SUPRABHAT_LOGO_URL = '/suprabhath-logo.png';
-
+// Use the exact supplied logo as a Vite-managed source asset.
+// This guarantees the PNG is copied into the production build instead of
+// depending on a separately-served public/ path in the Cloudflare deployment.
 export const RESTAURANT_INFO: RestaurantConfig = {
   name: 'SUPRABHATH',
-  logo: SUPRABHAT_LOGO_URL,
+  logo: logoAsset,
   tagline: 'The Multi Cuisine Food Mansion',
   description: 'Explore authentic and delicious multi-cuisine food in Bhimavaram.',
   address: '3-1-87, Beside Kishore Petrol Bunk, Undi Road, Bhimavaram - 534202, West Godavari Dist, Andhra Pradesh.',
