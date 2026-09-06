@@ -2,11 +2,11 @@
 
 :root {
   --color-primary: #111827;
-  --color-primary-hover: #000000;
+  --color-primary-hover: #0f172a;
   --color-primary-light: #f3f4f6;
-  --color-accent: #374151;
+  --color-accent: #64748b;
   --menu-bg: #ffffff;
-  --menu-surface: #fafafa;
+  --menu-surface: #f8fafc;
   --menu-card: #ffffff;
   --menu-border: #e5e7eb;
   --menu-text: #111827;
@@ -23,7 +23,7 @@
 html {
   scroll-behavior: smooth;
   background: #fff;
-  scroll-padding-top: 84px;
+  scroll-padding-top: 82px;
 }
 
 body {
@@ -53,7 +53,7 @@ img {
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: #d1d5db transparent;
+  scrollbar-color: #cbd5e1 transparent;
 }
 
 *::-webkit-scrollbar {
@@ -67,7 +67,7 @@ img {
 
 *::-webkit-scrollbar-thumb {
   border-radius: 999px;
-  background: #d1d5db;
+  background: #cbd5e1;
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -80,7 +80,7 @@ img {
 }
 
 @keyframes menuEnter {
-  from { opacity: 0; transform: translateY(5px); }
+  from { opacity: 0; transform: translateY(4px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
@@ -90,8 +90,8 @@ img {
 }
 
 @keyframes brandLogoIn {
-  0% { opacity: 0; transform: perspective(700px) rotateY(-24deg) scale(.94); }
-  70% { opacity: 1; transform: perspective(700px) rotateY(5deg) scale(1.01); }
+  0% { opacity: 0; transform: perspective(700px) rotateY(-18deg) scale(.94); }
+  70% { opacity: 1; transform: perspective(700px) rotateY(4deg) scale(1.01); }
   100% { opacity: 1; transform: perspective(700px) rotateY(0) scale(1); }
 }
 
@@ -100,8 +100,8 @@ img {
   to { opacity: 1; transform: translateX(0); }
 }
 
-.animate-menu-enter { animation: menuEnter 180ms ease-out both; }
-.animate-brand-reveal { animation: brandReveal 160ms ease-out both; }
+.animate-menu-enter { animation: menuEnter 160ms ease-out both; }
+.animate-brand-reveal { animation: brandReveal 150ms ease-out both; }
 .animate-brand-logo-in { animation: brandLogoIn 190ms cubic-bezier(.22,.7,.26,1) both; transform-style: preserve-3d; }
 .animate-mobile-drawer { animation: mobileDrawerIn 140ms ease-out both; }
 
@@ -112,11 +112,11 @@ img {
 
 .menu-performance-section {
   content-visibility: auto;
-  contain-intrinsic-size: auto 460px;
+  contain-intrinsic-size: auto 420px;
 }
 
 @media (max-width: 640px) {
-  html { scroll-padding-top: 80px; }
+  html { scroll-padding-top: 78px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
