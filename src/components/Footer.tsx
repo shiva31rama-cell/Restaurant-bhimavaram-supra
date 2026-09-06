@@ -1,12 +1,31 @@
 import React from 'react';
-import { Clock3, MapPin, Navigation, Phone, Share2 } from 'lucide-react';
+import { Clock3, MapPin, Navigation, Phone } from 'lucide-react';
 import { RESTAURANT_INFO } from '../config/restaurant';
 
 export const Footer: React.FC = () => {
   const { name, tagline, address, phone, secondaryPhone, openingHours, googleMapsUrl } = RESTAURANT_INFO;
-  const handleShare = async () => {
-    const data = { title: `${name} - Digital Menu`, text: `${name} — ${tagline}`, url: window.location.href };
-    try { if (navigator.share) await navigator.share(data); else if (navigator.clipboard) await navigator.clipboard.writeText(window.location.href); } catch { /* cancelled */ }
-  };
-  return <footer className="border-t border-slate-200 bg-slate-50"><div className="mx-auto max-w-5xl px-4 pb-10 pt-10 sm:px-6"><div className="mb-6 text-center"><p className="text-[10px] font-bold uppercase tracking-[.2em] text-slate-400">Visit & connect</p><h2 className="mt-2 text-2xl font-black text-slate-950">{name}</h2><p className="mt-1 text-xs font-medium text-slate-500">{tagline}</p></div><div className="grid gap-3 md:grid-cols-3"><div className="rounded-2xl border border-slate-200 bg-white p-4"><MapPin className="h-4 w-4 text-slate-700" /><p className="mt-3 text-[10px] font-bold uppercase tracking-[.15em] text-slate-400">Location</p><p className="mt-1 text-xs leading-5 text-slate-600">{address}</p></div><div className="rounded-2xl border border-slate-200 bg-white p-4"><Clock3 className="h-4 w-4 text-slate-700" /><p className="mt-3 text-[10px] font-bold uppercase tracking-[.15em] text-slate-400">Hours</p><p className="mt-1 text-xs font-semibold leading-5 text-slate-700">{openingHours ?? 'Contact restaurant'}</p></div><div className="rounded-2xl border border-slate-200 bg-white p-4"><Phone className="h-4 w-4 text-slate-700" /><p className="mt-3 text-[10px] font-bold uppercase tracking-[.15em] text-slate-400">Contact</p><div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-xs font-bold text-slate-700">{phone && <a href={`tel:${phone}`}>{phone}</a>}{secondaryPhone && <a href={`tel:${secondaryPhone}`}>{secondaryPhone}</a>}</div></div></div><div className="mt-4 flex flex-col gap-2 sm:flex-row sm:justify-center">{phone && <a href={`tel:${phone}`} className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 text-xs font-bold text-white"><Phone className="h-4 w-4" /> Call Restaurant</a>}{googleMapsUrl && <a href={googleMapsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 text-xs font-bold text-slate-800"><Navigation className="h-4 w-4" /> Directions</a>}<button type="button" onClick={handleShare} className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 text-xs font-bold text-slate-800"><Share2 className="h-4 w-4" /> Share Menu</button></div><div className="mt-7 border-t border-slate-200 pt-5 text-center text-[10px] text-slate-400">Suprabhath Digital Menu • © {new Date().getFullYear()}</div></div></footer>;
+  return (
+    <footer id="contact" className="bg-white">
+      <section className="relative overflow-hidden bg-gradient-to-r from-[#b92124] via-[#d94228] to-[#f48a20] px-5 py-14 text-center text-white">
+        <div className="absolute -left-12 top-6 h-28 w-28 rounded-full border-2 border-white/10" />
+        <div className="absolute -right-8 bottom-4 h-24 w-24 rounded-full border-2 border-white/10" />
+        <h2 className="font-display text-3xl font-bold sm:text-4xl">Ready to Experience Authentic Flavors?</h2>
+        <p className="mx-auto mt-2 max-w-xl text-sm text-white/90">Visit Suprabhath for a memorable multi-cuisine dining experience in Bhimavaram.</p>
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          {phone && <a href={`tel:${phone}`} className="inline-flex h-11 items-center gap-2 rounded-full bg-white px-6 text-sm font-bold text-[#9f2a21] shadow-sm"><Phone className="h-4 w-4" /> Call to Reserve</a>}
+          {googleMapsUrl && <a href={googleMapsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center gap-2 rounded-full bg-white px-6 text-sm font-bold text-[#9f2a21] shadow-sm"><Navigation className="h-4 w-4" /> Get Directions</a>}
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-5xl px-5 py-10 sm:px-6">
+        <div id="about" className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div><h3 className="font-display text-xl font-bold text-[#c33a22]">{name}</h3><p className="mt-3 text-sm leading-6 text-[#84675a]">{tagline}. Authentic flavours, generous portions and a warm family dining experience.</p><div className="mt-4 flex gap-2"><span className="grid h-9 w-9 place-items-center rounded-full bg-[#fff0e8] text-[10px] font-black text-[#bd3525]">f</span><span className="grid h-9 w-9 place-items-center rounded-full bg-[#fff0e8] text-[10px] font-black text-[#bd3525]">ig</span></div></div>
+          <div><h4 className="font-display text-base font-bold text-[#3b2922]">Quick Links</h4><div className="mt-3 space-y-2 text-sm text-[#806356]"><a className="block hover:text-[#bd3525]" href="#top">Home</a><a className="block hover:text-[#bd3525]" href="#menu">Menu</a><a className="block hover:text-[#bd3525]" href="#about">About Us</a><a className="block hover:text-[#bd3525]" href="#contact">Contact</a></div></div>
+          <div><h4 className="font-display text-base font-bold text-[#3b2922]">Contact Info</h4><div className="mt-3 space-y-3 text-sm text-[#806356]"><p className="flex gap-2"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#c13a25]" />{address}</p>{phone && <a className="flex gap-2 hover:text-[#bd3525]" href={`tel:${phone}`}><Phone className="h-4 w-4 shrink-0 text-[#c13a25]" />{phone}</a>}{secondaryPhone && <a className="flex gap-2 hover:text-[#bd3525]" href={`tel:${secondaryPhone}`}><Phone className="h-4 w-4 shrink-0 text-[#c13a25]" />{secondaryPhone}</a>}</div></div>
+          <div><h4 className="font-display text-base font-bold text-[#3b2922]">Opening Hours</h4><p className="mt-3 flex gap-2 text-sm leading-6 text-[#806356]"><Clock3 className="mt-1 h-4 w-4 shrink-0 text-[#c13a25]" />{openingHours ?? 'Monday – Sunday'}</p></div>
+        </div>
+        <div className="mt-8 border-t border-[#eadfd7] pt-5 text-center text-[10px] text-[#a68a7c]">© {new Date().getFullYear()} Suprabhath Multi Cuisine Restaurant. All rights reserved.</div>
+      </div>
+    </footer>
+  );
 };
