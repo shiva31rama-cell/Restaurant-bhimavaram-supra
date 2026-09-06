@@ -65,20 +65,20 @@ function App() {
 
       <main id="menu" className="bg-[var(--menu-bg)]">
         <section className="menu-hero">
-          <div className="mx-auto max-w-5xl px-5 py-10 text-center sm:py-12">
-            <p className="mb-2 text-[11px] font-bold uppercase tracking-[.28em] text-[#bd3024]">Suprabhath Multi Cuisine Restaurant</p>
-            <h1 className="font-display text-4xl font-bold tracking-tight text-[#3b2922] sm:text-5xl">Our Menu</h1>
-            <p className="mx-auto mt-3 max-w-2xl text-sm text-[#8c6d5f] sm:text-base">Explore our delicious selection of authentic Indian cuisine, prepared with care and served fresh in Bhimavaram.</p>
+          <div className="mx-auto max-w-4xl px-5 py-9 text-center sm:py-10">
+            <p className="mb-2 text-[10px] font-bold uppercase tracking-[.28em] text-[#bd3024]">Suprabhath Multi Cuisine Restaurant</p>
+            <h1 className="font-display text-4xl font-bold tracking-tight text-[#3b2922] sm:text-[46px]">Our Menu</h1>
+            <p className="mx-auto mt-2 max-w-2xl text-sm text-[#8c6d5f] sm:text-[15px]">Explore our delicious selection of authentic Indian cuisine, prepared with care and served fresh in Bhimavaram.</p>
           </div>
         </section>
 
         <CategoryNavigation categories={filteredCategories} searchQuery={searchQuery} onSearchChange={setSearchQuery} menuFilter={menuFilter} onFilterChange={setMenuFilter} />
 
         {specials.length > 0 && !hasActiveFilter && (
-          <section className="px-4 py-6 sm:px-6">
-            <div className="mx-auto max-w-5xl rounded-2xl border border-[#ead8cd] bg-white p-5 shadow-sm">
+          <section className="px-4 py-5 sm:px-5">
+            <div className="mx-auto max-w-4xl rounded-xl border border-[#ead8cd] bg-white p-4 shadow-sm">
               <div className="flex items-center gap-2 text-[var(--color-primary)]"><Sparkles className="h-4 w-4" /><span className="text-[10px] font-bold uppercase tracking-[.18em]">Suprabhath Specials</span></div>
-              <div className="mt-3 grid gap-2 sm:grid-cols-2">{specials.map((item) => <button key={item.id} type="button" onClick={() => handleItemClick(item)} className="flex items-center justify-between rounded-xl border border-[#f0e5de] bg-[#fffaf7] px-4 py-3 text-left transition hover:-translate-y-0.5 hover:border-[#d66b45]"><span><span className="block text-sm font-bold">{item.name}</span><span className="mt-0.5 block text-xs text-[var(--menu-muted)]">{item.description}</span></span><span className="ml-3 shrink-0 text-sm font-extrabold text-[var(--color-primary)]">{item.price !== undefined ? `${RESTAURANT_INFO.currencySymbol}${item.price}` : item.priceLabel ?? ''}</span></button>)}</div>
+              <div className="mt-3 grid gap-2 sm:grid-cols-2">{specials.map((item) => <button key={item.id} type="button" onClick={() => handleItemClick(item)} className="flex items-center justify-between rounded-lg border border-[#f0e5de] bg-[#fffaf7] px-4 py-3 text-left transition hover:-translate-y-0.5 hover:border-[#d66b45]"><span><span className="block text-sm font-bold">{item.name}</span><span className="mt-0.5 block text-xs text-[var(--menu-muted)]">{item.description}</span></span><span className="ml-3 shrink-0 text-sm font-extrabold text-[var(--color-primary)]">{item.price !== undefined ? `${RESTAURANT_INFO.currencySymbol}${item.price}` : item.priceLabel ?? ''}</span></button>)}</div>
             </div>
           </section>
         )}
@@ -91,7 +91,7 @@ function App() {
           <section className="flex min-h-[40vh] items-center justify-center px-5 py-16"><div className="text-center"><p className="text-xs font-bold uppercase tracking-[.16em] text-[#b78d7a]">Menu search</p><h2 className="font-display mt-2 text-2xl font-bold">No dishes found</h2><p className="mt-2 text-sm text-[var(--menu-muted)]">Try another dish name or reset the filters.</p><button type="button" onClick={clearFilters} className="mt-5 rounded-full bg-[var(--color-primary)] px-5 py-3 text-sm font-bold text-white">Show all dishes</button></div></section>
         )}
 
-        {hasActiveFilter && filteredCategories.length > 0 && <div className="border-t border-[#eadfd7] px-4 py-4"><div className="mx-auto flex max-w-5xl items-center justify-between rounded-xl border border-[#eadfd7] bg-white px-4 py-3"><p className="text-sm text-[var(--menu-muted)]">Showing <strong className="text-[var(--menu-text)]">{totalVisibleItems}</strong> {totalVisibleItems === 1 ? 'dish' : 'dishes'}</p><button type="button" onClick={clearFilters} className="text-sm font-bold text-[var(--color-primary)]">Clear</button></div></div>}
+        {hasActiveFilter && filteredCategories.length > 0 && <div className="border-t border-[#eadfd7] px-4 py-4"><div className="mx-auto flex max-w-4xl items-center justify-between rounded-xl border border-[#eadfd7] bg-white px-4 py-3"><p className="text-sm text-[var(--menu-muted)]">Showing <strong className="text-[var(--menu-text)]">{totalVisibleItems}</strong> {totalVisibleItems === 1 ? 'dish' : 'dishes'}</p><button type="button" onClick={clearFilters} className="text-sm font-bold text-[var(--color-primary)]">Clear</button></div></div>}
       </main>
 
       <Footer />
