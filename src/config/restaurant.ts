@@ -26,9 +26,9 @@ export interface RestaurantConfig {
   theme: RestaurantTheme;
 }
 
-// Keep the supplied restaurant logo as a stable browser URL instead of a Vite source import.
-// This avoids the broken-image issue seen on the deployed Cloudflare build when the asset path is rewritten.
-const SUPRABHATH_LOGO_URL = 'https://raw.githubusercontent.com/shiva31rama-cell/Restaurant-bhimavaram-supra/main/src/assets/logo/Screenshot%202026-09-05%20063640.png';
+// Immutable GitHub blob URL for the exact supplied Suprabhath logo.
+// Using a commit-pinned URL prevents stale/rewritten asset paths in the Cloudflare build.
+const SUPRABHATH_LOGO_URL = 'https://raw.githubusercontent.com/shiva31rama-cell/Restaurant-bhimavaram-supra/dc83243e4a5956338006fca4d30cc5d58dd42f30/src/assets/logo/Screenshot%202026-09-05%20063640.png';
 
 export const RESTAURANT_INFO: RestaurantConfig = {
   name: 'SUPRABHATH',
