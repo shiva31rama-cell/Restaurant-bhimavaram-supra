@@ -15,8 +15,12 @@ export const CategoryNavigation: React.FC<Props> = ({ categories, searchQuery, o
     const box = stripRef.current;
     const item = box?.querySelector<HTMLElement>(`[data-category-id="${id}"]`);
     if (!box || !item) return;
+    if (id === categories[0]?.id) {
+      box.scrollTo({ left: 0, behavior: 'auto' });
+      return;
+    }
     box.scrollTo({ left: Math.max(0, item.offsetLeft - box.clientWidth / 2 + item.clientWidth / 2), behavior: 'smooth' });
-  }, []);
+  }, [categories]);
 
   const go = useCallback((id: string) => {
     const section = document.getElementById(id);
@@ -28,6 +32,7 @@ export const CategoryNavigation: React.FC<Props> = ({ categories, searchQuery, o
 
   useEffect(() => {
     if (categories.length && !categories.some((c) => c.id === activeId)) setActiveId(categories[0].id);
+    stripRef.current?.scrollTo({ left: 0, behavior: 'auto' });
   }, [categories, activeId]);
 
   useEffect(() => {
@@ -53,7 +58,7 @@ export const CategoryNavigation: React.FC<Props> = ({ categories, searchQuery, o
     <div className="sticky top-[59px] z-40 border-b border-[#e9ddd5] bg-white shadow-[0_2px_10px_rgba(73,37,24,.055)] backdrop-blur-md">
       <div className="mx-auto max-w-5xl px-4 py-2.5 sm:px-5">
         <div className="flex items-center gap-2">
-          <div ref={stripRef} className="no-scrollbar flex min-w-0 flex-1 gap-2 overflow-x-auto" role="tablist" aria-label="Menu categories">
+          <div ref={stripRef} className="no-scrollbar flex min-w-0 flex-1 gap-2 overflow-x-auto px-0.5" role="tablist" aria-label="Menu categories">
             {categories.map((category) => {
               const active = category.id === activeId;
               return <button key={category.id} type="button" role="tab" aria-selected={active} data-category-id={category.id} onClick={() => go(category.id)} className={`inline-flex h-8 shrink-0 items-center rounded-full border px-3.5 text-[11px] font-bold transition ${active ? 'border-[#bd3024] bg-[#bd3024] text-white shadow-sm' : 'border-[#e9ded7] bg-white text-[#73594d] hover:border-[#d79a7e] hover:text-[#a92e22]'}`}>{category.name}</button>;
