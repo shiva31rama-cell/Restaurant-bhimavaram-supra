@@ -13,9 +13,6 @@ export const MenuSection: React.FC<MenuSectionProps> = React.memo(({ category, o
   const sectionRef = useRef<HTMLElement>(null);
   const [mobileImageScale, setMobileImageScale] = useState(1);
 
-  // Keep the category image beside the item grid while subtly shrinking it as
-  // the user moves down through the category. Scrolling upward grows it again.
-  // The calculation only runs while this section is near the viewport.
   useEffect(() => {
     let frame = 0;
 
@@ -66,24 +63,25 @@ export const MenuSection: React.FC<MenuSectionProps> = React.memo(({ category, o
           <span className="hidden shrink-0 text-[9px] font-semibold uppercase tracking-[.16em] text-[#aa897b] sm:block">Multi Cuisine</span>
         </header>
 
-        {/* Mobile: category image stays in its own narrow left column. The item cards
-            are completely separate and remain a two-column grid on the right. */}
-        <div className="grid grid-cols-[clamp(78px,24vw,108px)_minmax(0,1fr)] items-start gap-1.5 sm:hidden">
+        {/* MOBILE: the category photo is a dedicated vertical side panel.
+            It never becomes a menu-item column. The dishes stay in two clean
+            columns on the right. */}
+        <div className="grid grid-cols-[clamp(96px,27vw,128px)_minmax(0,1fr)] items-start gap-2 sm:hidden">
           <div className="sticky top-[156px] self-start">
             <div
-              className="mx-auto w-full origin-top overflow-hidden rounded-lg border border-[#eadfd7] bg-white shadow-[0_3px_10px_rgba(81,47,31,.08)] transition-transform duration-200 ease-out"
+              className="mx-auto w-full origin-top overflow-hidden rounded-xl border border-[#eadfd7] bg-white shadow-[0_3px_10px_rgba(81,47,31,.08)] transition-transform duration-200 ease-out"
               style={{ transform: `scale(${mobileImageScale})` }}
             >
-              <div className="relative aspect-[3/4] overflow-hidden">
+              <div className="relative h-[150px] min-[380px]:h-[165px] min-[430px]:h-[180px] overflow-hidden">
                 <img
                   src={categoryImage}
                   alt={`${category.name} at Suprabhath`}
                   loading="lazy"
                   decoding="async"
-                  className="h-full w-full object-cover"
+                  className="block h-full w-full object-cover"
                 />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent px-1 pb-1 pt-5">
-                  <span className="block truncate text-[6px] font-bold uppercase tracking-[.1em] text-white">{category.name}</span>
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/65 to-transparent px-1.5 pb-1.5 pt-7">
+                  <span className="block truncate text-[7px] font-bold uppercase tracking-[.1em] text-white">{category.name}</span>
                 </div>
               </div>
             </div>
@@ -96,7 +94,7 @@ export const MenuSection: React.FC<MenuSectionProps> = React.memo(({ category, o
           </div>
         </div>
 
-        {/* Desktop/tablet: preserve the established side image + item grid layout. */}
+        {/* DESKTOP/TABLET: preserve the side image + item grid layout. */}
         <div className="hidden sm:grid sm:grid-cols-[clamp(120px,36vw,150px)_minmax(0,1fr)] sm:items-start sm:gap-4 lg:grid-cols-[150px_minmax(0,1fr)]">
           <div className="overflow-hidden rounded-xl border border-[#eadfd7] bg-white shadow-[0_3px_10px_rgba(81,47,31,.045)] lg:sticky lg:top-[118px]">
             <div className="relative aspect-[3/4] overflow-hidden">
