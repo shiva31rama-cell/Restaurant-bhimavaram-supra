@@ -25,11 +25,11 @@ export const MenuSection: React.FC<MenuSectionProps> = React.memo(({ category, o
         const rect = section.getBoundingClientRect();
         if (rect.bottom < -260 || rect.top > window.innerHeight + 260) return;
 
+        // The image gently shrinks as its category section moves upward.
         const stickyTop = 126;
         const passed = Math.max(0, stickyTop - rect.top);
         const progress = Math.min(1, passed / 220);
         const nextScale = 1 - progress * 0.16;
-
         setMobileImageScale((previous) => Math.abs(previous - nextScale) < 0.01 ? previous : nextScale);
       });
     };
@@ -63,29 +63,29 @@ export const MenuSection: React.FC<MenuSectionProps> = React.memo(({ category, o
           <span className="hidden shrink-0 text-[9px] font-semibold uppercase tracking-[.16em] text-[#aa897b] sm:block">Multi Cuisine</span>
         </header>
 
-        {/* MOBILE: one dedicated vertical category-image column + two menu-item columns. */}
-        <div className="grid grid-cols-[clamp(80px,25vw,110px)_minmax(0,1fr)] items-start gap-2 sm:hidden">
-          <div className="sticky top-[126px] self-start">
+        {/* MOBILE: fixed-width vertical category image on the left; menu items stay in two columns on the right. */}
+        <div className="category-mobile-layout grid grid-cols-[clamp(104px,30vw,150px)_minmax(0,1fr)] items-start gap-2 sm:hidden">
+          <div className="category-mobile-image-column sticky top-[126px] self-start">
             <div
-              className="w-full origin-top overflow-hidden rounded-xl border border-[#eadfd7] bg-white shadow-[0_3px_10px_rgba(81,47,31,.08)] transition-transform duration-200 ease-out"
+              className="category-mobile-image-shell w-full origin-top overflow-hidden rounded-xl border border-[#eadfd7] bg-white shadow-[0_3px_10px_rgba(81,47,31,.08)] transition-transform duration-200 ease-out"
               style={{ transform: `scale(${mobileImageScale})` }}
             >
-              <div className="relative aspect-[3/4] w-full overflow-hidden">
+              <div className="category-mobile-image-frame relative w-full overflow-hidden">
                 <img
                   src={categoryImage}
                   alt={`${category.name} at Suprabhath`}
                   loading="lazy"
                   decoding="async"
-                  className="block h-full w-full object-cover"
+                  className="category-mobile-image block h-full w-full object-cover"
                 />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/65 to-transparent px-1 pb-1 pt-7">
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/65 to-transparent px-1.5 pb-1.5 pt-8">
                   <span className="block truncate text-[7px] font-bold uppercase tracking-[.08em] text-white">{category.name}</span>
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="grid min-w-0 grid-cols-2 items-start gap-1.5">
+          <div className="category-mobile-items grid min-w-0 grid-cols-2 items-start gap-1.5">
             {category.items.map((item) => (
               <MenuItem key={item.id} item={item} categoryName={category.name} onClick={onItemClick} />
             ))}
