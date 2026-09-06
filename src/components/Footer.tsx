@@ -1,13 +1,14 @@
 import React from 'react';
 import { Clock3, Facebook, Instagram, MapPin, Navigation, Phone, Mail } from 'lucide-react';
 import { RESTAURANT_INFO } from '../config/restaurant';
+import logoAsset from '../assets/logo/Screenshot 2026-09-05 063640.png';
 
 export const Footer: React.FC = () => {
-  const { name, logo, tagline, address, phone, secondaryPhone, email, instagramUrl, facebookUrl, openingHours, googleMapsUrl } = RESTAURANT_INFO;
+  const { name, tagline, address, phone, secondaryPhone, email, instagramUrl, facebookUrl, openingHours, googleMapsUrl } = RESTAURANT_INFO;
   return (
     <footer id="contact" className="border-t border-[#eadfd7] bg-white">
       <section className="border-y border-[#eadfd7] bg-[#fffaf7] px-5 py-10 text-center sm:py-12">
-        <img src={logo} alt={`${name} restaurant logo`} width={88} height={88} className="mx-auto h-20 w-20 object-contain sm:h-[88px] sm:w-[88px]" />
+        <img src={logoAsset} alt={`${name} restaurant logo`} width={88} height={88} className="mx-auto h-20 w-20 object-contain sm:h-[88px] sm:w-[88px]" />
         <p className="mt-4 text-[10px] font-bold uppercase tracking-[.22em] text-[#bd3024]">Suprabhath Multi Cuisine Restaurant</p>
         <h2 className="mt-2 font-display text-3xl font-bold text-[#3b2922] sm:text-4xl">Experience the Suprabhath Difference</h2>
         <p className="mx-auto mt-2 max-w-xl text-sm text-[#8c6d5f]">Visit us in Bhimavaram and enjoy authentic multi-cuisine food served with care.</p>
@@ -24,7 +25,7 @@ export const Footer: React.FC = () => {
 
       <div className="mx-auto max-w-4xl px-5 py-9 sm:px-6">
         <div id="about" className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          <div><img src={logo} alt={`${name} logo`} width={64} height={64} className="h-14 w-14 object-contain" /><h3 className="mt-3 font-display text-xl font-bold text-[#c33a22]">{name}</h3><p className="mt-2 text-xs leading-5 text-[#84675a]">{tagline}. Authentic flavours, generous portions and a warm family dining experience.</p></div>
+          <div><img src={logoAsset} alt={`${name} logo`} width={64} height={64} className="h-14 w-14 object-contain" /><h3 className="mt-3 font-display text-xl font-bold text-[#c33a22]">{name}</h3><p className="mt-2 text-xs leading-5 text-[#84675a]">{tagline}. Authentic flavours, generous portions and a warm family dining experience.</p></div>
           <div><h4 className="font-display text-sm font-bold text-[#3b2922]">Quick Links</h4><div className="mt-3 space-y-2 text-xs text-[#806356]"><a className="block hover:text-[#bd3525]" href="#top">Home</a><a className="block hover:text-[#bd3525]" href="#menu">Menu</a><a className="block hover:text-[#bd3525]" href="#about">About Us</a><a className="block hover:text-[#bd3525]" href="#contact">Contact</a></div></div>
           <div><h4 className="font-display text-sm font-bold text-[#3b2922]">Contact Info</h4><div className="mt-3 space-y-2.5 text-xs text-[#806356]"><p className="flex gap-2"><MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#c13a25]" />{address}</p>{phone && <a className="flex gap-2 hover:text-[#bd3525]" href={`tel:${phone}`}><Phone className="h-3.5 w-3.5 shrink-0 text-[#c13a25]" />{phone}</a>}{secondaryPhone && <a className="flex gap-2 hover:text-[#bd3525]" href={`tel:${secondaryPhone}`}><Phone className="h-3.5 w-3.5 shrink-0 text-[#c13a25]" />{secondaryPhone}</a>}{email && <a className="flex gap-2 break-all hover:text-[#bd3525]" href={`mailto:${email}`}><Mail className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#c13a25]" />{email}</a>}</div></div>
           <div><h4 className="font-display text-sm font-bold text-[#3b2922]">Opening Hours</h4><p className="mt-3 flex gap-2 text-xs leading-5 text-[#806356]"><Clock3 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#c13a25]" />{openingHours ?? 'Monday – Sunday'}</p></div>
