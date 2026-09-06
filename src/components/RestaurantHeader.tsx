@@ -15,8 +15,8 @@ export const RestaurantHeader: React.FC = () => {
     <header id="top" className="sticky top-0 z-50 border-b border-[#eadfd7] bg-white/98 shadow-[0_2px_12px_rgba(91,45,27,.07)] backdrop-blur-md">
       <div className="mx-auto flex h-[58px] max-w-5xl items-center justify-between gap-4 px-4 sm:px-5">
         <a href="#top" className="flex min-w-0 items-center gap-2.5" aria-label={`${name} home`}>
-          <div className={`h-9 w-9 shrink-0 overflow-hidden rounded-full bg-[#fff8f2] ${entered ? 'motion-safe:animate-brand-logo-in' : 'opacity-0'}`}>
-            <img src={logo} alt={`${name} restaurant logo`} className="h-full w-full object-contain" width={36} height={36} />
+          <div className={`h-10 w-10 shrink-0 overflow-hidden bg-white ${entered ? 'motion-safe:animate-brand-logo-in' : 'opacity-0'}`}>
+            <img src={logo} alt={`${name} restaurant logo`} className="h-full w-full object-contain" width={40} height={40} />
           </div>
           <div className="min-w-0 leading-none">
             <div className="font-display truncate text-[19px] font-bold tracking-tight text-[#c33a22] sm:text-[21px]">Suprabhath</div>
