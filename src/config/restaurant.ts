@@ -1,5 +1,3 @@
-import logoAsset from '../assets/logo/Screenshot 2026-09-05 063640.png';
-
 export interface RestaurantTheme {
   primary: string;
   hover: string;
@@ -28,9 +26,13 @@ export interface RestaurantConfig {
   theme: RestaurantTheme;
 }
 
+// Keep the supplied restaurant logo as a stable browser URL instead of a Vite source import.
+// This avoids the broken-image issue seen on the deployed Cloudflare build when the asset path is rewritten.
+const SUPRABHATH_LOGO_URL = 'https://raw.githubusercontent.com/shiva31rama-cell/Restaurant-bhimavaram-supra/main/src/assets/logo/Screenshot%202026-09-05%20063640.png';
+
 export const RESTAURANT_INFO: RestaurantConfig = {
   name: 'SUPRABHATH',
-  logo: logoAsset,
+  logo: SUPRABHATH_LOGO_URL,
   tagline: 'The Multi Cuisine Food Mansion',
   description: 'Explore authentic and delicious multi-cuisine food in Bhimavaram.',
   address: '3-1-87, Beside Kishore Petrol Bunk, Undi Road, Bhimavaram - 534202, West Godavari Dist, Andhra Pradesh.',
