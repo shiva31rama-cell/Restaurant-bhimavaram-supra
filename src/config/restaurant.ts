@@ -43,9 +43,9 @@ export const RESTAURANT_INFO: RestaurantConfig = {
   theme: {
     primary: '#BD3024',
     hover: '#A5241B',
-    light: '#FFF0E8',
+    light: '#FFF7F2',
     accent: '#EF7B2B',
-    pageBackground: '#F8F1EB',
-    surface: '#FFFAF7',
+    pageBackground: '#FFFFFF',
+    surface: '#FFFFFF',
   },
 };
