@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { Sparkles } from 'lucide-react';
+import { MapPin, Phone } from 'lucide-react';
 import { RESTAURANT_INFO } from '../config/restaurant';
 
 export const RestaurantHeader: React.FC = () => {
-  const { name, logo, tagline, description } = RESTAURANT_INFO;
+  const { name, logo, tagline, phone, googleMapsUrl } = RESTAURANT_INFO;
   const [entered, setEntered] = useState(false);
 
   useEffect(() => {
@@ -12,30 +12,32 @@ export const RestaurantHeader: React.FC = () => {
   }, []);
 
   return (
-    <header className="border-b border-slate-200 bg-white">
-      <div className="mx-auto flex max-w-5xl flex-col items-center px-4 pb-5 pt-5 text-center sm:pb-7 sm:pt-7">
-        <div className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5">
-          <Sparkles className="h-3 w-3 text-slate-500" />
-          <span className="text-[9px] font-bold uppercase tracking-[.18em] text-slate-500">Authentic Multi-Cuisine</span>
-        </div>
-
-        <div className={`motion-safe:animate-brand-logo-in ${entered ? '' : 'opacity-0'}`} style={{ perspective: '700px' }}>
-          <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-full border border-slate-200 bg-white shadow-sm sm:h-24 sm:w-24">
-            <img src={logo} alt={`${name} restaurant logo`} width={96} height={96} loading="eager" decoding="async" className="h-full w-full object-contain p-2" />
+    <header id="top" className="sticky top-0 z-50 border-b border-[#eadfd7] bg-white/95 shadow-[0_2px_14px_rgba(91,45,27,.08)] backdrop-blur-md">
+      <div className="mx-auto flex h-[68px] max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+        <a href="#top" className="flex min-w-0 items-center gap-2.5" aria-label={`${name} home`}>
+          <div className={`h-10 w-10 shrink-0 overflow-hidden rounded-full bg-[#fff8f2] ${entered ? 'motion-safe:animate-brand-logo-in' : 'opacity-0'}`}>
+            <img src={logo} alt={`${name} restaurant logo`} className="h-full w-full object-contain" width={40} height={40} />
           </div>
-        </div>
+          <div className="min-w-0 leading-none">
+            <div className="font-display truncate text-[20px] font-bold tracking-tight text-[#c33a22] sm:text-[22px]">Suprabhath</div>
+            <div className="mt-1 hidden text-[8px] font-semibold uppercase tracking-[.12em] text-[#8e6d5e] sm:block">Multi Cuisine Restaurant</div>
+          </div>
+        </a>
 
-        <div className={`motion-safe:animate-brand-reveal ${entered ? '' : 'opacity-0'}`}>
-          <h1 className="mt-3 text-2xl font-black uppercase tracking-[-.035em] text-slate-950 sm:text-3xl">{name}</h1>
-          <p className="mt-1 text-sm font-semibold text-slate-600 sm:text-base">{tagline}</p>
-          {description && <p className="mx-auto mt-2 max-w-xl text-xs leading-5 text-slate-500 sm:text-sm">{description}</p>}
-        </div>
+        <nav className="hidden items-center gap-7 md:flex" aria-label="Primary navigation">
+          <a href="#top" className="nav-link nav-link-active">Home</a>
+          <a href="#menu" className="nav-link">Menu</a>
+          <a href="#about" className="nav-link">About</a>
+          <a href="#contact" className="nav-link">Contact</a>
+        </nav>
 
-        <div className="mt-3 flex items-center gap-2 text-[9px] font-bold uppercase tracking-[.18em] text-slate-400">
-          <span className="h-1.5 w-1.5 rounded-full bg-slate-900" />
-          <span>Digital Menu</span><span>•</span><span>Choose a category to jump</span>
+        <div className="flex shrink-0 items-center gap-2">
+          {phone && <a href={`tel:${phone}`} className="hidden h-9 items-center gap-1.5 rounded-lg border border-[#e7d4c9] bg-white px-3 text-xs font-semibold text-[#674c40] transition hover:border-[#c94a2b] sm:inline-flex"><Phone className="h-3.5 w-3.5" /> Call Us</a>}
+          {googleMapsUrl && <a href={googleMapsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#c93225] px-3.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#a9241b]"><MapPin className="h-3.5 w-3.5" /> Find Us</a>}
         </div>
       </div>
+      <div className="h-px bg-gradient-to-r from-transparent via-[#efb28f] to-transparent" />
+      <div className="mx-auto max-w-6xl px-4 pb-1 text-center text-[9px] font-medium text-[#9d7a6b] md:hidden">{tagline}</div>
     </header>
   );
 };
