@@ -1,5 +1,5 @@
 import React from 'react';
-import { Clock3, Facebook, Instagram, MapPin, Navigation, Phone, Mail } from 'lucide-react';
+import { Clock3, MapPin, Navigation, Phone, Mail } from 'lucide-react';
 import { RESTAURANT_INFO } from '../config/restaurant';
 
 export const Footer: React.FC = () => {
@@ -16,8 +16,8 @@ export const Footer: React.FC = () => {
           {googleMapsUrl && <a href={googleMapsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#e2cfc4] bg-white px-5 text-xs font-bold text-[#704f43] transition hover:border-[#bd3024] hover:text-[#bd3024]"><Navigation className="h-3.5 w-3.5" /> Find Us</a>}
         </div>
         <div className="mt-4 flex flex-wrap justify-center gap-2">
-          {instagramUrl && <a href={instagramUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 items-center gap-2 rounded-full border border-[#eadfd7] bg-white px-4 text-[11px] font-bold text-[#704f43] hover:border-[#bd3024] hover:text-[#bd3024]"><Instagram className="h-3.5 w-3.5" /> Instagram</a>}
-          {facebookUrl && <a href={facebookUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 items-center gap-2 rounded-full border border-[#eadfd7] bg-white px-4 text-[11px] font-bold text-[#704f43] hover:border-[#bd3024] hover:text-[#bd3024]"><Facebook className="h-3.5 w-3.5" /> Facebook</a>}
+          {instagramUrl && <a href={instagramUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 items-center gap-2 rounded-full border border-[#eadfd7] bg-white px-4 text-[11px] font-bold text-[#704f43] hover:border-[#bd3024] hover:text-[#bd3024]">Instagram</a>}
+          {facebookUrl && <a href={facebookUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 items-center gap-2 rounded-full border border-[#eadfd7] bg-white px-4 text-[11px] font-bold text-[#704f43] hover:border-[#bd3024] hover:text-[#bd3024]">Facebook</a>}
           {email && <a href={`mailto:${email}`} className="inline-flex h-9 items-center gap-2 rounded-full border border-[#eadfd7] bg-white px-4 text-[11px] font-bold text-[#704f43] hover:border-[#bd3024] hover:text-[#bd3024]"><Mail className="h-3.5 w-3.5" /> Email</a>}
         </div>
       </section>
