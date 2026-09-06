@@ -42,7 +42,7 @@ img { display: block; max-width: 100%; }
 .menu-hero::before { width: 220px; height: 220px; left: -90px; top: -125px; }
 .menu-hero::after { width: 170px; height: 170px; right: -70px; bottom: -115px; }
 
-.menu-performance-section:nth-child(even) { background: #fffaf7; }
+.menu-performance-section { content-visibility: auto; contain-intrinsic-size: auto 520px; background: #ffffff; }
 
 @keyframes menuEnter { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes brandReveal { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
@@ -51,7 +51,6 @@ img { display: block; max-width: 100%; }
 .animate-brand-reveal { animation: brandReveal 180ms ease-out both; }
 .animate-brand-logo-in { animation: brandLogoIn 300ms cubic-bezier(.22,.7,.26,1) both; }
 
-.menu-performance-section { content-visibility: auto; contain-intrinsic-size: auto 520px; }
 :focus-visible { outline: 2px solid #bd3024; outline-offset: 3px; }
 
 @media (max-width: 640px) { html { scroll-padding-top: 126px; } }
