@@ -3,7 +3,7 @@ import { MapPin, Phone } from 'lucide-react';
 import { RESTAURANT_INFO } from '../config/restaurant';
 
 export const RestaurantHeader: React.FC = () => {
-  const { name, tagline, phone, googleMapsUrl, logo } = RESTAURANT_INFO;
+  const { name, tagline, phone, googleMapsUrl, instagramUrl, facebookUrl, logo } = RESTAURANT_INFO;
   const [entered, setEntered] = useState(false);
 
   useEffect(() => {
@@ -19,7 +19,7 @@ export const RestaurantHeader: React.FC = () => {
 
   return (
     <header id="top" className="sticky top-0 z-50 border-b border-[#eadfd7] bg-white/98 shadow-[0_2px_12px_rgba(91,45,27,.07)] backdrop-blur-md">
-      <div className="mx-auto flex h-[58px] max-w-5xl items-center justify-between gap-4 px-4 sm:px-5">
+      <div className="mx-auto flex h-[58px] max-w-5xl items-center justify-between gap-3 px-4 sm:px-5">
         <a href="#top" className="flex min-w-0 items-center gap-2.5" aria-label={`${name} home`}>
           <div className={`h-10 w-10 shrink-0 overflow-hidden bg-white ${entered ? 'motion-safe:animate-brand-logo-in' : 'opacity-0'}`}>
             <img src={logo} onError={handleLogoError} alt={`${name} restaurant logo`} className="h-full w-full object-contain" width={40} height={40} />
@@ -37,7 +37,17 @@ export const RestaurantHeader: React.FC = () => {
           <a href="#contact" className="nav-link">Contact</a>
         </nav>
 
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          {instagramUrl && (
+            <a href={instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Suprabhath on Instagram" className="inline-flex h-8 items-center justify-center rounded-full border border-[#e7d4c9] bg-white px-2.5 text-[9px] font-semibold text-[#674c40] transition hover:border-[#c94a2b] hover:text-[#c33a22] sm:px-3 sm:text-[10px]">
+              Instagram
+            </a>
+          )}
+          {facebookUrl && (
+            <a href={facebookUrl} target="_blank" rel="noopener noreferrer" aria-label="Suprabhath on Facebook" className="inline-flex h-8 items-center justify-center rounded-full border border-[#e7d4c9] bg-white px-2.5 text-[9px] font-semibold text-[#674c40] transition hover:border-[#c94a2b] hover:text-[#c33a22] sm:px-3 sm:text-[10px]">
+              Facebook
+            </a>
+          )}
           {phone && <a href={`tel:${phone}`} className="hidden h-8 items-center gap-1.5 rounded-lg border border-[#e7d4c9] bg-white px-3 text-[11px] font-semibold text-[#674c40] transition hover:border-[#c94a2b] sm:inline-flex"><Phone className="h-3.5 w-3.5" /> Call Us</a>}
           {googleMapsUrl && <a href={googleMapsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#c93225] px-3.5 text-[11px] font-bold text-white shadow-sm transition hover:bg-[#a9241b]"><MapPin className="h-3.5 w-3.5" /> Find Us</a>}
         </div>
