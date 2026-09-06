@@ -65,10 +65,10 @@ function App() {
 
       <main id="menu" className="bg-[var(--menu-bg)]">
         <section className="menu-hero">
-          <div className="mx-auto max-w-5xl px-5 py-12 text-center sm:py-14">
-            <p className="mb-2 text-[11px] font-bold uppercase tracking-[.28em] text-white/80">Suprabhath Multi Cuisine Restaurant</p>
-            <h1 className="font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">Our Menu</h1>
-            <p className="mx-auto mt-3 max-w-2xl text-sm text-white/90 sm:text-base">Explore our delicious selection of authentic Indian cuisine, prepared with care and served fresh in Bhimavaram.</p>
+          <div className="mx-auto max-w-5xl px-5 py-10 text-center sm:py-12">
+            <p className="mb-2 text-[11px] font-bold uppercase tracking-[.28em] text-[#bd3024]">Suprabhath Multi Cuisine Restaurant</p>
+            <h1 className="font-display text-4xl font-bold tracking-tight text-[#3b2922] sm:text-5xl">Our Menu</h1>
+            <p className="mx-auto mt-3 max-w-2xl text-sm text-[#8c6d5f] sm:text-base">Explore our delicious selection of authentic Indian cuisine, prepared with care and served fresh in Bhimavaram.</p>
           </div>
         </section>
 
