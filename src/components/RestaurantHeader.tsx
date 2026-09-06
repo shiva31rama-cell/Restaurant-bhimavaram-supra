@@ -1,10 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { MapPin, Phone } from 'lucide-react';
 import { RESTAURANT_INFO } from '../config/restaurant';
-import logoAsset from '../assets/logo/Screenshot 2026-09-05 063640.png';
 
 export const RestaurantHeader: React.FC = () => {
-  const { name, tagline, phone, googleMapsUrl } = RESTAURANT_INFO;
+  const { name, tagline, phone, googleMapsUrl, logo } = RESTAURANT_INFO;
   const [entered, setEntered] = useState(false);
 
   useEffect(() => {
@@ -17,7 +16,7 @@ export const RestaurantHeader: React.FC = () => {
       <div className="mx-auto flex h-[58px] max-w-5xl items-center justify-between gap-4 px-4 sm:px-5">
         <a href="#top" className="flex min-w-0 items-center gap-2.5" aria-label={`${name} home`}>
           <div className={`h-10 w-10 shrink-0 overflow-hidden bg-white ${entered ? 'motion-safe:animate-brand-logo-in' : 'opacity-0'}`}>
-            <img src={logoAsset} alt={`${name} restaurant logo`} className="h-full w-full object-contain" width={40} height={40} />
+            <img src={logo} alt={`${name} restaurant logo`} className="h-full w-full object-contain" width={40} height={40} />
           </div>
           <div className="min-w-0 leading-none">
             <div className="font-display truncate text-[19px] font-bold tracking-tight text-[#c33a22] sm:text-[21px]">Suprabhath</div>
