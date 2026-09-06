@@ -65,20 +65,20 @@ function App() {
 
       <main id="menu" className="bg-[var(--menu-bg)]">
         <section className="menu-hero">
-          <div className="mx-auto max-w-4xl px-5 py-9 text-center sm:py-10">
-            <p className="mb-2 text-[10px] font-bold uppercase tracking-[.28em] text-[#bd3024]">Suprabhath Multi Cuisine Restaurant</p>
-            <h1 className="font-display text-4xl font-bold tracking-tight text-[#3b2922] sm:text-[46px]">Our Menu</h1>
-            <p className="mx-auto mt-2 max-w-2xl text-sm text-[#8c6d5f] sm:text-[15px]">Explore our delicious selection of authentic Indian cuisine, prepared with care and served fresh in Bhimavaram.</p>
+          <div className="mx-auto max-w-4xl px-4 py-4 text-center sm:px-5 sm:py-10">
+            <p className="mb-1 text-[8px] font-bold uppercase tracking-[.24em] text-[#bd3024] sm:mb-2 sm:text-[10px] sm:tracking-[.28em]">Suprabhath Multi Cuisine Restaurant</p>
+            <h1 className="font-display text-[30px] font-bold leading-tight tracking-tight text-[#3b2922] sm:text-[46px]">Our Menu</h1>
+            <p className="mx-auto mt-1 max-w-2xl text-[11px] leading-4 text-[#8c6d5f] sm:mt-2 sm:text-[15px]">Explore our delicious selection of authentic Indian cuisine, prepared with care and served fresh in Bhimavaram.</p>
           </div>
         </section>
 
         <CategoryNavigation categories={filteredCategories} searchQuery={searchQuery} onSearchChange={setSearchQuery} menuFilter={menuFilter} onFilterChange={setMenuFilter} />
 
         {specials.length > 0 && !hasActiveFilter && (
-          <section className="px-4 py-5 sm:px-5">
-            <div className="mx-auto max-w-4xl rounded-xl border border-[#ead8cd] bg-white p-4 shadow-sm">
-              <div className="flex items-center gap-2 text-[var(--color-primary)]"><Sparkles className="h-4 w-4" /><span className="text-[10px] font-bold uppercase tracking-[.18em]">Suprabhath Specials</span></div>
-              <div className="mt-3 grid gap-2 sm:grid-cols-2">{specials.map((item) => <button key={item.id} type="button" onClick={() => handleItemClick(item)} className="flex items-center justify-between rounded-lg border border-[#f0e5de] bg-[#fffaf7] px-4 py-3 text-left transition hover:-translate-y-0.5 hover:border-[#d66b45]"><span><span className="block text-sm font-bold">{item.name}</span><span className="mt-0.5 block text-xs text-[var(--menu-muted)]">{item.description}</span></span><span className="ml-3 shrink-0 text-sm font-extrabold text-[var(--color-primary)]">{item.price !== undefined ? `${RESTAURANT_INFO.currencySymbol}${item.price}` : item.priceLabel ?? ''}</span></button>)}</div>
+          <section className="px-2.5 py-3 sm:px-5 sm:py-5">
+            <div className="mx-auto max-w-4xl rounded-xl border border-[#ead8cd] bg-white p-3 shadow-sm sm:p-4">
+              <div className="flex items-center gap-2 text-[var(--color-primary)]"><Sparkles className="h-4 w-4" /><span className="text-[9px] font-bold uppercase tracking-[.18em]">Suprabhath Specials</span></div>
+              <div className="mt-2 grid grid-cols-2 gap-1.5 sm:mt-3 sm:grid-cols-2 sm:gap-2">{specials.map((item) => <button key={item.id} type="button" onClick={() => handleItemClick(item)} className="flex items-center justify-between rounded-lg border border-[#f0e5de] bg-[#fffaf7] px-2.5 py-2 text-left transition hover:-translate-y-0.5 hover:border-[#d66b45] sm:px-4 sm:py-3"><span className="min-w-0"><span className="block truncate text-[10px] font-bold sm:text-sm">{item.name}</span><span className="mt-0.5 hidden text-xs text-[var(--menu-muted)] sm:block">{item.description}</span></span><span className="ml-2 shrink-0 text-[10px] font-extrabold text-[var(--color-primary)] sm:text-sm">{item.price !== undefined ? `${RESTAURANT_INFO.currencySymbol}${item.price}` : item.priceLabel ?? ''}</span></button>)}</div>
             </div>
           </section>
         )}
@@ -96,7 +96,7 @@ function App() {
 
       <Footer />
 
-      {selectedItem && <Suspense fallback={<div className="fixed inset-0 z-[100] grid place-items-center bg-[#3a170d]/50 backdrop-blur-sm" role="status"><div className="rounded-2xl bg-white px-6 py-5 text-sm font-bold shadow-2xl">Loading dish details…</div></div>}><MenuItemDetails item={selectedItem} onClose={handleCloseDetails} /></Suspense>}
+      {selectedItem && <Suspense fallback={<div className="fixed inset-0 z-[100] grid place-items-center bg-[#3a170d]/50 backdrop-blur-sm" role="status"><div className="rounded-2xl bg-white px-6 py-5 text-sm font-bold shadow-2xl">Loading dish details…</div></Suspense>}><MenuItemDetails item={selectedItem} onClose={handleCloseDetails} /></Suspense>}
     </div>
   );
 }
