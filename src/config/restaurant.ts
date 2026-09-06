@@ -17,7 +17,9 @@ export interface RestaurantConfig {
   address: string;
   phone?: string;
   secondaryPhone?: string;
+  email?: string;
   instagramUrl?: string;
+  facebookUrl?: string;
   googleMapsUrl?: string;
   currencySymbol: string;
   currencyCode: string;
@@ -31,10 +33,12 @@ export const RESTAURANT_INFO: RestaurantConfig = {
   logo: logoAsset,
   tagline: 'The Multi Cuisine Food Mansion',
   description: 'Explore authentic and delicious multi-cuisine food in Bhimavaram.',
-  address: 'Undi Road, beside Kishore Petrol Bunk, Balusumoodi, Bhimavaram, Andhra Pradesh 534202',
+  address: '3-1-87, Beside Kishore Petrol Bunk, Undi Road, Bhimavaram - 534202, West Godavari Dist, Andhra Pradesh.',
   phone: '7799066644',
   secondaryPhone: '8816222239',
-  instagramUrl: undefined,
+  email: 'suprabhathfoods@gmail.com',
+  instagramUrl: 'https://www.instagram.com/suprabhathfoods?stkn=MXY5czl1dDgyb2M2dg==',
+  facebookUrl: 'https://www.facebook.com/Suprabhaath/',
   googleMapsUrl: 'https://www.google.com/maps/place/Suprabath+Restaurant/@16.5453424,81.5179814,17z/data=!3m1!4b1!4m6!3m5!1s0x3a37d2ab66b8ec6b:0xd03b102343d49a96!8m2!3d16.5453424!4d81.5179814!16s%2Fg%2F11bwz05g8l!18m1!1e1?entry=ttu',
   currencySymbol: '₹',
   currencyCode: 'INR',
