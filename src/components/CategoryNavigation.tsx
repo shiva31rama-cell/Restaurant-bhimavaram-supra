@@ -36,37 +36,37 @@ export const CategoryNavigation: React.FC<Props> = ({ categories, searchQuery, o
       const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => Math.abs(a.boundingClientRect.top) - Math.abs(b.boundingClientRect.top));
       const id = visible[0]?.target.id;
       if (id) { setActiveId(id); center(id); }
-    }, { rootMargin: '-18% 0px -70% 0px', threshold: 0 });
+    }, { rootMargin: '-14% 0px -72% 0px', threshold: 0 });
     ids.forEach((id) => { const el = document.getElementById(id); if (el) observer.observe(el); });
     return () => observer.disconnect();
   }, [ids, center]);
 
   const FilterButton = ({ filter }: { filter: MenuFilter }) => {
     const active = menuFilter === filter;
-    return <button type="button" aria-pressed={active} onClick={() => onFilterChange(filter)} className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-4 text-xs font-bold transition ${active ? 'border-[#bf2f24] bg-[#bf2f24] text-white shadow-sm' : 'border-[#eadfd7] bg-white text-[#73594d] hover:border-[#d59a7e] hover:text-[#a72b1f]'}`}>
-      {filter === 'all' ? <Utensils className="h-3.5 w-3.5" /> : filter === 'veg' ? <Leaf className="h-3.5 w-3.5" /> : <span className="h-3 w-3 rounded-full border-2 border-current" />}
+    return <button type="button" aria-pressed={active} onClick={() => onFilterChange(filter)} className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-[11px] font-bold transition ${active ? 'border-[#bf2f24] bg-[#bf2f24] text-white shadow-sm' : 'border-[#eadfd7] bg-white text-[#73594d] hover:border-[#d59a7e] hover:text-[#a72b1f]'}`}>
+      {filter === 'all' ? <Utensils className="h-3 w-3" /> : filter === 'veg' ? <Leaf className="h-3 w-3" /> : <span className="h-3 w-3 rounded-full border-2 border-current" />}
       {filter === 'nonveg' ? 'Non-Veg' : filter === 'veg' ? 'Veg' : 'All'}
     </button>;
   };
 
   return (
-    <div className="sticky top-[69px] z-40 border-b border-[#e9ddd5] bg-white/96 shadow-[0_3px_12px_rgba(73,37,24,.06)] backdrop-blur-md">
-      <div className="mx-auto max-w-5xl px-4 py-3 sm:px-5">
+    <div className="sticky top-[59px] z-40 border-b border-[#e9ddd5] bg-white/98 shadow-[0_2px_10px_rgba(73,37,24,.055)] backdrop-blur-md">
+      <div className="mx-auto max-w-4xl px-4 py-2.5 sm:px-5">
         <div className="flex items-center gap-2">
           <div ref={stripRef} className="no-scrollbar flex min-w-0 flex-1 gap-2 overflow-x-auto" role="tablist" aria-label="Menu categories">
             {categories.map((category) => {
               const active = category.id === activeId;
-              return <button key={category.id} type="button" role="tab" aria-selected={active} data-category-id={category.id} onClick={() => go(category.id)} className={`inline-flex h-9 shrink-0 items-center rounded-full border px-4 text-xs font-bold transition ${active ? 'border-[#bd3024] bg-[#bd3024] text-white shadow-sm' : 'border-[#e9ded7] bg-[#faf7f4] text-[#73594d] hover:border-[#d79a7e] hover:text-[#a92e22]'}`}>{category.name}</button>;
+              return <button key={category.id} type="button" role="tab" aria-selected={active} data-category-id={category.id} onClick={() => go(category.id)} className={`inline-flex h-8 shrink-0 items-center rounded-full border px-3.5 text-[11px] font-bold transition ${active ? 'border-[#bd3024] bg-[#bd3024] text-white shadow-sm' : 'border-[#e9ded7] bg-[#faf7f4] text-[#73594d] hover:border-[#d79a7e] hover:text-[#a92e22]'}`}>{category.name}</button>;
             })}
           </div>
-          <button type="button" onClick={() => setSearchOpen((value) => !value)} aria-label="Search menu" aria-expanded={searchOpen} className={`grid h-9 w-9 shrink-0 place-items-center rounded-full border transition ${searchOpen ? 'border-[#bd3024] bg-[#bd3024] text-white' : 'border-[#eadfd7] bg-white text-[#73594d]'}`}><Search className="h-4 w-4" /></button>
+          <button type="button" onClick={() => setSearchOpen((value) => !value)} aria-label="Search menu" aria-expanded={searchOpen} className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border transition ${searchOpen ? 'border-[#bd3024] bg-[#bd3024] text-white' : 'border-[#eadfd7] bg-white text-[#73594d]'}`}><Search className="h-3.5 w-3.5" /></button>
         </div>
         <div className="mt-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
-          <span className="mr-1 text-[9px] font-bold uppercase tracking-[.18em] text-[#a88778]">Filter</span>
+          <span className="mr-1 text-[8px] font-bold uppercase tracking-[.18em] text-[#a88778]">Filter</span>
           <FilterButton filter="all" /><FilterButton filter="veg" /><FilterButton filter="nonveg" />
-          {menuFilter !== 'all' && <span className="ml-auto shrink-0 rounded-full bg-[#fff0e8] px-3 py-1.5 text-[10px] font-bold text-[#ae3524]">{menuFilter === 'veg' ? 'Vegetarian' : 'Non-Vegetarian'}</span>}
+          {menuFilter !== 'all' && <span className="ml-auto shrink-0 rounded-full bg-[#fff0e8] px-3 py-1 text-[9px] font-bold text-[#ae3524]">{menuFilter === 'veg' ? 'Vegetarian' : 'Non-Vegetarian'}</span>}
         </div>
-        {searchOpen && <div className="relative mt-2"><Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#a98a7d]" /><input autoFocus type="search" value={searchQuery} onChange={(e) => onSearchChange(e.target.value)} placeholder="Search dishes…" aria-label="Search menu items" className="h-10 w-full rounded-xl border border-[#e6d7cf] bg-[#fffaf7] pl-9 pr-10 text-sm text-[#3c2922] outline-none placeholder:text-[#b99b8d] focus:border-[#c64a2d]" /><button type="button" onClick={() => { onSearchChange(''); setSearchOpen(false); }} aria-label="Close search" className="absolute right-2 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-full text-[#8f7062] hover:bg-[#f4e8e1]"><X className="h-4 w-4" /></button></div>}
+        {searchOpen && <div className="relative mt-2"><Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#a98a7d]" /><input autoFocus type="search" value={searchQuery} onChange={(e) => onSearchChange(e.target.value)} placeholder="Search dishes…" aria-label="Search menu items" className="h-9 w-full rounded-lg border border-[#e6d7cf] bg-[#fffaf7] pl-9 pr-10 text-xs text-[#3c2922] outline-none placeholder:text-[#b99b8d] focus:border-[#c64a2d]" /><button type="button" onClick={() => { onSearchChange(''); setSearchOpen(false); }} aria-label="Close search" className="absolute right-2 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-full text-[#8f7062] hover:bg-[#f4e8e1]"><X className="h-4 w-4" /></button></div>}
       </div>
     </div>
   );
