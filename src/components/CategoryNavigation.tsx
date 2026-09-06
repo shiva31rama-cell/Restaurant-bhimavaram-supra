@@ -50,13 +50,13 @@ export const CategoryNavigation: React.FC<Props> = ({ categories, searchQuery, o
   };
 
   return (
-    <div className="sticky top-[59px] z-40 border-b border-[#e9ddd5] bg-white/98 shadow-[0_2px_10px_rgba(73,37,24,.055)] backdrop-blur-md">
-      <div className="mx-auto max-w-4xl px-4 py-2.5 sm:px-5">
+    <div className="sticky top-[59px] z-40 border-b border-[#e9ddd5] bg-white shadow-[0_2px_10px_rgba(73,37,24,.055)] backdrop-blur-md">
+      <div className="mx-auto max-w-5xl px-4 py-2.5 sm:px-5">
         <div className="flex items-center gap-2">
           <div ref={stripRef} className="no-scrollbar flex min-w-0 flex-1 gap-2 overflow-x-auto" role="tablist" aria-label="Menu categories">
             {categories.map((category) => {
               const active = category.id === activeId;
-              return <button key={category.id} type="button" role="tab" aria-selected={active} data-category-id={category.id} onClick={() => go(category.id)} className={`inline-flex h-8 shrink-0 items-center rounded-full border px-3.5 text-[11px] font-bold transition ${active ? 'border-[#bd3024] bg-[#bd3024] text-white shadow-sm' : 'border-[#e9ded7] bg-[#faf7f4] text-[#73594d] hover:border-[#d79a7e] hover:text-[#a92e22]'}`}>{category.name}</button>;
+              return <button key={category.id} type="button" role="tab" aria-selected={active} data-category-id={category.id} onClick={() => go(category.id)} className={`inline-flex h-8 shrink-0 items-center rounded-full border px-3.5 text-[11px] font-bold transition ${active ? 'border-[#bd3024] bg-[#bd3024] text-white shadow-sm' : 'border-[#e9ded7] bg-white text-[#73594d] hover:border-[#d79a7e] hover:text-[#a92e22]'}`}>{category.name}</button>;
             })}
           </div>
           <button type="button" onClick={() => setSearchOpen((value) => !value)} aria-label="Search menu" aria-expanded={searchOpen} className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border transition ${searchOpen ? 'border-[#bd3024] bg-[#bd3024] text-white' : 'border-[#eadfd7] bg-white text-[#73594d]'}`}><Search className="h-3.5 w-3.5" /></button>
@@ -64,9 +64,9 @@ export const CategoryNavigation: React.FC<Props> = ({ categories, searchQuery, o
         <div className="mt-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
           <span className="mr-1 text-[8px] font-bold uppercase tracking-[.18em] text-[#a88778]">Filter</span>
           <FilterButton filter="all" /><FilterButton filter="veg" /><FilterButton filter="nonveg" />
-          {menuFilter !== 'all' && <span className="ml-auto shrink-0 rounded-full bg-[#fff0e8] px-3 py-1 text-[9px] font-bold text-[#ae3524]">{menuFilter === 'veg' ? 'Vegetarian' : 'Non-Vegetarian'}</span>}
+          {menuFilter !== 'all' && <span className="ml-auto shrink-0 rounded-full bg-[#fff7f2] px-3 py-1 text-[9px] font-bold text-[#ae3524]">{menuFilter === 'veg' ? 'Vegetarian' : 'Non-Vegetarian'}</span>}
         </div>
-        {searchOpen && <div className="relative mt-2"><Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#a98a7d]" /><input autoFocus type="search" value={searchQuery} onChange={(e) => onSearchChange(e.target.value)} placeholder="Search dishes…" aria-label="Search menu items" className="h-9 w-full rounded-lg border border-[#e6d7cf] bg-[#fffaf7] pl-9 pr-10 text-xs text-[#3c2922] outline-none placeholder:text-[#b99b8d] focus:border-[#c64a2d]" /><button type="button" onClick={() => { onSearchChange(''); setSearchOpen(false); }} aria-label="Close search" className="absolute right-2 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-full text-[#8f7062] hover:bg-[#f4e8e1]"><X className="h-4 w-4" /></button></div>}
+        {searchOpen && <div className="relative mt-2"><Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#a98a7d]" /><input autoFocus type="search" value={searchQuery} onChange={(e) => onSearchChange(e.target.value)} placeholder="Search dishes…" aria-label="Search menu items" className="h-9 w-full rounded-lg border border-[#e6d7cf] bg-white pl-9 pr-10 text-xs text-[#3c2922] outline-none placeholder:text-[#b99b8d] focus:border-[#c64a2d]" /><button type="button" onClick={() => { onSearchChange(''); setSearchOpen(false); }} aria-label="Close search" className="absolute right-2 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-full text-[#8f7062] hover:bg-[#fff7f2]"><X className="h-4 w-4" /></button></div>}
       </div>
     </div>
   );
