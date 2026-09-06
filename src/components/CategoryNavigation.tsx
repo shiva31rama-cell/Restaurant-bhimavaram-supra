@@ -9,6 +9,7 @@ export const CategoryNavigation: React.FC<Props> = ({ categories, searchQuery, o
   const [activeId, setActiveId] = useState(categories[0]?.id ?? '');
   const [searchOpen, setSearchOpen] = useState(false);
   const stripRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLDivElement>(null);
   const ids = useMemo(() => categories.map((c) => c.id), [categories]);
 
   const center = useCallback((id: string) => {
@@ -27,7 +28,12 @@ export const CategoryNavigation: React.FC<Props> = ({ categories, searchQuery, o
     if (!section) return;
     setActiveId(id);
     center(id);
-    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    // Scroll the section just below the sticky category bar instead of
+    // relying on scrollIntoView, so the heading is never hidden behind it.
+    const navBottom = navRef.current?.getBoundingClientRect().bottom ?? 108;
+    const targetTop = section.getBoundingClientRect().top + window.scrollY - navBottom - 8;
+    window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
   }, [center]);
 
   useEffect(() => {
@@ -37,14 +43,45 @@ export const CategoryNavigation: React.FC<Props> = ({ categories, searchQuery, o
 
   useEffect(() => {
     if (!ids.length) return;
-    const observer = new IntersectionObserver((entries) => {
-      const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => Math.abs(a.boundingClientRect.top) - Math.abs(b.boundingClientRect.top));
-      const id = visible[0]?.target.id;
-      if (id) { setActiveId(id); center(id); }
-    }, { rootMargin: '-14% 0px -72% 0px', threshold: 0 });
-    ids.forEach((id) => { const el = document.getElementById(id); if (el) observer.observe(el); });
-    return () => observer.disconnect();
-  }, [ids, center]);
+
+    let frame = 0;
+    const updateActiveCategory = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const navBottom = navRef.current?.getBoundingClientRect().bottom ?? 108;
+        const activationLine = navBottom + 16;
+        let currentId = ids[0];
+
+        // The active tab is the last category whose section has reached the
+        // visible area below the sticky navigation. This remains stable while
+        // scrolling both upward and downward and works with variable section heights.
+        for (const id of ids) {
+          const section = document.getElementById(id);
+          if (!section) continue;
+          if (section.getBoundingClientRect().top <= activationLine) currentId = id;
+          else break;
+        }
+
+        setActiveId((previous) => {
+          if (previous === currentId) return previous;
+          return currentId;
+        });
+      });
+    };
+
+    updateActiveCategory();
+    window.addEventListener('scroll', updateActiveCategory, { passive: true });
+    window.addEventListener('resize', updateActiveCategory);
+    return () => {
+      window.removeEventListener('scroll', updateActiveCategory);
+      window.removeEventListener('resize', updateActiveCategory);
+      cancelAnimationFrame(frame);
+    };
+  }, [ids]);
+
+  useEffect(() => {
+    if (activeId) center(activeId);
+  }, [activeId, center]);
 
   const FilterButton = ({ filter }: { filter: MenuFilter }) => {
     const active = menuFilter === filter;
@@ -55,7 +92,7 @@ export const CategoryNavigation: React.FC<Props> = ({ categories, searchQuery, o
   };
 
   return (
-    <div className="sticky top-[66px] z-40 border-b border-[#e9ddd5] bg-white shadow-[0_2px_10px_rgba(73,37,24,.055)] backdrop-blur-md md:top-[59px]">
+    <div ref={navRef} className="sticky top-[66px] z-40 border-b border-[#e9ddd5] bg-white shadow-[0_2px_10px_rgba(73,37,24,.055)] backdrop-blur-md md:top-[59px]">
       <div className="mx-auto max-w-5xl px-4 py-2.5 sm:px-5">
         <div className="flex items-center gap-2">
           <div ref={stripRef} className="no-scrollbar flex min-w-0 flex-1 gap-2 overflow-x-auto px-0.5" role="tablist" aria-label="Menu categories">
