@@ -20,41 +20,34 @@ import vegSoups from '../assets/categories/Screenshot 2026-09-05 112536.png';
 import vegStartersTandoori from '../assets/categories/Screenshot 2026-09-05 112637.png';
 import vegStarters from '../assets/categories/Screenshot 2026-09-05 112705.png';
 
-export const categoryImages: Record<string, string> = {
-  Breads: breads,
-  'Chitti Mutyalu Rice': chittiMutyaluRice,
-  Desserts: desserts,
-  Drinks: drinks,
-  'Fried Rice - Non Veg': friedRiceNonVeg,
-  'Fried Rice - Veg': friedRiceVeg,
-  'Ice Creams': iceCreams,
-  'Main Course - Non Veg': mainCourseNonVeg,
-  'Main Course - Veg': mainCourseVeg,
-  Mocktails: mocktails,
-  'Non Veg Soups': nonVegSoups,
-  'Non Veg Starters - Tandoori': nonVegStartersTandoori,
-  'Non Veg Starters': nonVegStarters,
-  'Noodles - Non Veg': noodlesNonVeg,
-  'Noodles - Veg': noodlesVeg,
-  'Rice Varieties - Non Veg': riceVarietiesNonVeg,
-  'Rice Varieties - Veg': riceVarietiesVeg,
-  Salads: salads,
-  'Veg Soups': vegSoups,
-  'Veg Starters - Tandoori': vegStartersTandoori,
-  'Veg Starters': vegStarters,
+const categoryImages: Array<[string[], string]> = [
+  [['breads'], breads],
+  [['chitti mutyalu rice', 'chitti mutyalu rice varieties'], chittiMutyaluRice],
+  [['desserts'], desserts],
+  [['drinks'], drinks],
+  [['fried rice non veg', 'non veg fried rice'], friedRiceNonVeg],
+  [['fried rice veg', 'veg fried rice'], friedRiceVeg],
+  [['ice creams', 'ice cream'], iceCreams],
+  [['main course non veg'], mainCourseNonVeg],
+  [['main course veg'], mainCourseVeg],
+  [['mocktails'], mocktails],
+  [['non veg soups'], nonVegSoups],
+  [['non veg starters tandoori'], nonVegStartersTandoori],
+  [['non veg starters'], nonVegStarters],
+  [['noodles non veg', 'non veg noodles'], noodlesNonVeg],
+  [['noodles veg'], noodlesVeg],
+  [['rice varieties non veg'], riceVarietiesNonVeg],
+  [['rice varieties veg'], riceVarietiesVeg],
+  [['salads'], salads],
+  [['veg soups'], vegSoups],
+  [['veg starters tandoori'], vegStartersTandoori],
+  [['veg starters'], vegStarters],
+];
+
+const normalize = (value: string) => value.trim().toLowerCase().replace(/[—–-]/g, ' ').replace(/\s+/g, ' ').trim();
+
+export const getCategoryImage = (category: string) => {
+  const key = normalize(category);
+  const match = categoryImages.find(([aliases]) => aliases.some((alias) => key === alias || key.includes(alias)));
+  return match?.[1] ?? salads;
 };
-
-const normalizeCategoryKey = (category: string) =>
-  category
-    .trim()
-    .toLowerCase()
-    .replace(/[—–-]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-
-const normalizedCategoryImages: Record<string, string> = Object.fromEntries(
-  Object.entries(categoryImages).map(([name, image]) => [normalizeCategoryKey(name), image])
-);
-
-export const getCategoryImage = (category: string) =>
-  normalizedCategoryImages[normalizeCategoryKey(category)];
