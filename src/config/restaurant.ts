@@ -26,13 +26,13 @@ export interface RestaurantConfig {
   theme: RestaurantTheme;
 }
 
-// Immutable GitHub blob URL for the exact supplied Suprabhath logo.
-// Using a commit-pinned URL prevents stale/rewritten asset paths in the Cloudflare build.
-const SUPRABHATH_LOGO_URL = 'https://raw.githubusercontent.com/shiva31rama-cell/Restaurant-bhimavaram-supra/dc83243e4a5956338006fca4d30cc5d58dd42f30/src/assets/logo/Screenshot%202026-09-05%20063640.png';
+// Public root asset containing the exact supplied Suprabhath logo.
+// Keeping this outside the Vite module graph avoids broken filename/path rewriting in deployment.
+const SUPRABHAT_LOGO_URL = '/suprabhath-logo.png';
 
 export const RESTAURANT_INFO: RestaurantConfig = {
   name: 'SUPRABHATH',
-  logo: SUPRABHATH_LOGO_URL,
+  logo: SUPRABHAT_LOGO_URL,
   tagline: 'The Multi Cuisine Food Mansion',
   description: 'Explore authentic and delicious multi-cuisine food in Bhimavaram.',
   address: '3-1-87, Beside Kishore Petrol Bunk, Undi Road, Bhimavaram - 534202, West Godavari Dist, Andhra Pradesh.',
