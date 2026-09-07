@@ -55,7 +55,7 @@ export const WelcomePage: React.FC<Props> = ({ restaurant, categories, onViewMen
   const heroImage = categories.length ? getCategoryImage(categories[0].name) : undefined;
 
   return (
-    <main className="bg-[var(--menu-bg)] pb-8">
+    <main className="bg-[var(--menu-bg)] pb-0">
       <svg aria-hidden="true" className="pointer-events-none absolute h-0 w-0 overflow-hidden">
         <defs>
           <filter id="suprabhath-remove-black" colorInterpolationFilters="sRGB">
