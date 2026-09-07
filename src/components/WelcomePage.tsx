@@ -64,13 +64,29 @@ export const WelcomePage: React.FC<Props> = ({ restaurant, categories, onViewMen
         </defs>
       </svg>
 
-      <section className="relative overflow-hidden border-b border-[#eadfd7] bg-[#fffaf7]">
-        <div className="mx-auto max-w-5xl px-3 pb-5 pt-3 text-center sm:px-5 sm:pb-8 sm:pt-5">
-          <div className="mb-3 flex items-center justify-end gap-2">
-            <button type="button" onClick={() => window.location.reload()} aria-label="Refresh page" title="Refresh" className="inline-flex items-center gap-1.5 rounded-full border border-[#eadfd7] bg-white/90 px-3 py-1.5 text-[10px] font-extrabold text-[#5d463c] shadow-sm backdrop-blur transition hover:border-[#bd3024] hover:text-[#bd3024]"><RefreshCw className="h-3 w-3" /> Refresh</button>
-            <button type="button" onClick={onViewMenu} className="inline-flex items-center gap-1.5 rounded-full border border-[#eadfd7] bg-white/90 px-3 py-1.5 text-[10px] font-extrabold text-[#5d463c] shadow-sm backdrop-blur transition hover:border-[#bd3024] hover:text-[#bd3024]">View Menu <ArrowRight className="h-3 w-3" /></button>
-          </div>
+      {/* Persistent controls: stay visible while the welcome/specials page is scrolled. */}
+      <div className="fixed right-3 top-3 z-[100] flex items-center gap-2 sm:right-5 sm:top-4">
+        <button
+          type="button"
+          onClick={() => window.location.reload()}
+          aria-label="Refresh page"
+          title="Refresh"
+          className="inline-flex items-center gap-1.5 rounded-full border border-[#e7c39f] bg-[#fff1df] px-3 py-2 text-[10px] font-extrabold text-[#8d4d24] shadow-[0_6px_20px_rgba(83,43,25,.16)] backdrop-blur transition hover:bg-[#ffe5c7] hover:border-[#d99b67] active:scale-[.98]"
+        >
+          <RefreshCw className="h-3 w-3" /> Refresh
+        </button>
+        <button
+          type="button"
+          onClick={onViewMenu}
+          aria-label="View full menu"
+          className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-primary)] bg-[var(--color-primary)] px-3.5 py-2 text-[10px] font-extrabold text-white shadow-[0_6px_20px_rgba(83,43,25,.22)] transition hover:bg-[var(--color-primary-hover)] active:scale-[.98]"
+        >
+          View Menu <ArrowRight className="h-3 w-3" />
+        </button>
+      </div>
 
+      <section className="relative overflow-hidden border-b border-[#eadfd7] bg-[#fffaf7]">
+        <div className="mx-auto max-w-5xl px-3 pb-5 pt-16 text-center sm:px-5 sm:pb-8 sm:pt-20">
           <div className="relative mx-auto h-[220px] w-full max-w-[565px] overflow-hidden rounded-[22px] bg-[#fffaf7] shadow-[0_18px_55px_rgba(83,43,25,.16)] sm:h-[280px] md:h-[315px]">
             {heroImage && (
               <div aria-hidden="true" className="absolute inset-0">
