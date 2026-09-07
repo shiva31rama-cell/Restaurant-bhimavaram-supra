@@ -57,8 +57,25 @@ export const WelcomePage: React.FC<Props> = ({ restaurant, categories, onViewMen
 
   return (
     <main className="min-h-[calc(100vh-66px)] bg-[var(--menu-bg)] pb-8 md:min-h-[calc(100vh-59px)]">
-      <section className="relative isolate overflow-hidden border-b border-[#eadfd7] bg-[#fffaf7]">
-        <div className="mx-auto max-w-5xl px-4 pb-6 pt-4 text-center sm:px-5 sm:pb-9 sm:pt-6">
+      {/* This SVG filter removes the baked-in black backdrop from the supplied logo image by converting black pixels to transparent pixels. */}
+      <svg aria-hidden="true" className="pointer-events-none absolute h-0 w-0 overflow-hidden">
+        <defs>
+          <filter id="suprabhath-remove-black" colorInterpolationFilters="sRGB">
+            <feColorMatrix
+              type="matrix"
+              values="
+                1 0 0 0 0
+                0 1 0 0 0
+                0 0 1 0 0
+                0.2126 0.7152 0.0722 0 0
+              "
+            />
+          </filter>
+        </defs>
+      </svg>
+
+      <section className="relative overflow-hidden border-b border-[#eadfd7] bg-[#fffaf7]">
+        <div className="mx-auto max-w-5xl px-3 pb-5 pt-3 text-center sm:px-5 sm:pb-8 sm:pt-5">
           <div className="mb-3 flex items-center justify-end gap-2">
             <button type="button" onClick={() => window.location.reload()} aria-label="Refresh page" title="Refresh" className="inline-flex items-center gap-1.5 rounded-full border border-[#eadfd7] bg-white/90 px-3 py-1.5 text-[10px] font-extrabold text-[#5d463c] shadow-sm backdrop-blur transition hover:border-[#bd3024] hover:text-[#bd3024]">
               <RefreshCw className="h-3 w-3" /> Refresh
@@ -69,26 +86,28 @@ export const WelcomePage: React.FC<Props> = ({ restaurant, categories, onViewMen
           </div>
 
           {/*
-            Brand circle: the supplied full lockup is used exactly as the foreground image.
-            The bright restaurant blur is deliberately circular so no rectangular photo block
-            can appear behind the logo. The supplied black backdrop is visually blended away.
+            Brand panel: no circular border/frame. The supplied full Suprabhath lockup remains
+            the foreground asset. A bright restaurant-food image fills the entire panel and is
+            heavily blurred so it reads as a soft live restaurant atmosphere rather than a card.
+            The SVG luminance-alpha filter removes the original black pixels from the supplied logo.
           */}
-          <div className="relative mx-auto flex h-[245px] w-[245px] items-center justify-center overflow-hidden rounded-full border border-white/90 bg-[#fffaf7] shadow-[0_20px_65px_rgba(83,43,25,.20)] sm:h-[310px] sm:w-[310px]">
+          <div className="relative mx-auto h-[220px] w-full max-w-[565px] overflow-hidden rounded-[22px] bg-[#fffaf7] shadow-[0_18px_55px_rgba(83,43,25,.16)] sm:h-[280px] md:h-[315px]">
             {heroImage && (
-              <div aria-hidden="true" className="absolute inset-[8%] overflow-hidden rounded-full">
-                <div className="absolute inset-[-22%] scale-125 bg-cover bg-center blur-2xl" style={{ backgroundImage: `url(${heroImage})` }} />
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(255,255,255,.55),rgba(255,247,238,.18)_55%,rgba(83,43,25,.18)_100%)]" />
+              <div aria-hidden="true" className="absolute inset-0">
+                <div className="absolute inset-[-14%] scale-110 bg-cover bg-center blur-2xl" style={{ backgroundImage: `url(${heroImage})` }} />
+                <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,247,238,.52),rgba(255,255,255,.28),rgba(255,235,215,.46))]" />
               </div>
             )}
 
-            <div className="relative z-10 flex h-full w-full items-center justify-center rounded-full">
+            <div className="relative z-10 flex h-full w-full items-center justify-center px-1 sm:px-2">
               <img
                 src={restaurant.specialLogo}
                 onError={handleSpecialLogoError}
                 alt={`${restaurant.name} restaurant logo`}
                 width="565"
                 height="351"
-                className="h-auto w-[96%] max-w-none object-contain mix-blend-screen drop-shadow-[0_8px_20px_rgba(61,24,12,.24)]"
+                className="h-full w-full object-contain drop-shadow-[0_8px_18px_rgba(61,24,12,.18)]"
+                style={{ filter: 'url(#suprabhath-remove-black)' }}
                 decoding="async"
               />
             </div>
