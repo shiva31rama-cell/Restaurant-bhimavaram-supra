@@ -49,11 +49,6 @@ function App() {
     }).filter((category): category is NonNullable<typeof category> => category !== null);
   }, [deferredSearchQuery, menuFilter]);
 
-  const specials = useMemo(() => {
-    const ids = new Set(RESTAURANT_INFO.specialItemIds);
-    return ids.size ? MENU_DATA.flatMap((category) => category.items.filter((item) => ids.has(item.id) && item.isAvailable)) : [];
-  }, []);
-
   const totalVisibleItems = useMemo(() => filteredCategories.reduce((total, category) => total + category.items.length, 0), [filteredCategories]);
   const hasActiveFilter = searchQuery.trim().length > 0 || menuFilter !== 'all';
   const clearFilters = useCallback(() => { setSearchQuery(''); setMenuFilter('all'); }, []);
@@ -104,7 +99,11 @@ function App() {
           <Footer />
           <CartBar onOpen={() => setCartOpen(true)} />
           <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />
-          {selectedItem && <Suspense fallback={<div className="fixed inset-0 z-[100] grid place-items-center bg-[#3a170d]/50 backdrop-blur-sm" role="status"><div className="rounded-2xl bg-white px-6 py-5 text-sm font-bold shadow-2xl">Loading dish details…</div></Suspense>}
+          {selectedItem && (
+            <Suspense fallback={<div className="fixed inset-0 z-[100] grid place-items-center bg-[#3a170d]/50 backdrop-blur-sm" role="status"><div className="rounded-2xl bg-white px-6 py-5 text-sm font-bold shadow-2xl">Loading dish details…</div></div>}>
+              <MenuItemDetails item={selectedItem} onClose={handleCloseDetails} />
+            </Suspense>
+          )}
         </div>
       </CartProvider>
     </AppErrorBoundary>
