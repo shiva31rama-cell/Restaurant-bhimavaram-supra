@@ -27,6 +27,7 @@ export const WelcomePage: React.FC<Props> = ({ restaurant, categories, onViewMen
       usedCategoryIds.add(category.id);
     }
 
+    // Fill remaining special slots from different categories without changing the existing menu data.
     for (const category of categories) {
       if (entries.length >= 6) break;
       if (usedCategoryIds.has(category.id)) continue;
@@ -67,23 +68,27 @@ export const WelcomePage: React.FC<Props> = ({ restaurant, categories, onViewMen
             </button>
           </div>
 
-          {/* Circular brand frame. The supplied logo image is kept intact; only its black backdrop is visually replaced by a bright food-photo blur. */}
-          <div className="relative mx-auto flex h-[245px] w-[245px] items-center justify-center overflow-hidden rounded-full border border-white/90 bg-white/90 shadow-[0_20px_65px_rgba(83,43,25,.20)] sm:h-[310px] sm:w-[310px]">
-            <div className="absolute inset-[7%] flex items-center justify-center overflow-hidden rounded-full bg-[#fffaf7]">
-              {heroImage && (
-                <div aria-hidden="true" className="absolute left-[3%] right-[3%] top-[18%] aspect-[565/351] overflow-hidden rounded-[28%]">
-                  <div className="absolute inset-[-18%] scale-110 bg-cover bg-center blur-2xl" style={{ backgroundImage: `url(${heroImage})` }} />
-                  <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,247,238,.30),rgba(255,255,255,.12),rgba(255,238,218,.32))]" />
-                </div>
-              )}
+          {/*
+            Brand circle: the supplied full lockup is used exactly as the foreground image.
+            The bright restaurant blur is deliberately circular so no rectangular photo block
+            can appear behind the logo. The supplied black backdrop is visually blended away.
+          */}
+          <div className="relative mx-auto flex h-[245px] w-[245px] items-center justify-center overflow-hidden rounded-full border border-white/90 bg-[#fffaf7] shadow-[0_20px_65px_rgba(83,43,25,.20)] sm:h-[310px] sm:w-[310px]">
+            {heroImage && (
+              <div aria-hidden="true" className="absolute inset-[8%] overflow-hidden rounded-full">
+                <div className="absolute inset-[-22%] scale-125 bg-cover bg-center blur-2xl" style={{ backgroundImage: `url(${heroImage})` }} />
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(255,255,255,.55),rgba(255,247,238,.18)_55%,rgba(83,43,25,.18)_100%)]" />
+              </div>
+            )}
 
+            <div className="relative z-10 flex h-full w-full items-center justify-center rounded-full">
               <img
                 src={restaurant.specialLogo}
                 onError={handleSpecialLogoError}
                 alt={`${restaurant.name} restaurant logo`}
                 width="565"
                 height="351"
-                className="relative z-10 h-auto w-[96%] max-w-none object-contain mix-blend-screen drop-shadow-[0_8px_20px_rgba(61,24,12,.24)]"
+                className="h-auto w-[96%] max-w-none object-contain mix-blend-screen drop-shadow-[0_8px_20px_rgba(61,24,12,.24)]"
                 decoding="async"
               />
             </div>
@@ -96,6 +101,7 @@ export const WelcomePage: React.FC<Props> = ({ restaurant, categories, onViewMen
         </div>
       </section>
 
+      {/* First-screen specials: individual dishes, not category cards. */}
       <section className="relative isolate mx-auto mt-4 max-w-5xl overflow-hidden rounded-[26px] border border-white/80 px-3 py-5 shadow-[0_16px_50px_rgba(83,43,25,.12)] sm:mt-6 sm:px-5 sm:py-7">
         {heroImage && (
           <div aria-hidden="true" className="absolute inset-0 -z-20 scale-110 bg-cover bg-center blur-2xl" style={{ backgroundImage: `url(${heroImage})` }} />
@@ -103,10 +109,10 @@ export const WelcomePage: React.FC<Props> = ({ restaurant, categories, onViewMen
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(135deg,rgba(255,250,247,.91),rgba(255,255,255,.80),rgba(255,247,240,.90))]" />
 
         <div className="mb-4 px-1 text-center sm:mb-5">
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-[#e7cfc3] bg-white/75 px-3 py-1 text-[9px] font-bold uppercase tracking-[.18em] text-[var(--color-primary)] shadow-sm backdrop-blur">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-[#e7cfc3] bg-white/85 px-3 py-1 text-[9px] font-bold uppercase tracking-[.18em] text-[var(--color-primary)] shadow-sm backdrop-blur">
             <Sparkles className="h-3.5 w-3.5" /> Today's selection
           </div>
-          <h2 className="font-display mt-2 text-2xl font-bold text-[#3b2922] sm:text-3xl">Suprabhath Signature Picks</h2>
+          <h2 className="font-display mt-2 text-2xl font-bold leading-tight text-[#3b2922] sm:text-3xl">Suprabhath Signature Picks</h2>
           <p className="mx-auto mt-1 max-w-md text-[10px] leading-5 text-[#80665b] sm:text-xs">A few dishes we recommend for your first taste of Suprabhath.</p>
         </div>
 
