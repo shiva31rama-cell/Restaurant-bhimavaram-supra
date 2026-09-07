@@ -46,6 +46,13 @@ export const MenuSection: React.FC<MenuSectionProps> = React.memo(({ category, o
     };
   }, []);
 
+  const handleCategoryImageError = (event: React.SyntheticEvent<HTMLImageElement>) => {
+    const image = event.currentTarget;
+    image.onerror = null;
+    image.src = '/suprabhath-logo.png';
+    image.alt = `${category.name} image unavailable`;
+  };
+
   return (
     <section
       ref={sectionRef}
@@ -78,6 +85,7 @@ export const MenuSection: React.FC<MenuSectionProps> = React.memo(({ category, o
                   alt={`${category.name} at Suprabhath`}
                   loading="lazy"
                   decoding="async"
+                  onError={handleCategoryImageError}
                   className="category-mobile-image block h-full w-full object-cover"
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/65 to-transparent px-1.5 pb-1.5 pt-8">
@@ -98,7 +106,7 @@ export const MenuSection: React.FC<MenuSectionProps> = React.memo(({ category, o
         <div className="hidden sm:grid sm:grid-cols-[clamp(120px,36vw,150px)_minmax(0,1fr)] sm:items-start sm:gap-4 lg:grid-cols-[150px_minmax(0,1fr)]">
           <div className="overflow-hidden rounded-xl border border-[#eadfd7] bg-white shadow-[0_3px_10px_rgba(81,47,31,.045)] lg:sticky lg:top-[118px]">
             <div className="relative aspect-[3/4] overflow-hidden">
-              <img src={categoryImage} alt={`${category.name} at Suprabhath`} loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-500 hover:scale-[1.02]" />
+              <img src={categoryImage} alt={`${category.name} at Suprabhath`} loading="lazy" decoding="async" onError={handleCategoryImageError} className="h-full w-full object-cover transition duration-500 hover:scale-[1.02]" />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/55 to-transparent px-3 pb-2 pt-5">
                 <span className="block truncate text-[9px] font-bold uppercase tracking-[.16em] text-white">{category.name}</span>
               </div>
