@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShoppingCart, ChevronRight } from 'lucide-react';
+import { ShoppingCart } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { RESTAURANT_INFO } from '../config/restaurant';
 
