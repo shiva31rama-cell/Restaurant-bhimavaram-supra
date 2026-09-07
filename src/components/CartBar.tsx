@@ -8,10 +8,27 @@ interface CartBarProps { onOpen: () => void; }
 export const CartBar: React.FC<CartBarProps> = ({ onOpen }) => {
   const { itemCount, total } = useCart();
   if (!itemCount) return null;
+
   return (
-    <button type="button" onClick={onOpen} className="fixed inset-x-3 bottom-3 z-50 mx-auto flex max-w-lg items-center justify-between rounded-2xl bg-[var(--color-primary)] px-4 py-3 text-white shadow-[0_8px_30px_rgba(81,47,31,.22)] transition hover:-translate-y-0.5 sm:bottom-5" aria-label={`Open cart with ${itemCount} items`}>
-      <span className="flex items-center gap-2"><span className="grid h-9 w-9 place-items-center rounded-xl bg-white/15"><ShoppingCart className="h-5 w-5" /></span><span className="text-left"><span className="block text-[10px] font-bold uppercase tracking-wider opacity-80">Your cart</span><span className="block text-sm font-extrabold">{itemCount} {itemCount === 1 ? 'item' : 'items'}</span></span></span>
-      <span className="flex items-center gap-1 text-sm font-extrabold">{RESTAURANT_INFO.currencySymbol}{total}<ChevronRight className="h-5 w-5" /></span>
-    </button>
+    <div className="fixed bottom-4 right-4 z-50 sm:bottom-6 sm:right-6">
+      <button
+        type="button"
+        onClick={onOpen}
+        className="group relative grid h-14 w-14 place-items-center rounded-full bg-[var(--color-primary)] text-white shadow-[0_8px_24px_rgba(81,47,31,.28)] ring-2 ring-white/90 transition duration-200 hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(81,47,31,.32)] active:scale-95"
+        aria-label={`Open cart with ${itemCount} ${itemCount === 1 ? 'item' : 'items'}, total ${RESTAURANT_INFO.currencySymbol}${total}`}
+      >
+        <ShoppingCart className="h-6 w-6 transition-transform duration-200 group-hover:scale-110" />
+
+        <span className="absolute -right-1 -top-1 grid min-h-6 min-w-6 place-items-center rounded-full bg-white px-1.5 text-[10px] font-black text-[var(--color-primary)] shadow-md ring-2 ring-[var(--color-primary)]">
+          {itemCount}
+        </span>
+
+        <span className="absolute -left-2 -top-3 whitespace-nowrap rounded-full border border-white/80 bg-white px-2.5 py-1 text-[10px] font-extrabold text-[var(--color-primary)] shadow-md">
+          {RESTAURANT_INFO.currencySymbol}{total}
+        </span>
+
+        <span className="pointer-events-none absolute inset-0 rounded-full bg-white/0 transition group-hover:bg-white/10" />
+      </button>
+    </div>
   );
 };
