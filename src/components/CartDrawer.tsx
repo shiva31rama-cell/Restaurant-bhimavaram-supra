@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Minus, Plus, Trash2, X } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { RESTAURANT_INFO } from '../config/restaurant';
@@ -7,6 +7,21 @@ interface CartDrawerProps { open: boolean; onClose: () => void; }
 
 export const CartDrawer: React.FC<CartDrawerProps> = ({ open, onClose }) => {
   const { lines, total, addItem, decreaseItem, removeItem, clearCart } = useCart();
+
+  useEffect(() => {
+    if (!open) return;
+    const oldOverflow = document.body.style.overflow;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose();
+    };
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = oldOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [open, onClose]);
+
   if (!open) return null;
 
   const variantLabel = (variant: string) => {
@@ -16,7 +31,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ open, onClose }) => {
   };
 
   return (
-    <div className="fixed inset-0 z-[120] bg-[#3a170d]/45 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Your cart">
+    <div className="fixed inset-0 z-[120] bg-[#3a170d]/45 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Your cart" onMouseDown={(event) => { if (event.currentTarget === event.target) onClose(); }}>
       <div className="absolute inset-x-0 bottom-0 mx-auto flex max-h-[88vh] max-w-2xl flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl sm:inset-y-0 sm:right-0 sm:left-auto sm:w-full sm:max-w-md sm:rounded-none sm:rounded-l-3xl">
         <header className="flex items-center justify-between border-b border-[#eadfd7] px-5 py-4">
           <div>
@@ -77,7 +92,11 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ open, onClose }) => {
             <p className="mt-1 text-[11px] text-[#8c6d5f]">Calculated from the selected menu prices.</p>
             <div className="mt-3 grid grid-cols-2 gap-2">
               <button type="button" onClick={onClose} className="rounded-xl border border-[#d8b3a3] px-3 py-3 text-sm font-bold text-[#6e5043]">Continue Menu</button>
-              <button type="button" onClick={() => window.alert('Order summary ready. Please confirm the order with the restaurant.')} className="rounded-xl bg-[#bd3024] px-3 py-3 text-sm font-bold text-white">Place Order</button>
+              {RESTAURANT_INFO.phone ? (
+                <a href={`tel:${RESTAURANT_INFO.phone}`} className="rounded-xl bg-[#bd3024] px-3 py-3 text-center text-sm font-bold text-white">Call to Order</a>
+              ) : (
+                <button type="button" onClick={onClose} className="rounded-xl bg-[#bd3024] px-3 py-3 text-sm font-bold text-white">Confirm at Restaurant</button>
+              )}
             </div>
             <button type="button" onClick={clearCart} className="mt-2 w-full text-xs font-bold text-[#9b7565]">Clear cart</button>
           </footer>
