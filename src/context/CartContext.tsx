@@ -17,7 +17,7 @@ export const CartProvider: React.FC<React.PropsWithChildren> = ({ children }) =>
     if (!item.isAvailable || unitPrice === undefined) return;
     setLines((current) => { const found = current.find((line) => keyFor(line.item.id, line.variant) === keyFor(item.id, variant)); if (found) return current.map((line) => keyFor(line.item.id, line.variant) === keyFor(item.id, variant) ? { ...line, quantity: line.quantity + 1 } : line); return [...current, { item, quantity: 1, variant, unitPrice }]; });
   }, []);
-  const decreaseItem = useCallback((itemId: string, variant: CartVariant = 'regular') => setLines((current) => current.flatMap((line) => keyFor(line.item.id, line.variant) !== keyFor(itemId, variant) ? [line] : line.quantity > 1 ? [{ ...line, quantity: line.quantity - 1 }] : []), []);
+  const decreaseItem = useCallback((itemId: string, variant: CartVariant = 'regular') => setLines((current) => current.flatMap((line) => keyFor(line.item.id, line.variant) !== keyFor(itemId, variant) ? [line] : line.quantity > 1 ? [{ ...line, quantity: line.quantity - 1 }] : [])), []);
   const removeItem = useCallback((itemId: string, variant: CartVariant = 'regular') => setLines((current) => current.filter((line) => keyFor(line.item.id, line.variant) !== keyFor(itemId, variant))), []);
   const clearCart = useCallback(() => setLines([]), []);
   const value = useMemo(() => ({ lines, itemCount: lines.reduce((s, l) => s + l.quantity, 0), total: lines.reduce((s, l) => s + l.unitPrice * l.quantity, 0), addItem, decreaseItem, removeItem, clearCart }), [lines, addItem, decreaseItem, removeItem, clearCart]);
