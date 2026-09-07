@@ -4,131 +4,45 @@ import type { MenuCategory, MenuItemData } from '../data/menu';
 import type { RestaurantConfig } from '../config/restaurant';
 import { getCategoryImage } from '../data/categoryImages';
 
-interface Props {
-  restaurant: RestaurantConfig;
-  categories: MenuCategory[];
-  onViewMenu: () => void;
-  onSpecialItemClick: (item: MenuItemData) => void;
-}
+interface Props { restaurant: RestaurantConfig; categories: MenuCategory[]; onViewMenu: () => void; onSpecialItemClick: (item: MenuItemData) => void; }
 
 export const WelcomePage: React.FC<Props> = ({ restaurant, categories, onViewMenu, onSpecialItemClick }) => {
   const specialItems = useMemo(() => {
-    const entries: Array<{ category: MenuCategory; item: MenuItemData; image: string }> = [];
-    const usedItemIds = new Set<string>();
-    const usedCategoryIds = new Set<string>();
-
-    for (const itemId of restaurant.specialItemIds) {
-      if (entries.length >= 6) break;
-      const category = categories.find((candidate) => candidate.items.some((item) => item.id === itemId));
-      const item = category?.items.find((candidate) => candidate.id === itemId);
-      if (!category || !item || usedItemIds.has(item.id)) continue;
-      entries.push({ category, item, image: getCategoryImage(category.name) });
-      usedItemIds.add(item.id);
-      usedCategoryIds.add(category.id);
-    }
-
-    for (const category of categories) {
-      if (entries.length >= 6) break;
-      if (usedCategoryIds.has(category.id)) continue;
-      const item = category.items.find((candidate) => !usedItemIds.has(candidate.id));
-      if (!item) continue;
-      entries.push({ category, item, image: getCategoryImage(category.name) });
-      usedItemIds.add(item.id);
-      usedCategoryIds.add(category.id);
-    }
-
-    return entries;
+    const preferred = restaurant.specialItemIds.flatMap((id) => categories.flatMap((c) => c.items.filter((i) => i.id === id)));
+    const fallback = categories.flatMap((c) => c.items.slice(0, 1));
+    return [...preferred, ...fallback].filter((item, index, all) => all.findIndex((x) => x.id === item.id) === index).slice(0, 6);
   }, [categories, restaurant.specialItemIds]);
-
-  const formatPrice = (item: MenuItemData) => {
-    if (item.fullPrice != null && item.halfPrice != null) return `₹${item.fullPrice} / ₹${item.halfPrice}`;
-    if (item.price != null) return `₹${item.price}`;
-    return item.priceLabel ?? 'Ask us';
-  };
-
-  const handleSpecialLogoError = (event: React.SyntheticEvent<HTMLImageElement>) => {
-    const image = event.currentTarget;
-    image.onerror = null;
-    image.src = restaurant.logo;
-  };
-
-  const heroImage = categories.length ? getCategoryImage(categories[0].name) : undefined;
+  const heroImage = categories.length ? getCategoryImage(categories.find((c) => c.id === 'biryanis')?.name ?? categories[0].name) : undefined;
+  const formatPrice = (item: MenuItemData) => item.fullPrice != null && item.halfPrice != null ? `₹${item.halfPrice} / ₹${item.fullPrice}` : item.price != null ? `₹${item.price}` : 'Ask us';
 
   return (
     <main className="bg-[var(--menu-bg)] pb-0">
-      <svg aria-hidden="true" className="pointer-events-none absolute h-0 w-0 overflow-hidden">
-        <defs>
-          <filter id="suprabhath-remove-black" colorInterpolationFilters="sRGB">
-            <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0.2126 0.7152 0.0722 0 0" />
-          </filter>
-        </defs>
-      </svg>
-
-      {/* Persistent controls: stay visible while the welcome/specials page is scrolled. */}
-      <div className="fixed right-3 top-3 z-[100] flex items-center gap-2 sm:right-5 sm:top-4">
-        <button
-          type="button"
-          onClick={() => window.location.reload()}
-          aria-label="Refresh page"
-          title="Refresh"
-          className="inline-flex items-center gap-1.5 rounded-full border border-[#e7c39f] bg-[#fff1df] px-3 py-2 text-[10px] font-extrabold text-[#8d4d24] shadow-[0_6px_20px_rgba(83,43,25,.16)] backdrop-blur transition hover:bg-[#ffe5c7] hover:border-[#d99b67] active:scale-[.98]"
-        >
-          <RefreshCw className="h-3 w-3" /> Refresh
-        </button>
-        <button
-          type="button"
-          onClick={onViewMenu}
-          aria-label="View full menu"
-          className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-primary)] bg-[var(--color-primary)] px-3.5 py-2 text-[10px] font-extrabold text-white shadow-[0_6px_20px_rgba(83,43,25,.22)] transition hover:bg-[var(--color-primary-hover)] active:scale-[.98]"
-        >
-          View Menu <ArrowRight className="h-3 w-3" />
-        </button>
+      <div className="fixed right-3 top-3 z-[100] flex gap-2 sm:right-5 sm:top-4">
+        <button type="button" onClick={() => window.location.reload()} className="inline-flex items-center gap-1.5 rounded-full border border-[#e7c39f] bg-[#fff1df] px-3 py-2 text-[10px] font-extrabold text-[#8d4d24] shadow-md"><RefreshCw className="h-3 w-3" /> Refresh</button>
+        <button type="button" onClick={onViewMenu} className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-primary)] px-3.5 py-2 text-[10px] font-extrabold text-white shadow-md">View Menu <ArrowRight className="h-3 w-3" /></button>
       </div>
 
-      <section className="relative overflow-hidden border-b border-[#eadfd7] bg-[#fffaf7]">
-        <div className="mx-auto max-w-5xl px-3 pb-5 pt-16 text-center sm:px-5 sm:pb-8 sm:pt-20">
-          <div className="relative mx-auto h-[220px] w-full max-w-[565px] overflow-hidden rounded-[22px] bg-[#fffaf7] shadow-[0_18px_55px_rgba(83,43,25,.16)] sm:h-[280px] md:h-[315px]">
-            {heroImage && (
-              <div aria-hidden="true" className="absolute inset-0">
-                <div className="absolute inset-[-14%] scale-110 bg-cover bg-center blur-2xl" style={{ backgroundImage: `url(${heroImage})` }} />
-                <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,247,238,.52),rgba(255,255,255,.28),rgba(255,235,215,.46))]" />
-              </div>
-            )}
-            <div className="relative z-10 flex h-full w-full items-center justify-center px-1 sm:px-2">
-              <img src={restaurant.specialLogo} onError={handleSpecialLogoError} alt={`${restaurant.name} restaurant logo`} width="565" height="351" className="h-full w-full object-contain drop-shadow-[0_8px_18px_rgba(61,24,12,.18)]" style={{ filter: 'url(#suprabhath-remove-black)' }} decoding="async" />
-            </div>
-          </div>
-
-          <div className="sr-only"><h1>{restaurant.name}</h1><p>{restaurant.tagline}</p></div>
+      <section className="relative overflow-hidden border-b border-[#eadfd7] bg-[#fff8f0]">
+        {heroImage && <div className="absolute inset-0 bg-cover bg-center opacity-20 blur-sm" style={{ backgroundImage: `url(${heroImage})` }} />}
+        <div className="relative mx-auto max-w-5xl px-4 pb-8 pt-20 text-center sm:pb-12 sm:pt-24">
+          <div className="mx-auto grid h-32 w-32 place-items-center rounded-full border-4 border-[#D99A32] bg-[#8F241B] text-5xl font-black text-white shadow-xl sm:h-40 sm:w-40 sm:text-6xl">B</div>
+          <p className="mt-5 text-[10px] font-bold uppercase tracking-[.3em] text-[#8F241B]">{restaurant.tagline}</p>
+          <h1 className="mt-2 font-display text-4xl font-black tracking-tight text-[#3b2922] sm:text-6xl">{restaurant.name}</h1>
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-[#72584d] sm:text-base">{restaurant.description}</p>
+          <button type="button" onClick={onViewMenu} className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#8F241B] px-6 py-3.5 text-sm font-extrabold text-white shadow-lg">Explore Full Menu <ArrowRight className="h-4 w-4" /></button>
         </div>
       </section>
 
-      <section className="relative isolate mx-auto mt-4 max-w-5xl overflow-hidden rounded-[26px] border border-white/80 px-3 py-5 shadow-[0_16px_50px_rgba(83,43,25,.12)] sm:mt-6 sm:px-5 sm:py-7">
-        {heroImage && <div aria-hidden="true" className="absolute inset-0 -z-20 scale-110 bg-cover bg-center blur-2xl" style={{ backgroundImage: `url(${heroImage})` }} />}
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(135deg,rgba(255,250,247,.91),rgba(255,255,255,.80),rgba(255,247,240,.90))]" />
-
-        <div className="mb-4 px-1 text-center sm:mb-5">
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-[#e7cfc3] bg-white/85 px-3 py-1 text-[9px] font-bold uppercase tracking-[.18em] text-[var(--color-primary)] shadow-sm backdrop-blur"><Sparkles className="h-3.5 w-3.5" /> Today's selection</div>
-          <h2 className="font-display mt-2 text-2xl font-bold leading-tight text-[#3b2922] sm:text-3xl">Suprabhath Signature Picks</h2>
-          <p className="mx-auto mt-1 max-w-md text-[10px] leading-5 text-[#80665b] sm:text-xs">A few dishes we recommend for your first taste of Suprabhath.</p>
+      <section className="relative mx-auto mt-4 max-w-5xl overflow-hidden rounded-[26px] border border-[#eadfd7] bg-white px-3 py-5 shadow-sm sm:mt-6 sm:px-5 sm:py-7">
+        <div className="mb-4 text-center sm:mb-5"><div className="inline-flex items-center gap-1.5 rounded-full border border-[#e7cfc3] bg-[#fff8f0] px-3 py-1 text-[9px] font-bold uppercase tracking-[.18em] text-[var(--color-primary)]"><Sparkles className="h-3.5 w-3.5" /> Menu highlights</div><h2 className="font-display mt-2 text-2xl font-bold text-[#3b2922] sm:text-3xl">Biryani Spot Favourites</h2><p className="mx-auto mt-1 max-w-md text-[10px] leading-5 text-[#80665b] sm:text-xs">A quick look at some of the dishes from the supplied restaurant menu.</p></div>
+        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4">
+          {specialItems.map((item) => <button key={item.id} type="button" onClick={() => onSpecialItemClick(item)} className="group overflow-hidden rounded-2xl border border-[#eadfd7] bg-white text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg"><div className="aspect-[4/3] overflow-hidden bg-[#fff7f2]"><img src={getCategoryImage(categories.find((c) => c.items.some((x) => x.id === item.id))?.name ?? 'Biryani') } alt={item.name} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" /></div><div className="p-2.5 sm:p-3.5"><span className="text-[8px] font-bold uppercase tracking-[.14em] text-[#8F241B]">Featured</span><h3 className="mt-0.5 text-[11px] font-extrabold leading-4 text-[#3b2922] sm:text-sm">{item.name}</h3><div className="mt-2 text-xs font-extrabold text-[var(--color-primary)] sm:text-sm">{formatPrice(item)}</div></div></button>)}
         </div>
-
-        {specialItems.length > 0 ? (
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4">
-            {specialItems.map(({ category, item, image }) => (
-              <button key={`${category.id}-${item.id}`} type="button" onClick={() => onSpecialItemClick(item)} className="group overflow-hidden rounded-2xl border border-white/90 bg-white/90 text-left shadow-sm backdrop-blur-sm transition hover:-translate-y-0.5 hover:shadow-lg">
-                <div className="aspect-[4/3] overflow-hidden bg-[#fff7f2]"><img src={image} alt={`${item.name} at ${restaurant.name}`} loading="lazy" decoding="async" width="640" height="480" className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" /></div>
-                <div className="p-2.5 sm:p-3.5"><div className="flex items-start justify-between gap-2"><div className="min-w-0"><span className="text-[8px] font-bold uppercase tracking-[.14em] text-[#bd3024] sm:text-[9px]">Signature pick</span><h3 className="mt-0.5 text-[11px] font-extrabold leading-4 text-[#3b2922] sm:text-sm">{item.name}</h3></div><ArrowRight className="mt-3 h-3.5 w-3.5 shrink-0 text-[var(--color-primary)]" /></div><div className="mt-2 text-xs font-extrabold text-[var(--color-primary)] sm:text-sm">{formatPrice(item)}</div></div>
-              </button>
-            ))}
-          </div>
-        ) : <div className="rounded-xl border border-dashed border-[#e5d5cc] bg-white/80 px-4 py-8 text-center text-sm text-[#927568]">Restaurant specials will appear here soon.</div>}
-
-        <button type="button" onClick={onViewMenu} className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--color-primary)] px-5 py-3.5 text-sm font-extrabold text-white shadow-sm transition hover:bg-[var(--color-primary-hover)] sm:mx-auto sm:max-w-xs">View Full Menu <ArrowRight className="h-4 w-4" /></button>
+        <button type="button" onClick={onViewMenu} className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--color-primary)] px-5 py-3.5 text-sm font-extrabold text-white shadow-sm">View Full Menu <ArrowRight className="h-4 w-4" /></button>
       </section>
 
-      <section className="mx-auto mt-4 grid max-w-5xl grid-cols-1 gap-2 px-3 sm:mt-6 sm:grid-cols-2 sm:px-5">
-        {restaurant.googleMapsUrl && <a href={restaurant.googleMapsUrl} target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-xl border border-[#eadfd7] bg-white p-3.5 text-left shadow-sm"><MapPin className="h-5 w-5 shrink-0 text-[var(--color-primary)]" /><span><span className="block text-[9px] font-bold uppercase tracking-[.14em] text-[#a38477]">Visit us</span><span className="mt-0.5 block text-xs font-semibold leading-5 text-[#4c362d]">{restaurant.address}</span></span></a>}
+      <section className="mx-auto mt-4 grid max-w-5xl grid-cols-1 gap-2 px-3 pb-4 sm:mt-6 sm:grid-cols-2 sm:px-5">
+        <div className="flex items-center gap-3 rounded-xl border border-[#eadfd7] bg-white p-3.5 text-left shadow-sm"><MapPin className="h-5 w-5 shrink-0 text-[var(--color-primary)]" /><span><span className="block text-[9px] font-bold uppercase tracking-[.14em] text-[#a38477]">Restaurant</span><span className="mt-0.5 block text-xs font-semibold leading-5 text-[#4c362d]">{restaurant.address}</span></span></div>
         {restaurant.phone && <a href={`tel:${restaurant.phone}`} className="flex items-center gap-3 rounded-xl border border-[#eadfd7] bg-white p-3.5 text-left shadow-sm"><Phone className="h-5 w-5 shrink-0 text-[var(--color-primary)]" /><span><span className="block text-[9px] font-bold uppercase tracking-[.14em] text-[#a38477]">Call restaurant</span><span className="mt-0.5 block text-sm font-extrabold text-[#4c362d]">{restaurant.phone}</span></span></a>}
       </section>
     </main>
