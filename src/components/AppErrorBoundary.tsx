@@ -15,7 +15,9 @@ export class AppErrorBoundary extends React.Component<AppErrorBoundaryProps, App
   }
 
   handleRetry = () => {
-    this.setState({ hasError: false });
+    // A hard reload also re-runs the Vite/Cloudflare-delivered bundle, which
+    // recovers from a stale or partially failed client-side module state.
+    window.location.reload();
   };
 
   render() {
