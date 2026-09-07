@@ -1,47 +1,18 @@
-import breads from '../assets/categories/Screenshot 2026-09-05 111012.png';
-import chittiMutyaluRice from '../assets/categories/Screenshot 2026-09-05 111043.png';
-import desserts from '../assets/categories/Screenshot 2026-09-05 111116.png';
-import drinks from '../assets/categories/Screenshot 2026-09-05 111147.png';
-import friedRiceNonVeg from '../assets/categories/Screenshot 2026-09-05 111228.png';
-import friedRiceVeg from '../assets/categories/Screenshot 2026-09-05 111255.png';
-import iceCreams from '../assets/categories/Screenshot 2026-09-05 111340.png';
-import mainCourseNonVeg from '../assets/categories/Screenshot 2026-09-05 111414.png';
-import mainCourseVeg from '../assets/categories/Screenshot 2026-09-05 111513.png';
-import mocktails from '../assets/categories/Screenshot 2026-09-05 111548.png';
-import nonVegSoups from '../assets/categories/Screenshot 2026-09-05 111628.png';
-import nonVegStartersTandoori from '../assets/categories/Screenshot 2026-09-05 111931.png';
-import nonVegStarters from '../assets/categories/Screenshot 2026-09-05 112015.png';
-import noodlesNonVeg from '../assets/categories/Screenshot 2026-09-05 112050.png';
-import noodlesVeg from '../assets/categories/Screenshot 2026-09-05 112133.png';
-import riceVarietiesNonVeg from '../assets/categories/Screenshot 2026-09-05 112244.png';
-import riceVarietiesVeg from '../assets/categories/Screenshot 2026-09-05 112359.png';
-import salads from '../assets/categories/Screenshot 2026-09-05 112510.png';
-import vegSoups from '../assets/categories/Screenshot 2026-09-05 112536.png';
-import vegStartersTandoori from '../assets/categories/Screenshot 2026-09-05 112637.png';
-import vegStarters from '../assets/categories/Screenshot 2026-09-05 112705.png';
+const biryani = 'https://images.unsplash.com/photo-1563379091339-03246963d96c?auto=format&fit=crop&w=900&q=82';
+const soup = 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=82';
+const tandoori = 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=900&q=82';
+const indianFood = 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=82';
+const naan = 'https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?auto=format&fit=crop&w=900&q=82';
 
 const categoryImages: Array<[string[], string]> = [
-  [['breads'], breads],
-  [['chitti mutyalu rice', 'chitti mutyalu rice varieties'], chittiMutyaluRice],
-  [['desserts'], desserts],
-  [['drinks'], drinks],
-  [['fried rice non veg', 'non veg fried rice'], friedRiceNonVeg],
-  [['fried rice veg', 'veg fried rice'], friedRiceVeg],
-  [['ice creams', 'ice cream'], iceCreams],
-  [['main course non veg'], mainCourseNonVeg],
-  [['main course veg'], mainCourseVeg],
-  [['mocktails'], mocktails],
-  [['non veg soups'], nonVegSoups],
-  [['non veg starters tandoori'], nonVegStartersTandoori],
-  [['non veg starters'], nonVegStarters],
-  [['noodles non veg', 'non veg noodles'], noodlesNonVeg],
-  [['noodles veg'], noodlesVeg],
-  [['rice varieties non veg'], riceVarietiesNonVeg],
-  [['rice varieties veg'], riceVarietiesVeg],
-  [['salads'], salads],
-  [['veg soups'], vegSoups],
-  [['veg starters tandoori'], vegStartersTandoori],
-  [['veg starters'], vegStarters],
+  [['biryani', "biryani's"] , biryani],
+  [['non veg soups', 'veg soups', 'soup'], soup],
+  [['tandoori starter', 'veg tandoori starter', 'tandoori'], tandoori],
+  [['veg starters', 'non veg starters', 'starters'], indianFood],
+  [['roti & nons', 'roti', 'naan'], naan],
+  [['veg friedrice', 'non veg friedrice', 'friedrice', 'fried rice'], indianFood],
+  [['noodles'], indianFood],
+  [['veg curries', 'non veg curries', 'curries'], indianFood],
 ];
 
 const normalize = (value: string) => value.trim().toLowerCase().replace(/[—–-]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -49,5 +20,5 @@ const normalize = (value: string) => value.trim().toLowerCase().replace(/[—–
 export const getCategoryImage = (category: string) => {
   const key = normalize(category);
   const match = categoryImages.find(([aliases]) => aliases.some((alias) => key === alias || key.includes(alias)));
-  return match?.[1] ?? salads;
+  return match?.[1] ?? biryani;
 };
