@@ -30,8 +30,6 @@ export const CategoryNavigation: React.FC<Props> = ({ categories, searchQuery, o
     setActiveId(id);
     center(id);
 
-    // Scroll the section just below the sticky category bar instead of
-    // relying on scrollIntoView, so the heading is never hidden behind it.
     const navBottom = navRef.current?.getBoundingClientRect().bottom ?? 108;
     const targetTop = section.getBoundingClientRect().top + window.scrollY - navBottom - 8;
     window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
@@ -53,9 +51,6 @@ export const CategoryNavigation: React.FC<Props> = ({ categories, searchQuery, o
         const activationLine = navBottom + 16;
         let currentId = ids[0];
 
-        // The active tab is the last category whose section has reached the
-        // visible area below the sticky navigation. This remains stable while
-        // scrolling both upward and downward and works with variable section heights.
         for (const id of ids) {
           const section = document.getElementById(id);
           if (!section) continue;
@@ -63,10 +58,7 @@ export const CategoryNavigation: React.FC<Props> = ({ categories, searchQuery, o
           else break;
         }
 
-        setActiveId((previous) => {
-          if (previous === currentId) return previous;
-          return currentId;
-        });
+        setActiveId((previous) => previous === currentId ? previous : currentId);
       });
     };
 
@@ -101,17 +93,19 @@ export const CategoryNavigation: React.FC<Props> = ({ categories, searchQuery, o
   return (
     <div ref={navRef} className="sticky top-[66px] z-40 border-b border-[#e9ddd5] bg-white shadow-[0_2px_10px_rgba(73,37,24,.055)] backdrop-blur-md md:top-[59px]">
       <div className="mx-auto max-w-5xl px-4 py-2.5 sm:px-5">
-        <div className="flex items-center gap-2">
+        <div className="flex w-full min-w-0 items-center gap-2">
           <div ref={stripRef} className="no-scrollbar flex min-w-0 flex-1 gap-2 overflow-x-auto px-0.5" role="tablist" aria-label="Menu categories">
             {categories.map((category) => {
               const active = category.id === activeId;
               return <button key={category.id} type="button" role="tab" aria-selected={active} data-category-id={category.id} onClick={() => go(category.id)} className={`inline-flex h-8 shrink-0 items-center rounded-full border px-3.5 text-[11px] font-bold transition ${active ? 'border-[#bd3024] bg-[#bd3024] text-white shadow-sm' : 'border-[#e9ded7] bg-white text-[#73594d] hover:border-[#d79a7e] hover:text-[#a92e22]'}`}>{category.name}</button>;
             })}
           </div>
-          <button type="button" onClick={() => setSearchOpen((value) => !value)} aria-label="Search menu" aria-expanded={searchOpen} className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border transition ${searchOpen ? 'border-[#bd3024] bg-[#bd3024] text-white' : 'border-[#eadfd7] bg-white text-[#73594d]'}`}><Search className="h-3.5 w-3.5" /></button>
-          <button type="button" onClick={handleRefresh} disabled={refreshing} aria-label="Refresh menu" title="Refresh menu" className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#eadfd7] bg-white text-[#73594d] transition hover:border-[#bd3024] hover:text-[#bd3024] disabled:cursor-wait disabled:opacity-70">
-            <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`} />
-          </button>
+          <div className="relative z-10 flex shrink-0 items-center gap-1.5 bg-white pl-0.5">
+            <button type="button" onClick={() => setSearchOpen((value) => !value)} aria-label="Search menu" aria-expanded={searchOpen} title="Search menu" className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border transition ${searchOpen ? 'border-[#bd3024] bg-[#bd3024] text-white' : 'border-[#eadfd7] bg-white text-[#73594d]'}`}><Search className="h-3.5 w-3.5" /></button>
+            <button type="button" onClick={handleRefresh} disabled={refreshing} aria-label="Refresh menu" title="Refresh menu" className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#eadfd7] bg-[#fffaf7] text-[#73594d] shadow-sm transition hover:border-[#bd3024] hover:bg-[#fff3ed] hover:text-[#bd3024] disabled:cursor-wait disabled:opacity-70">
+              <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`} />
+            </button>
+          </div>
         </div>
         <div className="mt-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
           <span className="mr-1 text-[8px] font-bold uppercase tracking-[.18em] text-[#a88778]">Filter</span>
