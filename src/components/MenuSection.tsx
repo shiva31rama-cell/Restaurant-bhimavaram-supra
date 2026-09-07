@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import type { MenuCategory } from '../data/menu';
 import { getCategoryImage } from '../data/categoryImages';
 import { MenuItem } from './MenuItem';
@@ -11,7 +11,7 @@ interface MenuSectionProps {
 export const MenuSection: React.FC<MenuSectionProps> = React.memo(({ category, onItemClick }) => {
   const categoryImage = getCategoryImage(category.name);
   const sectionRef = useRef<HTMLElement>(null);
-  const [mobileImageScale, setMobileImageScale] = useState(1);
+  const imageShellRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let frame = 0;
@@ -20,17 +20,19 @@ export const MenuSection: React.FC<MenuSectionProps> = React.memo(({ category, o
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         const section = sectionRef.current;
-        if (!section || window.innerWidth >= 640) return;
+        const imageShell = imageShellRef.current;
+        if (!section || !imageShell || window.innerWidth >= 640) return;
 
         const rect = section.getBoundingClientRect();
         if (rect.bottom < -260 || rect.top > window.innerHeight + 260) return;
 
-        // The image gently shrinks as its category section moves upward.
+        // Keep the existing visual behavior, but update the transform directly
+        // so scrolling does not cause a React re-render for every category.
         const stickyTop = 126;
         const passed = Math.max(0, stickyTop - rect.top);
         const progress = Math.min(1, passed / 220);
         const nextScale = 1 - progress * 0.16;
-        setMobileImageScale((previous) => Math.abs(previous - nextScale) < 0.01 ? previous : nextScale);
+        imageShell.style.transform = `scale(${nextScale})`;
       });
     };
 
@@ -67,8 +69,8 @@ export const MenuSection: React.FC<MenuSectionProps> = React.memo(({ category, o
         <div className="category-mobile-layout grid grid-cols-[clamp(104px,30vw,150px)_minmax(0,1fr)] items-start gap-2 sm:hidden">
           <div className="category-mobile-image-column sticky top-[126px] self-start">
             <div
+              ref={imageShellRef}
               className="category-mobile-image-shell w-full origin-top overflow-hidden rounded-xl border border-[#eadfd7] bg-white shadow-[0_3px_10px_rgba(81,47,31,.08)] transition-transform duration-200 ease-out"
-              style={{ transform: `scale(${mobileImageScale})` }}
             >
               <div className="category-mobile-image-frame relative w-full overflow-hidden">
                 <img
