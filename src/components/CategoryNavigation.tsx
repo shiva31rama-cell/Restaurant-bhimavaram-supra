@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Search, Utensils, Leaf, X } from 'lucide-react';
+import { Search, Utensils, Leaf, X, RefreshCw } from 'lucide-react';
 import type { MenuCategory } from '../data/menu';
 import type { MenuFilter } from '../App';
 
@@ -8,6 +8,7 @@ interface Props { categories: MenuCategory[]; searchQuery: string; onSearchChang
 export const CategoryNavigation: React.FC<Props> = ({ categories, searchQuery, onSearchChange, menuFilter, onFilterChange }) => {
   const [activeId, setActiveId] = useState(categories[0]?.id ?? '');
   const [searchOpen, setSearchOpen] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
   const stripRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLDivElement>(null);
   const ids = useMemo(() => categories.map((c) => c.id), [categories]);
@@ -83,6 +84,12 @@ export const CategoryNavigation: React.FC<Props> = ({ categories, searchQuery, o
     if (activeId) center(activeId);
   }, [activeId, center]);
 
+  const handleRefresh = useCallback(() => {
+    if (refreshing) return;
+    setRefreshing(true);
+    window.setTimeout(() => window.location.reload(), 120);
+  }, [refreshing]);
+
   const FilterButton = ({ filter }: { filter: MenuFilter }) => {
     const active = menuFilter === filter;
     return <button type="button" aria-pressed={active} onClick={() => onFilterChange(filter)} className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-[11px] font-bold transition ${active ? 'border-[#bf2f24] bg-[#bf2f24] text-white shadow-sm' : 'border-[#eadfd7] bg-white text-[#73594d] hover:border-[#d59a7e] hover:text-[#a72b1f]'}`}>
@@ -102,6 +109,9 @@ export const CategoryNavigation: React.FC<Props> = ({ categories, searchQuery, o
             })}
           </div>
           <button type="button" onClick={() => setSearchOpen((value) => !value)} aria-label="Search menu" aria-expanded={searchOpen} className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border transition ${searchOpen ? 'border-[#bd3024] bg-[#bd3024] text-white' : 'border-[#eadfd7] bg-white text-[#73594d]'}`}><Search className="h-3.5 w-3.5" /></button>
+          <button type="button" onClick={handleRefresh} disabled={refreshing} aria-label="Refresh menu" title="Refresh menu" className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#eadfd7] bg-white text-[#73594d] transition hover:border-[#bd3024] hover:text-[#bd3024] disabled:cursor-wait disabled:opacity-70">
+            <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`} />
+          </button>
         </div>
         <div className="mt-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
           <span className="mr-1 text-[8px] font-bold uppercase tracking-[.18em] text-[#a88778]">Filter</span>
