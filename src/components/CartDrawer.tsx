@@ -42,7 +42,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ open, onClose }) => {
         {lines.length > 0 && <footer className="border-t border-[#eadfd7] bg-white p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
           <div className="flex items-center justify-between"><span className="text-sm font-bold text-[#6e5043]">Total</span><span className="text-xl font-extrabold text-[#bd3024]">{RESTAURANT_INFO.currencySymbol}{total}</span></div>
           <p className="mt-1 text-[11px] text-[#8c6d5f]">Calculated from the selected menu prices.</p>
-          <div className="mt-3 grid grid-cols-2 gap-2"><button type="button" onClick={onClose} className="rounded-xl border border-[#d8b3a3] px-3 py-3 text-sm font-bold text-[#6e5043]">Continue Menu</button>{RESTAURANT_INFO.phone ? <a href={`tel:${RESTAURANT_INFO.phone}`} className="inline-flex items-center justify-center rounded-xl bg-[#bd3024] px-3 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#a8241b] active:scale-[.98]">Call to Order</a> : <button type="button" onClick={onClose} className="rounded-xl bg-[#bd3024] px-3 py-3 text-sm font-bold text-white">Confirm at Restaurant</button>}</div>
+          <button type="button" onClick={onClose} className="mt-3 w-full rounded-xl border border-[#d8b3a3] px-3 py-3 text-sm font-bold text-[#6e5043]">Continue Menu</button>
           <button type="button" onClick={clearCart} className="mt-2 w-full text-xs font-bold text-[#9b7565]">Clear cart</button>
         </footer>}
       </div>
