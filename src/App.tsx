@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useDeferredValue, useEffect, useMemo, useState } from 'react';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, RefreshCw } from 'lucide-react';
 import { RestaurantHeader } from './components/RestaurantHeader';
 import { CategoryNavigation } from './components/CategoryNavigation';
 import { MenuSection } from './components/MenuSection';
@@ -53,9 +53,11 @@ function App() {
   const hasActiveFilter = searchQuery.trim().length > 0 || menuFilter !== 'all';
   const clearFilters = useCallback(() => { setSearchQuery(''); setMenuFilter('all'); }, []);
   const handleItemClick = useCallback((item: MenuItemData) => setSelectedItem(item), []);
+  const handleSpecialItemClick = useCallback((item: MenuItemData) => setSelectedItem(item), []);
   const handleCloseDetails = useCallback(() => setSelectedItem(null), []);
   const openMenu = useCallback(() => { setPage('menu'); window.scrollTo({ top: 0, behavior: 'auto' }); }, []);
   const openWelcome = useCallback(() => { setPage('welcome'); setSearchQuery(''); setMenuFilter('all'); window.scrollTo({ top: 0, behavior: 'auto' }); }, []);
+  const refreshPage = useCallback(() => { window.location.reload(); }, []);
   const openCategory = useCallback((category: typeof MENU_DATA[number]) => {
     setPage('menu');
     setSearchQuery('');
@@ -78,11 +80,14 @@ function App() {
         <div className="min-h-screen bg-[var(--menu-bg)] text-[var(--menu-text)]">
           {page === 'menu' && <RestaurantHeader />}
           {page === 'welcome' ? (
-            <WelcomePage restaurant={RESTAURANT_INFO} categories={MENU_DATA} onViewMenu={openMenu} onCategoryClick={openCategory} />
+            <WelcomePage restaurant={RESTAURANT_INFO} categories={MENU_DATA} onViewMenu={openMenu} onCategoryClick={openCategory} onSpecialItemClick={handleSpecialItemClick} />
           ) : (
             <main id="menu" className="bg-[var(--menu-bg)]">
               <div className="sticky top-[66px] z-30 border-b border-[#eadfd7] bg-white/95 px-4 py-1.5 backdrop-blur-md md:top-[59px]">
-                <div className="mx-auto max-w-5xl"><button type="button" onClick={openWelcome} className="inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-[10px] font-bold text-[#73594d] transition hover:bg-[#fff7f2] hover:text-[var(--color-primary)]"><ArrowLeft className="h-3 w-3" /> Back to specials</button></div>
+                <div className="mx-auto flex max-w-5xl items-center justify-between gap-2">
+                  <button type="button" onClick={openWelcome} className="inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-[10px] font-bold text-[#73594d] transition hover:bg-[#fff7f2] hover:text-[var(--color-primary)]"><ArrowLeft className="h-3 w-3" /> Back to specials</button>
+                  <button type="button" onClick={refreshPage} aria-label="Refresh menu" title="Refresh menu" className="inline-flex items-center gap-1.5 rounded-full border border-[#eadfd7] bg-white px-3 py-1 text-[10px] font-bold text-[#73594d] shadow-sm transition hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"><RefreshCw className="h-3 w-3" /> Refresh</button>
+                </div>
               </div>
               <section className="menu-hero">
                 <div className="mx-auto max-w-4xl px-4 py-4 text-center sm:px-5 sm:py-10">
