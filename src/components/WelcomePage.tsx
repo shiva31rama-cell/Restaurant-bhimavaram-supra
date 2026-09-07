@@ -72,11 +72,15 @@ export const WelcomePage: React.FC<Props> = ({ restaurant, categories, onViewMen
             </button>
           </div>
 
-          {/* One circular brand panel: the supplied full lockup stays intact while its dark rectangle is visually blended away. */}
-          <div className="relative mx-auto flex h-[245px] w-[245px] items-center justify-center overflow-hidden rounded-full border border-white/80 bg-white/25 p-2 shadow-[0_20px_65px_rgba(83,43,25,.24)] backdrop-blur-sm sm:h-[310px] sm:w-[310px] sm:p-3">
-            <div aria-hidden="true" className="absolute inset-0 scale-125 rounded-full bg-cover bg-center blur-xl" style={{ backgroundImage: heroImage ? `url(${heroImage})` : undefined }} />
-            <div aria-hidden="true" className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_50%_35%,rgba(255,255,255,.72),rgba(255,244,231,.18)_48%,rgba(75,30,15,.18)_100%)]" />
-            <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full border border-white/70 bg-white/10 shadow-inner">
+          {/* Circular brand panel. The blur is intentionally confined to the logo's backdrop, not the whole circle. */}
+          <div className="relative mx-auto flex h-[245px] w-[245px] items-center justify-center overflow-hidden rounded-full border border-white/90 bg-white/55 p-2 shadow-[0_20px_65px_rgba(83,43,25,.20)] sm:h-[310px] sm:w-[310px] sm:p-3">
+            {heroImage && (
+              <div aria-hidden="true" className="absolute inset-[12%] overflow-hidden rounded-[42%]">
+                <div className="absolute inset-[-18%] scale-110 bg-cover bg-center blur-2xl" style={{ backgroundImage: `url(${heroImage})` }} />
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(255,255,255,.58),rgba(255,244,231,.25)_52%,rgba(75,30,15,.12)_100%)]" />
+              </div>
+            )}
+            <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full border border-white/80 bg-white/15 shadow-inner">
               <img
                 src={restaurant.specialLogo}
                 onError={handleSpecialLogoError}
@@ -89,7 +93,6 @@ export const WelcomePage: React.FC<Props> = ({ restaurant, categories, onViewMen
             </div>
           </div>
 
-          {/* Keep the name/tagline accessible without creating a second visual brand block. */}
           <div className="sr-only">
             <h1>{restaurant.name}</h1>
             <p>{restaurant.tagline}</p>
@@ -97,7 +100,6 @@ export const WelcomePage: React.FC<Props> = ({ restaurant, categories, onViewMen
         </div>
       </section>
 
-      {/* Signature items: a separate rounded glass panel with a soft food-image background. */}
       <section className="relative isolate mx-auto mt-4 max-w-5xl overflow-hidden rounded-[26px] border border-white/80 px-3 py-5 shadow-[0_16px_50px_rgba(83,43,25,.12)] sm:mt-6 sm:px-5 sm:py-7">
         {heroImage && (
           <div aria-hidden="true" className="absolute inset-0 -z-20 scale-110 bg-cover bg-center blur-2xl" style={{ backgroundImage: `url(${heroImage})` }} />
