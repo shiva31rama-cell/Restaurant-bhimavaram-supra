@@ -57,11 +57,6 @@ export const WelcomePage: React.FC<Props> = ({ restaurant, categories, onViewMen
   return (
     <main className="min-h-[calc(100vh-66px)] bg-[var(--menu-bg)] pb-8 md:min-h-[calc(100vh-59px)]">
       <section className="relative isolate overflow-hidden border-b border-[#eadfd7] bg-[#fffaf7]">
-        {heroImage && (
-          <div aria-hidden="true" className="absolute inset-0 -z-20 scale-110 bg-cover bg-center blur-2xl" style={{ backgroundImage: `url(${heroImage})` }} />
-        )}
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(255,250,247,.76)_0%,rgba(255,255,255,.90)_62%,#ffffff_100%)]" />
-
         <div className="mx-auto max-w-5xl px-4 pb-6 pt-4 text-center sm:px-5 sm:pb-9 sm:pt-6">
           <div className="mb-3 flex items-center justify-end gap-2">
             <button type="button" onClick={() => window.location.reload()} aria-label="Refresh page" title="Refresh" className="inline-flex items-center gap-1.5 rounded-full border border-[#eadfd7] bg-white/90 px-3 py-1.5 text-[10px] font-extrabold text-[#5d463c] shadow-sm backdrop-blur transition hover:border-[#bd3024] hover:text-[#bd3024]">
@@ -72,22 +67,23 @@ export const WelcomePage: React.FC<Props> = ({ restaurant, categories, onViewMen
             </button>
           </div>
 
-          {/* Circular brand panel. The blur is intentionally confined to the logo's backdrop, not the whole circle. */}
-          <div className="relative mx-auto flex h-[245px] w-[245px] items-center justify-center overflow-hidden rounded-full border border-white/90 bg-white/55 p-2 shadow-[0_20px_65px_rgba(83,43,25,.20)] sm:h-[310px] sm:w-[310px] sm:p-3">
-            {heroImage && (
-              <div aria-hidden="true" className="absolute inset-[12%] overflow-hidden rounded-[42%]">
-                <div className="absolute inset-[-18%] scale-110 bg-cover bg-center blur-2xl" style={{ backgroundImage: `url(${heroImage})` }} />
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(255,255,255,.58),rgba(255,244,231,.25)_52%,rgba(75,30,15,.12)_100%)]" />
-              </div>
-            )}
-            <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full border border-white/80 bg-white/15 shadow-inner">
+          {/* Circular brand frame. The supplied logo image is kept intact; only its black backdrop is visually replaced by a bright food-photo blur. */}
+          <div className="relative mx-auto flex h-[245px] w-[245px] items-center justify-center overflow-hidden rounded-full border border-white/90 bg-white/90 shadow-[0_20px_65px_rgba(83,43,25,.20)] sm:h-[310px] sm:w-[310px]">
+            <div className="absolute inset-[7%] flex items-center justify-center overflow-hidden rounded-full bg-[#fffaf7]">
+              {heroImage && (
+                <div aria-hidden="true" className="absolute left-[3%] right-[3%] top-[18%] aspect-[565/351] overflow-hidden rounded-[28%]">
+                  <div className="absolute inset-[-18%] scale-110 bg-cover bg-center blur-2xl" style={{ backgroundImage: `url(${heroImage})` }} />
+                  <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,247,238,.30),rgba(255,255,255,.12),rgba(255,238,218,.32))]" />
+                </div>
+              )}
+
               <img
                 src={restaurant.specialLogo}
                 onError={handleSpecialLogoError}
                 alt={`${restaurant.name} restaurant logo`}
-                width="497"
-                height="332"
-                className="relative z-10 h-auto w-[116%] max-w-none object-contain mix-blend-screen drop-shadow-[0_10px_24px_rgba(61,24,12,.30)]"
+                width="565"
+                height="351"
+                className="relative z-10 h-auto w-[96%] max-w-none object-contain mix-blend-screen drop-shadow-[0_8px_20px_rgba(61,24,12,.24)]"
                 decoding="async"
               />
             </div>
