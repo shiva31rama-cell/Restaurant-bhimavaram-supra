@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
-import { ArrowRight, MapPin, Phone, Sparkles } from 'lucide-react';
-import type { MenuCategory } from '../data/menu';
+import { ArrowRight, MapPin, Phone, RefreshCw, Sparkles } from 'lucide-react';
+import type { MenuCategory, MenuItemData } from '../data/menu';
 import type { RestaurantConfig } from '../config/restaurant';
 import { getCategoryImage } from '../data/categoryImages';
 
@@ -9,18 +9,42 @@ interface Props {
   categories: MenuCategory[];
   onViewMenu: () => void;
   onCategoryClick: (category: MenuCategory) => void;
+  onSpecialItemClick: (item: MenuItemData) => void;
 }
 
-export const WelcomePage: React.FC<Props> = ({ restaurant, categories, onViewMenu, onCategoryClick }) => {
-  // Keep the existing six category photos, but present them as six individual chef-highlighted dishes.
-  // No new food images are introduced, so the existing image footprint is preserved.
-  const specialItems = useMemo(() => categories.slice(0, 6).map((category) => ({
-    category,
-    item: category.items[0],
-    image: getCategoryImage(category.name),
-  })).filter((entry) => Boolean(entry.item)), [categories]);
+export const WelcomePage: React.FC<Props> = ({ restaurant, categories, onViewMenu, onCategoryClick, onSpecialItemClick }) => {
+  // Prefer the restaurant's explicitly configured specials, then fill the remaining slots
+  // from different categories. This guarantees six item-style highlights without changing
+  // the existing menu data or adding another image set.
+  const specialItems = useMemo(() => {
+    const entries: Array<{ category: MenuCategory; item: MenuItemData; image: string }> = [];
+    const usedItemIds = new Set<string>();
+    const usedCategoryIds = new Set<string>();
 
-  const formatPrice = (item: NonNullable<typeof specialItems[number]['item']>) => {
+    for (const itemId of restaurant.specialItemIds) {
+      if (entries.length >= 6) break;
+      const category = categories.find((candidate) => candidate.items.some((item) => item.id === itemId));
+      const item = category?.items.find((candidate) => candidate.id === itemId);
+      if (!category || !item || usedItemIds.has(item.id)) continue;
+      entries.push({ category, item, image: getCategoryImage(category.name) });
+      usedItemIds.add(item.id);
+      usedCategoryIds.add(category.id);
+    }
+
+    for (const category of categories) {
+      if (entries.length >= 6) break;
+      if (usedCategoryIds.has(category.id)) continue;
+      const item = category.items.find((candidate) => !usedItemIds.has(candidate.id));
+      if (!item) continue;
+      entries.push({ category, item, image: getCategoryImage(category.name) });
+      usedItemIds.add(item.id);
+      usedCategoryIds.add(category.id);
+    }
+
+    return entries;
+  }, [categories, restaurant.specialItemIds]);
+
+  const formatPrice = (item: MenuItemData) => {
     if (item.fullPrice != null && item.halfPrice != null) return `₹${item.fullPrice} / ₹${item.halfPrice}`;
     if (item.price != null) return `₹${item.price}`;
     return item.priceLabel ?? 'Ask us';
@@ -40,15 +64,20 @@ export const WelcomePage: React.FC<Props> = ({ restaurant, categories, onViewMen
         {heroImage && <div aria-hidden="true" className="absolute inset-0 -z-20 scale-110 bg-cover bg-center blur-2xl" style={{ backgroundImage: `url(${heroImage})` }} />}
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(255,250,247,.82)_0%,rgba(255,255,255,.92)_58%,#ffffff_100%)]" />
         <div className="mx-auto max-w-5xl px-4 pb-7 pt-7 text-center sm:px-5 sm:pb-10 sm:pt-10">
-          <div className="mx-auto mb-2 flex justify-end">
+          <div className="mx-auto mb-2 flex items-center justify-end gap-2">
+            <button type="button" onClick={() => window.location.reload()} aria-label="Refresh page" title="Refresh" className="inline-flex items-center gap-1.5 rounded-full border border-[#eadfd7] bg-white/90 px-3 py-1.5 text-[10px] font-extrabold text-[#5d463c] shadow-sm backdrop-blur transition hover:border-[#bd3024] hover:text-[#bd3024]">
+              <RefreshCw className="h-3 w-3" /> Refresh
+            </button>
             <button type="button" onClick={onViewMenu} className="inline-flex items-center gap-1.5 rounded-full border border-[#eadfd7] bg-white/90 px-3 py-1.5 text-[10px] font-extrabold text-[#5d463c] shadow-sm backdrop-blur transition hover:border-[#bd3024] hover:text-[#bd3024]">
               View Menu <ArrowRight className="h-3 w-3" />
             </button>
           </div>
-          <div className="mx-auto flex min-h-[145px] max-w-[420px] items-center justify-center sm:min-h-[190px]">
-            <img src={restaurant.specialLogo} onError={handleSpecialLogoError} alt={`${restaurant.name} restaurant logo`} width="497" height="332" className="max-h-[175px] w-auto max-w-full object-contain drop-shadow-[0_10px_22px_rgba(61,24,12,.22)] mix-blend-multiply sm:max-h-[215px]" decoding="async" />
+          <div className="mx-auto max-w-[420px] rounded-2xl bg-white/35 p-2 shadow-[0_16px_50px_rgba(83,43,25,.12)] backdrop-blur-sm sm:p-3">
+            <div className="mx-auto flex min-h-[145px] items-center justify-center rounded-xl bg-white/35 p-2 sm:min-h-[190px]">
+              <img src={restaurant.specialLogo} onError={handleSpecialLogoError} alt={`${restaurant.name} restaurant logo`} width="497" height="332" className="max-h-[175px] w-auto max-w-full object-contain drop-shadow-[0_10px_22px_rgba(61,24,12,.22)] sm:max-h-[215px]" decoding="async" />
+            </div>
           </div>
-          <p className="mt-1 text-[9px] font-bold uppercase tracking-[.24em] text-[var(--color-primary)] sm:text-[10px]">Welcome to</p>
+          <p className="mt-3 text-[9px] font-bold uppercase tracking-[.24em] text-[var(--color-primary)] sm:text-[10px]">Welcome to</p>
           <h1 className="font-display mt-1 text-[30px] font-bold leading-tight tracking-tight text-[#3b2922] sm:text-[46px]">{restaurant.name}</h1>
           <p className="mt-1 text-sm font-semibold text-[#76584c] sm:text-base">{restaurant.tagline}</p>
           <p className="mx-auto mt-2 max-w-xl text-[11px] leading-5 text-[#70574d] sm:text-sm">Good food, warm hospitality and a menu made for every kind of food lover.</p>
@@ -68,17 +97,17 @@ export const WelcomePage: React.FC<Props> = ({ restaurant, categories, onViewMen
         {specialItems.length > 0 ? (
           <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4">
             {specialItems.map(({ category, item, image }) => (
-              <button key={`${category.id}-${item.id}`} type="button" onClick={() => onCategoryClick(category)} className="group overflow-hidden rounded-xl border border-[#eadfd7] bg-white text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+              <button key={`${category.id}-${item.id}`} type="button" onClick={() => onSpecialItemClick(item)} className="group overflow-hidden rounded-xl border border-[#eadfd7] bg-white text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
                 <div className="aspect-[4/3] overflow-hidden bg-[#fff7f2]">
                   <img src={image} alt={`${item.name} at ${restaurant.name}`} loading="lazy" decoding="async" width="640" height="480" className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
                 </div>
                 <div className="p-2.5 sm:p-3.5">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <h3 className="text-[11px] font-extrabold leading-4 text-[#3b2922] sm:text-sm">{item.name}</h3>
-                      <p className="mt-0.5 truncate text-[8px] text-[#987b6e] sm:text-[10px]">{category.name}</p>
+                      <span className="text-[8px] font-bold uppercase tracking-[.14em] text-[#bd3024] sm:text-[9px]">Chef's Special</span>
+                      <h3 className="mt-0.5 text-[11px] font-extrabold leading-4 text-[#3b2922] sm:text-sm">{item.name}</h3>
                     </div>
-                    <ArrowRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--color-primary)]" />
+                    <ArrowRight className="mt-3 h-3.5 w-3.5 shrink-0 text-[var(--color-primary)]" />
                   </div>
                   <div className="mt-2 text-xs font-extrabold text-[var(--color-primary)] sm:text-sm">{formatPrice(item)}</div>
                 </div>
