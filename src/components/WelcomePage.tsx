@@ -12,8 +12,6 @@ interface Props {
 }
 
 export const WelcomePage: React.FC<Props> = ({ restaurant, categories, onViewMenu, onSpecialItemClick }) => {
-  // Prefer explicitly configured specials, then fill remaining slots from different categories.
-  // This keeps the existing menu data and category images while presenting item-style highlights.
   const specialItems = useMemo(() => {
     const entries: Array<{ category: MenuCategory; item: MenuItemData; image: string }> = [];
     const usedItemIds = new Set<string>();
@@ -71,12 +69,12 @@ export const WelcomePage: React.FC<Props> = ({ restaurant, categories, onViewMen
             </button>
           </div>
 
-          {/* Brand presentation: keep the supplied logo artwork, but composite it over a bright,
-              softly blurred restaurant image so its original black rectangle is visually removed. */}
-          <div className="mx-auto mb-3 flex h-[210px] w-[210px] items-center justify-center overflow-hidden rounded-full border border-white/80 bg-white/30 p-2 shadow-[0_18px_55px_rgba(83,43,25,.20)] backdrop-blur-sm sm:h-[270px] sm:w-[270px] sm:p-3">
+          {/* Keep the supplied logo artwork while visually removing its black rectangle by
+              compositing it in screen mode over a bright, softly blurred restaurant image. */}
+          <div className="relative mx-auto mb-3 flex h-[210px] w-[210px] items-center justify-center overflow-hidden rounded-full border border-white/80 bg-white/30 p-2 shadow-[0_18px_55px_rgba(83,43,25,.20)] backdrop-blur-sm sm:h-[270px] sm:w-[270px] sm:p-3">
             <div
               aria-hidden="true"
-              className="absolute h-[206px] w-[206px] rounded-full bg-cover bg-center blur-md sm:h-[266px] sm:w-[266px]"
+              className="absolute inset-0 scale-110 rounded-full bg-cover bg-center blur-md"
               style={{ backgroundImage: heroImage ? `url(${heroImage})` : undefined }}
             />
             <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-white/10 ring-1 ring-white/70">
