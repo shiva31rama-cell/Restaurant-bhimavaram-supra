@@ -8,14 +8,12 @@ interface Props {
   restaurant: RestaurantConfig;
   categories: MenuCategory[];
   onViewMenu: () => void;
-  onCategoryClick: (category: MenuCategory) => void;
   onSpecialItemClick: (item: MenuItemData) => void;
 }
 
-export const WelcomePage: React.FC<Props> = ({ restaurant, categories, onViewMenu, onCategoryClick, onSpecialItemClick }) => {
-  // Prefer the restaurant's explicitly configured specials, then fill the remaining slots
-  // from different categories. This guarantees six item-style highlights without changing
-  // the existing menu data or adding another image set.
+export const WelcomePage: React.FC<Props> = ({ restaurant, categories, onViewMenu, onSpecialItemClick }) => {
+  // Prefer explicitly configured specials, then fill remaining slots from different categories.
+  // This keeps the existing menu data and category images while presenting item-style highlights.
   const specialItems = useMemo(() => {
     const entries: Array<{ category: MenuCategory; item: MenuItemData; image: string }> = [];
     const usedItemIds = new Set<string>();
