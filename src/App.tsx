@@ -76,7 +76,7 @@ function App() {
     <AppErrorBoundary>
       <CartProvider>
         <div className="min-h-screen bg-[var(--menu-bg)] text-[var(--menu-text)]">
-          <RestaurantHeader />
+          {page === 'menu' && <RestaurantHeader />}
           {page === 'welcome' ? (
             <WelcomePage restaurant={RESTAURANT_INFO} categories={MENU_DATA} onViewMenu={openMenu} onCategoryClick={openCategory} />
           ) : (
@@ -96,7 +96,7 @@ function App() {
               {hasActiveFilter && filteredCategories.length > 0 && <div className="border-t border-[#eadfd7] px-4 py-4"><div className="mx-auto flex max-w-4xl items-center justify-between rounded-xl border border-[#eadfd7] bg-white px-4 py-3"><p className="text-sm text-[var(--menu-muted)]">Showing <strong className="text-[var(--menu-text)]">{totalVisibleItems}</strong> {totalVisibleItems === 1 ? 'dish' : 'dishes'}</p><button type="button" onClick={clearFilters} className="text-sm font-bold text-[var(--color-primary)]">Clear</button></div></div>}
             </main>
           )}
-          <Footer />
+          <Footer logoOverride={page === 'welcome' ? RESTAURANT_INFO.specialLogo : RESTAURANT_INFO.logo} />
           <CartBar onOpen={() => setCartOpen(true)} />
           <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />
           {selectedItem && (
