@@ -70,11 +70,29 @@ export const WelcomePage: React.FC<Props> = ({ restaurant, categories, onViewMen
               View Menu <ArrowRight className="h-3 w-3" />
             </button>
           </div>
-          <div className="mx-auto max-w-[420px] rounded-2xl bg-white/35 p-2 shadow-[0_16px_50px_rgba(83,43,25,.12)] backdrop-blur-sm sm:p-3">
-            <div className="mx-auto flex min-h-[145px] items-center justify-center rounded-xl bg-white/35 p-2 sm:min-h-[190px]">
-              <img src={restaurant.specialLogo} onError={handleSpecialLogoError} alt={`${restaurant.name} restaurant logo`} width="497" height="332" className="max-h-[175px] w-auto max-w-full object-contain drop-shadow-[0_10px_22px_rgba(61,24,12,.22)] sm:max-h-[215px]" decoding="async" />
+
+          {/* Brand presentation: keep the supplied logo artwork, but composite it over a bright,
+              softly blurred restaurant image so its original black rectangle is visually removed. */}
+          <div className="mx-auto mb-3 flex h-[210px] w-[210px] items-center justify-center overflow-hidden rounded-full border border-white/80 bg-white/30 p-2 shadow-[0_18px_55px_rgba(83,43,25,.20)] backdrop-blur-sm sm:h-[270px] sm:w-[270px] sm:p-3">
+            <div
+              aria-hidden="true"
+              className="absolute h-[206px] w-[206px] rounded-full bg-cover bg-center blur-md sm:h-[266px] sm:w-[266px]"
+              style={{ backgroundImage: heroImage ? `url(${heroImage})` : undefined }}
+            />
+            <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-white/10 ring-1 ring-white/70">
+              <div aria-hidden="true" className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_50%_40%,rgba(255,255,255,.62),rgba(255,248,239,.16)_48%,rgba(80,34,18,.10)_100%)]" />
+              <img
+                src={restaurant.specialLogo}
+                onError={handleSpecialLogoError}
+                alt={`${restaurant.name} restaurant logo`}
+                width="497"
+                height="332"
+                className="relative z-10 h-auto w-[118%] max-w-none object-contain mix-blend-screen drop-shadow-[0_10px_22px_rgba(61,24,12,.24)]"
+                decoding="async"
+              />
             </div>
           </div>
+
           <p className="mt-3 text-[9px] font-bold uppercase tracking-[.24em] text-[var(--color-primary)] sm:text-[10px]">Welcome to</p>
           <h1 className="font-display mt-1 text-[30px] font-bold leading-tight tracking-tight text-[#3b2922] sm:text-[46px]">{restaurant.name}</h1>
           <p className="mt-1 text-sm font-semibold text-[#76584c] sm:text-base">{restaurant.tagline}</p>
