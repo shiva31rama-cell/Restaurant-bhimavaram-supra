@@ -83,9 +83,9 @@ function App() {
               </div>
               <section className="menu-hero">
                 <div className="mx-auto max-w-4xl px-4 py-4 text-center sm:px-5 sm:py-10">
-                  <p className="mb-1 text-[8px] font-bold uppercase tracking-[.24em] text-[#bd3024] sm:mb-2 sm:text-[10px] sm:tracking-[.28em]">Suprabhath Multi Cuisine Restaurant</p>
+                  <p className="mb-1 text-[8px] font-bold uppercase tracking-[.24em] text-[#8F241B] sm:mb-2 sm:text-[10px] sm:tracking-[.28em]">{RESTAURANT_INFO.name}</p>
                   <h1 className="font-display text-[30px] font-bold leading-tight tracking-tight text-[#3b2922] sm:text-[46px]">Our Menu</h1>
-                  <p className="mx-auto mt-1 max-w-2xl text-[11px] leading-4 text-[#8c6d5f] sm:mt-2 sm:text-[15px]">Explore our delicious selection of authentic Indian cuisine, prepared with care and served fresh in Bhimavaram.</p>
+                  <p className="mx-auto mt-1 max-w-2xl text-[11px] leading-4 text-[#8c6d5f] sm:mt-2 sm:text-[15px]">{RESTAURANT_INFO.description}</p>
                 </div>
               </section>
               <CategoryNavigation categories={filteredCategories} searchQuery={searchQuery} onSearchChange={setSearchQuery} menuFilter={menuFilter} onFilterChange={setMenuFilter} />
