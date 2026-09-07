@@ -61,6 +61,14 @@ function App() {
   const handleCloseDetails = useCallback(() => setSelectedItem(null), []);
   const openMenu = useCallback(() => { setPage('menu'); window.scrollTo({ top: 0, behavior: 'auto' }); }, []);
   const openWelcome = useCallback(() => { setPage('welcome'); setSearchQuery(''); setMenuFilter('all'); window.scrollTo({ top: 0, behavior: 'auto' }); }, []);
+  const openCategory = useCallback((category: typeof MENU_DATA[number]) => {
+    setPage('menu');
+    setSearchQuery('');
+    setMenuFilter('all');
+    window.requestAnimationFrame(() => {
+      document.getElementById(category.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }, []);
 
   useEffect(() => {
     if (!selectedItem) return;
@@ -75,7 +83,7 @@ function App() {
         <div className="min-h-screen bg-[var(--menu-bg)] text-[var(--menu-text)]">
           <RestaurantHeader />
           {page === 'welcome' ? (
-            <WelcomePage restaurant={RESTAURANT_INFO} specials={specials} onViewMenu={openMenu} onItemClick={handleItemClick} />
+            <WelcomePage restaurant={RESTAURANT_INFO} categories={MENU_DATA} onViewMenu={openMenu} onCategoryClick={openCategory} />
           ) : (
             <main id="menu" className="bg-[var(--menu-bg)]">
               <div className="sticky top-[66px] z-30 border-b border-[#eadfd7] bg-white/95 px-4 py-1.5 backdrop-blur-md md:top-[59px]">
@@ -96,7 +104,7 @@ function App() {
           <Footer />
           <CartBar onOpen={() => setCartOpen(true)} />
           <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />
-          {selectedItem && <Suspense fallback={<div className="fixed inset-0 z-[100] grid place-items-center bg-[#3a170d]/50 backdrop-blur-sm" role="status"><div className="rounded-2xl bg-white px-6 py-5 text-sm font-bold shadow-2xl">Loading dish details…</div></div>}><MenuItemDetails item={selectedItem} onClose={handleCloseDetails} /></Suspense>}
+          {selectedItem && <Suspense fallback={<div className="fixed inset-0 z-[100] grid place-items-center bg-[#3a170d]/50 backdrop-blur-sm" role="status"><div className="rounded-2xl bg-white px-6 py-5 text-sm font-bold shadow-2xl">Loading dish details…</div></Suspense>}
         </div>
       </CartProvider>
     </AppErrorBoundary>
