@@ -35,4 +35,4 @@ jobs:
       - name: Production build
         run: npm run build
 
-# CI is intentionally run for the open draft PR so the current menu branch is validated before merge.
+# CI validates the current draft PR before any merge into the protected template branch.
