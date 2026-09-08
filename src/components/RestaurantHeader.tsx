@@ -34,7 +34,7 @@ export const RestaurantHeader: React.FC = () => {
   return (
     <header id="top" className="sticky top-0 z-50 border-b border-[#eadfd7] bg-white/98 shadow-[0_2px_12px_rgba(91,45,27,.07)] backdrop-blur-md">
       <div className="mx-auto flex h-[58px] max-w-5xl items-center justify-between gap-3 px-4 sm:px-5">
-        <a href="#top" className="flex min-w-0 items-center gap-2.5" aria-label={`${name} home`}>
+        <a href="#top" className="flex min-w-0 flex-1 items-center gap-2.5" aria-label={`${name} home`}>
           <div className={`relative h-10 w-10 shrink-0 rounded-full bg-white p-[2px] ring-1 ring-[#eadfd7] shadow-[0_3px_7px_rgba(91,45,27,.20),inset_0_1px_2px_rgba(255,255,255,.95)] ${entered ? 'motion-safe:animate-brand-logo-in' : 'opacity-0'}`}>
             <div className="h-full w-full overflow-hidden rounded-full bg-[#fff7d0] shadow-[inset_0_1px_3px_rgba(91,45,27,.16)]">
               <img src={logo} onError={handleLogoError} alt={`${name} restaurant logo`} className="h-full w-full rounded-full object-cover" width={40} height={40} />
@@ -42,7 +42,7 @@ export const RestaurantHeader: React.FC = () => {
             <span aria-hidden="true" className="pointer-events-none absolute inset-[3px] rounded-full border border-white/45" />
           </div>
           <div className="min-w-0 leading-none">
-            <div className="font-display truncate text-[19px] font-bold tracking-tight text-[#c33a22] sm:text-[21px]">Suprabhath</div>
+            <div className="brand-name font-display whitespace-nowrap text-[19px] font-bold tracking-tight text-[#c33a22] sm:text-[21px]">{name}</div>
             <div className="mt-1 hidden text-[7px] font-semibold uppercase tracking-[.14em] text-[#8e6d5e] sm:block">Multi Cuisine Restaurant</div>
           </div>
         </a>
@@ -61,17 +61,17 @@ export const RestaurantHeader: React.FC = () => {
             </a>
           )}
           {googleMapsUrl && (
-            <a href={googleMapsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#c93225] px-3.5 text-[11px] font-bold text-white shadow-sm transition hover:bg-[#a9241b]" aria-label="Find Suprabhath on Google Maps">
+            <a href={googleMapsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#c93225] px-3.5 text-[11px] font-bold text-white shadow-sm transition hover:bg-[#a9241b] max-[380px]:px-2.5" aria-label="Find Suprabhath on Google Maps">
               <MapPin className="h-3.5 w-3.5" /> Find Us
             </a>
           )}
           {instagramUrl && (
-            <a href={instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Suprabhath on Instagram" title="Instagram" className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#e7d4c9] bg-white text-[#674c40] transition hover:border-[#c94a2b] hover:text-[#c33a22]">
+            <a href={instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Suprabhath on Instagram" title="Instagram" className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#e7d4c9] bg-white text-[#674c40] transition hover:border-[#c94a2b] hover:text-[#c33a22] max-[380px]:hidden">
               <InstagramIcon />
             </a>
           )}
           {facebookUrl && (
-            <a href={facebookUrl} target="_blank" rel="noopener noreferrer" aria-label="Suprabhath on Facebook" title="Facebook" className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#e7d4c9] bg-white text-[#674c40] transition hover:border-[#c94a2b] hover:text-[#c33a22]">
+            <a href={facebookUrl} target="_blank" rel="noopener noreferrer" aria-label="Suprabhath on Facebook" title="Facebook" className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#e7d4c9] bg-white text-[#674c40] transition hover:border-[#c94a2b] hover:text-[#c33a22] max-[380px]:hidden">
               <FacebookIcon />
             </a>
           )}
