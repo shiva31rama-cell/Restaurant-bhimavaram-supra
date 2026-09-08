@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Plus, ShoppingCart, Sparkles, Star, X } from 'lucide-react';
+import { Plus, Sparkles, Star, X } from 'lucide-react';
 import type { MenuItemData } from '../data/menu';
 import { RESTAURANT_INFO } from '../config/restaurant';
 import { useCart, type CartVariant } from '../context/CartContext';
@@ -23,29 +23,14 @@ export const MenuItem: React.FC<MenuItemProps> = React.memo(({ item, onClick }) 
   return (
     <>
       <article className={`pdf-menu-item ${item.isAvailable ? '' : 'opacity-50'}`}>
-        <button
-          type="button"
-          disabled={!item.isAvailable}
-          onClick={() => onClick(item)}
-          className="pdf-menu-item-main"
-          aria-label={`View details for ${item.name}`}
-        >
+        <button type="button" disabled={!item.isAvailable} onClick={() => onClick(item)} className="pdf-menu-item-main" aria-label={`View details for ${item.name}`}>
           <span className={`pdf-veg ${item.isVeg ? 'pdf-veg--yes' : 'pdf-veg--no'}`} aria-hidden="true"><span /></span>
           <span className="pdf-menu-item-name">{item.name}</span>
           {item.isPopular && <Star className="pdf-menu-badge" aria-label="Popular" />}
           {!item.isPopular && item.isNew && <Sparkles className="pdf-menu-badge" aria-label="New" />}
         </button>
-
         <span className="pdf-menu-price">{price}</span>
-
-        <button
-          type="button"
-          disabled={!item.isAvailable || (!hasVariants && item.price === undefined && !item.priceLabel)}
-          onClick={() => hasVariants ? setChoiceOpen(true) : addItem(item)}
-          className="pdf-add-button"
-          aria-label={hasVariants ? `Choose size for ${item.name}` : `Add ${item.name} to cart`}
-          title={hasVariants ? 'Choose size' : 'Add to cart'}
-        >
+        <button type="button" disabled={!item.isAvailable || (!hasVariants && item.price === undefined && !item.priceLabel)} onClick={() => hasVariants ? setChoiceOpen(true) : addItem(item)} className="pdf-add-button" aria-label={hasVariants ? `Choose size for ${item.name}` : `Add ${item.name} to cart`} title={hasVariants ? 'Choose size' : 'Add to cart'}>
           {quantity > 0 ? <span className="pdf-add-count">{quantity}</span> : <Plus className="h-3 w-3" />}
         </button>
       </article>
@@ -54,11 +39,7 @@ export const MenuItem: React.FC<MenuItemProps> = React.memo(({ item, onClick }) 
         <div className="fixed inset-0 z-[130] grid place-items-center bg-[#21130f]/60 px-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label={`Choose size for ${item.name}`} onMouseDown={(e) => { if (e.currentTarget === e.target) setChoiceOpen(false); }}>
           <div className="w-full max-w-sm rounded-2xl bg-[#fffaf5] p-4 shadow-2xl">
             <div className="flex items-start justify-between gap-3">
-              <div className="min-w-0">
-                <p className="text-[10px] font-bold uppercase tracking-[.16em] text-[#b83a25]">Choose option</p>
-                <h3 className="mt-1 break-words font-display text-lg font-bold text-[#35251f]">{item.name}</h3>
-                <p className="mt-1 text-xs text-[#8c6d5f]">Choose Full or 1/2 before adding to your cart.</p>
-              </div>
+              <div className="min-w-0"><p className="text-[10px] font-bold uppercase tracking-[.16em] text-[#b83a25]">Choose option</p><h3 className="mt-1 break-words font-display text-lg font-bold text-[#35251f]">{item.name}</h3><p className="mt-1 text-xs text-[#8c6d5f]">Choose Full or 1/2 before adding to your cart.</p></div>
               <button type="button" onClick={() => setChoiceOpen(false)} className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#f5e5d8] text-[#6e5043]" aria-label="Close"><X className="h-4 w-4" /></button>
             </div>
             <div className="mt-4 grid grid-cols-2 gap-3">
