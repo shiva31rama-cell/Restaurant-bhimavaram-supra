@@ -97,23 +97,29 @@ img { display: block; max-width: 100%; }
   .pdf-menu-section + .pdf-menu-section { border-top-width: 3px; }
   .pdf-menu-section > div.relative { padding-top: 15px; padding-bottom: 15px; }
   .pdf-menu-section-header { margin-bottom: 8px; padding-bottom: 7px; }
-  .pdf-menu-content { grid-template-columns: 86px minmax(0,1fr); gap: 9px; }
+
+  /* Keep the category photograph, but make it a slim visual anchor so the menu gets the width. */
+  .pdf-menu-content { grid-template-columns: 72px minmax(0,1fr); gap: 8px; }
   .pdf-menu-image-wrap, .pdf-menu-category-image { min-height: 145px; }
-  .pdf-menu-items { column-gap: 9px; }
-  .pdf-menu-item { min-height: 29px; grid-template-columns: minmax(0,1fr) auto 21px; gap: 4px; }
-  .pdf-menu-item-name { font-size: clamp(8px, 2.25vw, 10px); }
-  .pdf-menu-price { min-width: 27px; font-size: 8px; }
-  .pdf-add-button { width: 21px; height: 21px; flex-basis: 21px; }
+
+  /* Two compact columns remain on normal phones, but names may use two lines instead of being clipped. */
+  .pdf-menu-items { column-gap: 10px; }
+  .pdf-menu-item { min-height: 39px; grid-template-columns: minmax(0,1fr) auto 21px; gap: 4px; align-items: center; }
+  .pdf-menu-item-main { align-items: flex-start; padding-top: 1px; }
+  .pdf-menu-item-name { overflow: visible; text-overflow: clip; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; font-size: clamp(8.5px, 2.25vw, 10px); line-height: 1.18; }
+  .pdf-menu-price { min-width: 27px; font-size: 8px; align-self: center; }
+  .pdf-add-button { width: 21px; height: 21px; flex-basis: 21px; align-self: center; }
 }
 
-@media (max-width: 380px) {
-  .pdf-menu-content { grid-template-columns: 74px minmax(0,1fr); gap: 7px; }
+/* Very narrow phones: never sacrifice readability just to force two columns. */
+@media (max-width: 359px) {
+  .pdf-menu-content { grid-template-columns: 66px minmax(0,1fr); gap: 7px; }
   .pdf-menu-image-wrap, .pdf-menu-category-image { min-height: 138px; }
-  .pdf-menu-items { column-gap: 7px; }
-  .pdf-menu-item-name { font-size: 7.8px; }
-  .pdf-menu-price { font-size: 7.5px; min-width: 24px; }
-  .pdf-add-button { width: 19px; height: 19px; flex-basis: 19px; }
-  .pdf-add-button svg { width: 10px; height: 10px; }
+  .pdf-menu-items { grid-template-columns: 1fr; column-gap: 0; }
+  .pdf-menu-item { min-height: 34px; grid-template-columns: minmax(0,1fr) auto 21px; }
+  .pdf-menu-item-name { font-size: 9px; -webkit-line-clamp: 2; line-clamp: 2; }
+  .pdf-menu-price { font-size: 8px; min-width: 27px; }
+  .pdf-add-button { width: 21px; height: 21px; flex-basis: 21px; }
 }
 
 @media (min-width: 900px) {
