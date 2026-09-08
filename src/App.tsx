@@ -8,6 +8,7 @@ import { CartBar } from './components/CartBar';
 import { CartDrawer } from './components/CartDrawer';
 import { WelcomePage } from './components/WelcomePage';
 import { MenuItemDetails } from './components/MenuItemDetails';
+import { PageControls } from './components/PageControls';
 import { CartProvider } from './context/CartContext';
 import { AppErrorBoundary } from './components/AppErrorBoundary';
 import { RESTAURANT_INFO } from './config/restaurant';
@@ -18,8 +19,6 @@ export type MenuFilter = 'all' | 'veg' | 'nonveg';
 export type AppPage = 'welcome' | 'menu';
 
 function App() {
-  // The new restaurant version intentionally opens directly on the compact
-  // printed-menu-inspired screen after the QR code is scanned.
   const [page, setPage] = useState<AppPage>('menu');
   const [searchQuery, setSearchQuery] = useState('');
   const deferredSearchQuery = useDeferredValue(searchQuery);
@@ -83,7 +82,6 @@ function App() {
                   <button type="button" onClick={refreshPage} aria-label="Refresh menu" title="Refresh menu" className="inline-flex items-center gap-1 rounded-full border border-[#e3c7b5] bg-[#fff4e8] px-2.5 py-1 text-[9px] font-bold text-[#8d4d24] shadow-sm transition hover:border-[#c84a2a] hover:text-[#bd3024]"><RefreshCw className="h-3 w-3" /> Refresh</button>
                 </div>
               </div>
-
               <section className="menu-hero">
                 <div className="mx-auto max-w-5xl px-3 py-3 text-center sm:px-5 sm:py-5">
                   <p className="mb-0.5 text-[7px] font-bold uppercase tracking-[.26em] text-[#bd3024] sm:text-[9px]">Suprabhath Multi Cuisine Restaurant</p>
@@ -91,13 +89,13 @@ function App() {
                   <p className="mx-auto mt-0.5 max-w-xl text-[9px] leading-4 text-[#8c6d5f] sm:text-[12px]">Authentic flavours, generous portions and family-style dining in Bhimavaram.</p>
                 </div>
               </section>
-
               <CategoryNavigation categories={filteredCategories} searchQuery={searchQuery} onSearchChange={setSearchQuery} menuFilter={menuFilter} onFilterChange={setMenuFilter} />
               {filteredCategories.length > 0 ? <div className="animate-menu-enter">{filteredCategories.map((category) => <MenuSection key={category.id} category={category} onItemClick={handleItemClick} />)}</div> : <section className="flex min-h-[40vh] items-center justify-center px-5 py-16"><div className="text-center"><p className="text-xs font-bold uppercase tracking-[.16em] text-[#b78d7a]">Menu search</p><h2 className="font-display mt-2 text-2xl font-bold">No dishes found</h2><p className="mt-2 text-sm text-[var(--menu-muted)]">Try another dish name or reset the filters.</p><button type="button" onClick={clearFilters} className="mt-5 rounded-full bg-[var(--color-primary)] px-5 py-3 text-sm font-bold text-white">Show all dishes</button></div></section>}
               {hasActiveFilter && filteredCategories.length > 0 && <div className="border-t border-[#eadfd7] px-3 py-3"><div className="mx-auto flex max-w-4xl items-center justify-between rounded-xl border border-[#eadfd7] bg-white px-3 py-2"><p className="text-xs text-[var(--menu-muted)]">Showing <strong className="text-[var(--menu-text)]">{totalVisibleItems}</strong> {totalVisibleItems === 1 ? 'dish' : 'dishes'}</p><button type="button" onClick={clearFilters} className="text-xs font-bold text-[var(--color-primary)]">Clear</button></div></div>}
             </main>
           )}
           <Footer logoOverride={page === 'welcome' ? RESTAURANT_INFO.specialLogo : RESTAURANT_INFO.logo} />
+          <PageControls />
           <CartBar onOpen={() => setCartOpen(true)} />
           <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />
           {selectedItem && <MenuItemDetails item={selectedItem} onClose={handleCloseDetails} />}
