@@ -3,10 +3,7 @@ import type { MenuCategory } from '../data/menu';
 import { getCategoryImage } from '../data/categoryImages';
 import { MenuItem } from './MenuItem';
 
-interface MenuSectionProps {
-  category: MenuCategory;
-  onItemClick: (item: MenuCategory['items'][number]) => void;
-}
+interface MenuSectionProps { category: MenuCategory; onItemClick: (item: MenuCategory['items'][number]) => void; }
 
 const getTone = (name: string) => {
   const key = name.toLowerCase();
@@ -27,38 +24,21 @@ export const MenuSection: React.FC<MenuSectionProps> = React.memo(({ category, o
 
   return (
     <section id={category.id} aria-labelledby={`${category.id}-heading`} className={`pdf-menu-section pdf-menu-section--${tone} scroll-mt-[112px]`}>
-      <div className="pdf-menu-section-bg" aria-hidden="true" style={{ backgroundImage: `url(${categoryImage})` }} />
+      <div className="pdf-menu-section-bg !inset-0 !transform-none !filter-none !opacity-[0.08]" aria-hidden="true" style={{ backgroundImage: `url(${categoryImage})` }} />
       <div className="pdf-menu-section-overlay" aria-hidden="true" />
 
       <div className="relative z-10 mx-auto max-w-6xl px-3 py-5 sm:px-6 sm:py-7">
         <header className="pdf-menu-section-header">
-          <div>
-            <p className="pdf-menu-brand">Suprabhath</p>
-            <h2 id={`${category.id}-heading`} className="pdf-menu-title">{category.name}</h2>
-          </div>
+          <div><p className="pdf-menu-brand">Suprabhath</p><h2 id={`${category.id}-heading`} className="pdf-menu-title">{category.name}</h2></div>
           <span className="pdf-menu-restaurant-mark">MULTI CUISINE</span>
         </header>
 
         <div className="pdf-menu-content">
           <div className="pdf-menu-image-wrap">
-            <img
-              src={categoryImage}
-              alt={`${category.name} at Suprabhath`}
-              loading="lazy"
-              decoding="async"
-              onError={(event) => {
-                const image = event.currentTarget;
-                image.onerror = null;
-                image.src = '/suprabhath-logo.png';
-              }}
-              className="pdf-menu-category-image"
-            />
+            <img src={categoryImage} alt={`${category.name} at Suprabhath`} loading="lazy" decoding="async" onError={(event) => { const image = event.currentTarget; image.onerror = null; image.src = '/suprabhath-logo.png'; }} className="pdf-menu-category-image" />
             <div className="pdf-menu-image-caption">{category.name}</div>
           </div>
-
-          <div className="pdf-menu-items">
-            {category.items.map((item) => <MenuItem key={item.id} item={item} categoryName={category.name} onClick={onItemClick} />)}
-          </div>
+          <div className="pdf-menu-items">{category.items.map((item) => <MenuItem key={item.id} item={item} categoryName={category.name} onClick={onItemClick} />)}</div>
         </div>
       </div>
     </section>
