@@ -85,34 +85,16 @@ function App() {
       <CartProvider>
         <div className="min-h-screen bg-[var(--menu-bg)] text-[var(--menu-text)]">
           {page === 'menu' && <RestaurantHeader />}
-          {page === 'welcome' ? (
-            <WelcomePage restaurant={RESTAURANT_INFO} categories={MENU_DATA} onViewMenu={openMenu} onSpecialItemClick={handleSpecialItemClick} />
-          ) : (
+          {page === 'welcome' ? <WelcomePage restaurant={RESTAURANT_INFO} categories={MENU_DATA} onViewMenu={openMenu} onSpecialItemClick={handleSpecialItemClick} /> : (
             <main id="menu" className="bg-[var(--menu-bg)]">
-              <div className="sticky top-[66px] z-30 border-b border-[#eadfd7] bg-[#fffaf5]/95 px-3 py-1 md:top-[59px]">
-                <div className="mx-auto flex max-w-6xl items-center justify-between gap-2">
-                  <button type="button" onClick={openWelcome} className="inline-flex items-center gap-1 rounded-full px-2 py-1 text-[9px] font-bold text-[#73594d] transition hover:bg-[#fff0e3] hover:text-[var(--color-primary)]"><ArrowLeft className="h-3 w-3" /> Restaurant Home</button>
-                </div>
-              </div>
-              <section className="menu-hero">
-                <div className="mx-auto max-w-5xl px-3 py-3 text-center sm:px-5 sm:py-5">
-                  <p className="mb-0.5 text-[7px] font-bold uppercase tracking-[.26em] text-[#bd3024] sm:text-[9px]">Suprabhath Multi Cuisine Restaurant</p>
-                  <h1 className="font-display text-[25px] font-bold leading-tight tracking-tight text-[#3b2922] sm:text-[38px]">Our Menu</h1>
-                  <p className="mx-auto mt-0.5 max-w-xl text-[9px] leading-4 text-[#8c6d5f] sm:text-[12px]">Authentic flavours, generous portions and family-style dining in Bhimavaram.</p>
-                </div>
-              </section>
+              <div className="sticky top-[66px] z-30 border-b border-[#eadfd7] bg-[#fffaf5]/95 px-3 py-1 md:top-[59px]"><div className="mx-auto flex max-w-6xl items-center justify-between gap-2"><button type="button" onClick={openWelcome} className="inline-flex items-center gap-1 rounded-full px-2 py-1 text-[9px] font-bold text-[#73594d] transition hover:bg-[#fff0e3] hover:text-[var(--color-primary)]"><ArrowLeft className="h-3 w-3" /> Restaurant Home</button></div></div>
+              <section className="menu-hero"><div className="mx-auto max-w-5xl px-3 py-3 text-center sm:px-5 sm:py-5"><p className="mb-0.5 text-[7px] font-bold uppercase tracking-[.26em] text-[#bd3024] sm:text-[9px]">Suprabhath Multi Cuisine Restaurant</p><h1 className="font-display text-[25px] font-bold leading-tight tracking-tight text-[#3b2922] sm:text-[38px]">Our Menu</h1><p className="mx-auto mt-0.5 max-w-xl text-[9px] leading-4 text-[#8c6d5f] sm:text-[12px]">Authentic flavours, generous portions and family-style dining in Bhimavaram.</p></div></section>
               <CategoryNavigation categories={filteredCategories} searchQuery={searchQuery} onSearchChange={setSearchQuery} menuFilter={menuFilter} onFilterChange={handleFilterChange} />
-              {filteredCategories.length > 0 ? (
-                <div className="animate-menu-enter">
-                  {filteredCategories.map((category) => <MenuSection key={category.id} category={category} onItemClick={handleItemClick} />)}
-                </div>
-              ) : (
-                <section className="flex min-h-[40vh] items-center justify-center px-5 py-16"><div className="text-center"><p className="text-xs font-bold uppercase tracking-[.16em] text-[#b78d7a]">Menu search</p><h2 className="font-display mt-2 text-2xl font-bold">No dishes found</h2><p className="mt-2 text-sm text-[var(--menu-muted)]">Try another dish name or reset the filters.</p><button type="button" onClick={clearFilters} className="mt-5 rounded-full bg-[var(--color-primary)] px-5 py-3 text-sm font-bold text-white">Show all dishes</button></div></section>
-              )}
+              {filteredCategories.length > 0 ? <div className="animate-menu-enter">{filteredCategories.map((category) => <MenuSection key={category.id} category={category} onItemClick={handleItemClick} />)}</div> : <section className="flex min-h-[40vh] items-center justify-center px-5 py-16"><div className="text-center"><p className="text-xs font-bold uppercase tracking-[.16em] text-[#b78d7a]">Menu search</p><h2 className="font-display mt-2 text-2xl font-bold">No dishes found</h2><p className="mt-2 text-sm text-[var(--menu-muted)]">Try another dish name or reset the filters.</p><button type="button" onClick={clearFilters} className="mt-5 rounded-full bg-[var(--color-primary)] px-5 py-3 text-sm font-bold text-white">Show all dishes</button></div></section>}
               {hasActiveFilter && filteredCategories.length > 0 && <div className="border-t border-[#eadfd7] px-3 py-3"><div className="mx-auto flex max-w-4xl items-center justify-between rounded-xl border border-[#eadfd7] bg-white px-3 py-2"><p className="text-xs text-[var(--menu-muted)]">Showing <strong className="text-[var(--menu-text)]">{totalVisibleItems}</strong> {totalVisibleItems === 1 ? 'dish' : 'dishes'}</p><button type="button" onClick={clearFilters} className="text-xs font-bold text-[var(--color-primary)]">Clear</button></div></div>}
             </main>
           )}
-          <Footer logoOverride={page === 'welcome' ? RESTAURANT_INFO.specialLogo : RESTAURANT_INFO.logo} />
+          <Footer logoOverride={RESTAURANT_INFO.logo} />
           <PageControls />
           <CartBar onOpen={() => setCartOpen(true)} />
           <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />
