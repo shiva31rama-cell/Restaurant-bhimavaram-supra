@@ -1,4 +1,4 @@
-import { Suspense, useCallback, useDeferredValue, useEffect, useMemo, useState } from 'react';
+import { useCallback, useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, RefreshCw } from 'lucide-react';
 import { RestaurantHeader } from './components/RestaurantHeader';
 import { CategoryNavigation } from './components/CategoryNavigation';
@@ -7,16 +7,13 @@ import { Footer } from './components/Footer';
 import { CartBar } from './components/CartBar';
 import { CartDrawer } from './components/CartDrawer';
 import { WelcomePage } from './components/WelcomePage';
+import { MenuItemDetails } from './components/MenuItemDetails';
 import { CartProvider } from './context/CartContext';
 import { AppErrorBoundary } from './components/AppErrorBoundary';
 import { RESTAURANT_INFO } from './config/restaurant';
 import { MENU_DATA } from './data/menu';
 import type { MenuItemData } from './data/menu';
 
-// The detail component is loaded asynchronously, but the loading state must
-// never create a full-screen pointer-blocking layer. This prevents a stale or
-// slow deployment chunk from making the entire menu appear frozen.
-const MenuItemDetails = import('./components/MenuItemDetails').then((module) => ({ default: module.MenuItemDetails }));
 export type MenuFilter = 'all' | 'veg' | 'nonveg';
 export type AppPage = 'welcome' | 'menu';
 
@@ -103,11 +100,7 @@ function App() {
           <Footer logoOverride={page === 'welcome' ? RESTAURANT_INFO.specialLogo : RESTAURANT_INFO.logo} />
           <CartBar onOpen={() => setCartOpen(true)} />
           <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />
-          {selectedItem && (
-            <Suspense fallback={null}>
-              <MenuItemDetails item={selectedItem} onClose={handleCloseDetails} />
-            </Suspense>
-          )}
+          {selectedItem && <MenuItemDetails item={selectedItem} onClose={handleCloseDetails} />}
         </div>
       </CartProvider>
     </AppErrorBoundary>
