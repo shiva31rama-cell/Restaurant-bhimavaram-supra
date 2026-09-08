@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Search, Utensils, Leaf, X, Sparkles } from 'lucide-react';
+import { Search, Utensils, Leaf, X, Sparkles, RefreshCw } from 'lucide-react';
 import type { MenuCategory } from '../data/menu';
 import type { MenuFilter } from '../App';
 
@@ -11,15 +11,10 @@ interface Props {
   onFilterChange: (filter: MenuFilter) => void;
 }
 
-export const CategoryNavigation: React.FC<Props> = ({
-  categories,
-  searchQuery,
-  onSearchChange,
-  menuFilter,
-  onFilterChange,
-}) => {
+export const CategoryNavigation: React.FC<Props> = ({ categories, searchQuery, onSearchChange, menuFilter, onFilterChange }) => {
   const [activeId, setActiveId] = useState(categories[0]?.id ?? '');
   const [searchOpen, setSearchOpen] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
   const stripRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -29,14 +24,8 @@ export const CategoryNavigation: React.FC<Props> = ({
     const box = stripRef.current;
     const item = box?.querySelector<HTMLElement>(`[data-category-id="${id}"]`);
     if (!box || !item) return;
-    if (id === categories[0]?.id) {
-      box.scrollTo({ left: 0, behavior: 'auto' });
-    } else {
-      box.scrollTo({
-        left: Math.max(0, item.offsetLeft - box.clientWidth / 2 + item.clientWidth / 2),
-        behavior: 'smooth',
-      });
-    }
+    if (id === categories[0]?.id) box.scrollTo({ left: 0, behavior: 'auto' });
+    else box.scrollTo({ left: Math.max(0, item.offsetLeft - box.clientWidth / 2 + item.clientWidth / 2), behavior: 'smooth' });
   }, [categories]);
 
   const go = useCallback((id: string) => {
@@ -45,16 +34,11 @@ export const CategoryNavigation: React.FC<Props> = ({
     setActiveId(id);
     center(id);
     const navBottom = navRef.current?.getBoundingClientRect().bottom ?? 108;
-    window.scrollTo({
-      top: Math.max(0, section.getBoundingClientRect().top + window.scrollY - navBottom - 8),
-      behavior: 'smooth',
-    });
+    window.scrollTo({ top: Math.max(0, section.getBoundingClientRect().top + window.scrollY - navBottom - 8), behavior: 'smooth' });
   }, [center]);
 
   useEffect(() => {
-    if (categories.length && !categories.some((c) => c.id === activeId)) {
-      setActiveId(categories[0].id);
-    }
+    if (categories.length && !categories.some((c) => c.id === activeId)) setActiveId(categories[0].id);
     stripRef.current?.scrollTo({ left: 0, behavior: 'auto' });
   }, [categories, activeId]);
 
@@ -85,27 +69,19 @@ export const CategoryNavigation: React.FC<Props> = ({
     };
   }, [ids]);
 
-  useEffect(() => {
-    if (activeId) center(activeId);
-  }, [activeId, center]);
+  useEffect(() => { if (activeId) center(activeId); }, [activeId, center]);
+  useEffect(() => { if (searchOpen) window.requestAnimationFrame(() => searchInputRef.current?.focus()); }, [searchOpen]);
 
-  useEffect(() => {
-    if (searchOpen) window.requestAnimationFrame(() => searchInputRef.current?.focus());
-  }, [searchOpen]);
+  const handleRefresh = useCallback(() => {
+    if (refreshing) return;
+    setRefreshing(true);
+    window.setTimeout(() => window.location.reload(), 120);
+  }, [refreshing]);
 
   const FilterButton = ({ filter }: { filter: MenuFilter }) => {
     const active = menuFilter === filter;
     return (
-      <button
-        type="button"
-        aria-pressed={active}
-        onClick={() => onFilterChange(filter)}
-        className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-3 text-[10px] font-bold transition active:scale-[.97] sm:h-8 sm:px-3.5 sm:text-[11px] ${
-          active
-            ? 'border-[#bd3024] bg-[#bd3024] text-white shadow-[0_4px_12px_rgba(189,48,36,.22)]'
-            : 'border-[#eadfd7] bg-white/90 text-[#73594d] hover:border-[#d59a7e] hover:text-[#a72b1f]'
-        }`}
-      >
+      <button type="button" aria-pressed={active} onClick={() => onFilterChange(filter)} className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-3 text-[10px] font-bold transition active:scale-[.97] sm:h-8 sm:px-3.5 sm:text-[11px] ${active ? 'border-[#bd3024] bg-[#bd3024] text-white shadow-[0_4px_12px_rgba(189,48,36,.22)]' : 'border-[#eadfd7] bg-white/90 text-[#73594d] hover:border-[#d59a7e] hover:text-[#a72b1f]'}`}>
         {filter === 'all' ? <Utensils className="h-3 w-3" /> : filter === 'veg' ? <Leaf className="h-3 w-3" /> : <span className="h-3 w-3 rounded-full border-2 border-current" />}
         {filter === 'nonveg' ? 'Non-Veg' : filter === 'veg' ? 'Veg' : 'All'}
       </button>
@@ -113,49 +89,24 @@ export const CategoryNavigation: React.FC<Props> = ({
   };
 
   return (
-    <div
-      ref={navRef}
-      className="sticky top-[66px] z-40 border-b border-[#eadfd7] bg-[#fffdfb]/95 shadow-[0_3px_16px_rgba(73,37,24,.07)] backdrop-blur-xl md:top-[59px]"
-    >
+    <div ref={navRef} className="sticky top-[66px] z-40 border-b border-[#eadfd7] bg-[#fffdfb]/95 shadow-[0_3px_16px_rgba(73,37,24,.07)] backdrop-blur-xl md:top-[59px]">
       <div className="mx-auto max-w-5xl px-3 py-2 sm:px-5 sm:py-2.5">
         <div className="flex w-full min-w-0 items-center gap-1.5 sm:gap-2">
           <div ref={stripRef} className="no-scrollbar flex min-w-0 flex-1 gap-1.5 overflow-x-auto px-0.5 sm:gap-2" role="tablist" aria-label="Menu categories">
             {categories.map((category) => {
               const active = category.id === activeId;
-              return (
-                <button
-                  key={category.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  data-category-id={category.id}
-                  onClick={() => go(category.id)}
-                  className={`inline-flex h-8 shrink-0 items-center rounded-full border px-3 text-[10px] font-bold transition active:scale-[.97] sm:px-3.5 sm:text-[11px] ${
-                    active
-                      ? 'border-[#bd3024] bg-[#bd3024] text-white shadow-[0_4px_12px_rgba(189,48,36,.20)]'
-                      : 'border-[#e9ded7] bg-white text-[#73594d] hover:border-[#d79a7e] hover:text-[#a92e22]'
-                  }`}
-                >
-                  {category.name}
-                </button>
-              );
+              return <button key={category.id} type="button" role="tab" aria-selected={active} data-category-id={category.id} onClick={() => go(category.id)} className={`inline-flex h-8 shrink-0 items-center rounded-full border px-3 text-[10px] font-bold transition active:scale-[.97] sm:px-3.5 sm:text-[11px] ${active ? 'border-[#bd3024] bg-[#bd3024] text-white shadow-[0_4px_12px_rgba(189,48,36,.20)]' : 'border-[#e9ded7] bg-white text-[#73594d] hover:border-[#d79a7e] hover:text-[#a92e22]'}`}>{category.name}</button>;
             })}
           </div>
 
-          <button
-            type="button"
-            onClick={() => setSearchOpen((value) => !value)}
-            aria-label={searchOpen ? 'Close dish search' : 'Search menu'}
-            aria-expanded={searchOpen}
-            title="Search menu"
-            className={`grid h-9 w-9 shrink-0 place-items-center rounded-full border transition active:scale-95 ${
-              searchOpen
-                ? 'border-[#bd3024] bg-[#bd3024] text-white shadow-[0_4px_12px_rgba(189,48,36,.25)]'
-                : 'border-[#eadfd7] bg-white text-[#73594d] shadow-sm hover:border-[#bd3024] hover:text-[#bd3024]'
-            }`}
-          >
-            {searchOpen ? <X className="h-4 w-4" /> : <Search className="h-4 w-4" />}
-          </button>
+          <div className="flex shrink-0 items-center gap-1">
+            <button type="button" onClick={() => setSearchOpen((value) => !value)} aria-label={searchOpen ? 'Close dish search' : 'Search menu'} aria-expanded={searchOpen} title="Search menu" className={`grid h-9 w-9 place-items-center rounded-full border transition active:scale-95 ${searchOpen ? 'border-[#bd3024] bg-[#bd3024] text-white shadow-[0_4px_12px_rgba(189,48,36,.25)]' : 'border-[#eadfd7] bg-white text-[#73594d] shadow-sm hover:border-[#bd3024] hover:text-[#bd3024]'}`}>
+              {searchOpen ? <X className="h-4 w-4" /> : <Search className="h-4 w-4" />}
+            </button>
+            <button type="button" onClick={handleRefresh} disabled={refreshing} aria-label="Refresh menu" title="Refresh menu" className="grid h-9 w-9 place-items-center rounded-full border border-[#eadfd7] bg-[#fffaf7] text-[#73594d] shadow-sm transition hover:border-[#bd3024] hover:bg-[#fff3ed] hover:text-[#bd3024] active:scale-95 disabled:cursor-wait disabled:opacity-70">
+              <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`} />
+            </button>
+          </div>
         </div>
 
         <div className="mt-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar sm:gap-2">
@@ -163,45 +114,18 @@ export const CategoryNavigation: React.FC<Props> = ({
           <FilterButton filter="all" />
           <FilterButton filter="veg" />
           <FilterButton filter="nonveg" />
-          {menuFilter !== 'all' && (
-            <span className="ml-auto shrink-0 rounded-full border border-[#f0d9cc] bg-[#fff7f2] px-2.5 py-1 text-[8px] font-bold text-[#ae3524] sm:px-3 sm:text-[9px]">
-              {menuFilter === 'veg' ? 'Vegetarian' : 'Non-Vegetarian'}
-            </span>
-          )}
+          {menuFilter !== 'all' && <span className="ml-auto shrink-0 rounded-full border border-[#f0d9cc] bg-[#fff7f2] px-2.5 py-1 text-[8px] font-bold text-[#ae3524] sm:px-3 sm:text-[9px]">{menuFilter === 'veg' ? 'Vegetarian' : 'Non-Vegetarian'}</span>}
         </div>
 
         {searchOpen && (
-          <div className="mt-2 animate-[searchIn_.18s_ease-out]">
+          <div className="mt-2">
             <div className="relative flex h-11 items-center gap-2 rounded-2xl border border-[#ead8ce] bg-white/95 px-2 shadow-[0_8px_24px_rgba(80,42,28,.10)] ring-1 ring-[#fff]">
-              <div className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-[#fff4ed] text-[#bd3024]">
-                <Search className="h-4 w-4" />
-              </div>
-              <input
-                ref={searchInputRef}
-                autoFocus
-                type="search"
-                value={searchQuery}
-                onChange={(e) => onSearchChange(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Escape') setSearchOpen(false);
-                }}
-                placeholder="Search dishes, soups, biryani…"
-                aria-label="Search menu items"
-                className="min-w-0 flex-1 bg-transparent text-[12px] font-medium text-[#3c2922] outline-none placeholder:text-[#b9a095] sm:text-[13px]"
-              />
+              <div className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-[#fff4ed] text-[#bd3024]"><Search className="h-4 w-4" /></div>
+              <input ref={searchInputRef} autoFocus type="search" value={searchQuery} onChange={(e) => onSearchChange(e.target.value)} onKeyDown={(e) => { if (e.key === 'Escape') setSearchOpen(false); }} placeholder="Search dishes, soups, biryani…" aria-label="Search menu items" className="min-w-0 flex-1 bg-transparent text-[12px] font-medium text-[#3c2922] outline-none placeholder:text-[#b9a095] sm:text-[13px]" />
               {searchQuery ? (
-                <button
-                  type="button"
-                  onClick={() => onSearchChange('')}
-                  aria-label="Clear search"
-                  className="grid h-8 w-8 shrink-0 place-items-center rounded-xl text-[#8f7062] transition hover:bg-[#fff4ed] hover:text-[#bd3024] active:scale-95"
-                >
-                  <X className="h-4 w-4" />
-                </button>
+                <button type="button" onClick={() => onSearchChange('')} aria-label="Clear search" className="grid h-8 w-8 shrink-0 place-items-center rounded-xl text-[#8f7062] transition hover:bg-[#fff4ed] hover:text-[#bd3024] active:scale-95"><X className="h-4 w-4" /></button>
               ) : (
-                <span className="hidden shrink-0 items-center gap-1 rounded-lg bg-[#faf5f1] px-2 py-1 text-[8px] font-semibold text-[#a98a7d] sm:inline-flex">
-                  <Sparkles className="h-3 w-3" /> Quick search
-                </span>
+                <span className="hidden shrink-0 items-center gap-1 rounded-lg bg-[#faf5f1] px-2 py-1 text-[8px] font-semibold text-[#a98a7d] sm:inline-flex"><Sparkles className="h-3 w-3" /> Quick search</span>
               )}
             </div>
             <div className="mt-1.5 flex items-center justify-between px-1 text-[8px] text-[#a98a7d]">
