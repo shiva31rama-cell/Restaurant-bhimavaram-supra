@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Search, Utensils, Leaf, X, Sparkles, RefreshCw } from 'lucide-react';
+import { Search, Utensils, Leaf, X, Sparkles, RefreshCw, SlidersHorizontal } from 'lucide-react';
 import type { MenuCategory } from '../data/menu';
 import type { MenuFilter } from '../App';
 
@@ -19,6 +19,15 @@ export const CategoryNavigation: React.FC<Props> = ({ categories, searchQuery, o
   const navRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const ids = useMemo(() => categories.map((c) => c.id), [categories]);
+
+  const suggestions = useMemo(() => {
+    const names = categories.flatMap((category) => category.items.map((item) => item.name));
+    const preferred = ['Biryani', 'Paneer', 'Chicken', 'Soup'];
+    const matches = preferred.filter((term) => names.some((name) => name.toLowerCase().includes(term.toLowerCase())));
+    return matches.length ? matches : ['Biryani', 'Paneer', 'Soup'];
+  }, [categories]);
+
+  const resultCount = useMemo(() => categories.reduce((count, category) => count + category.items.length, 0), [categories]);
 
   const center = useCallback((id: string) => {
     const box = stripRef.current;
@@ -70,13 +79,23 @@ export const CategoryNavigation: React.FC<Props> = ({ categories, searchQuery, o
   }, [ids]);
 
   useEffect(() => { if (activeId) center(activeId); }, [activeId, center]);
-  useEffect(() => { if (searchOpen) window.requestAnimationFrame(() => searchInputRef.current?.focus()); }, [searchOpen]);
+  useEffect(() => {
+    if (!searchOpen) return;
+    const frame = window.requestAnimationFrame(() => searchInputRef.current?.focus());
+    return () => window.cancelAnimationFrame(frame);
+  }, [searchOpen]);
 
   const handleRefresh = useCallback(() => {
     if (refreshing) return;
     setRefreshing(true);
     window.setTimeout(() => window.location.reload(), 120);
   }, [refreshing]);
+
+  const chooseSuggestion = useCallback((value: string) => {
+    onSearchChange(value);
+    setSearchOpen(true);
+    window.requestAnimationFrame(() => searchInputRef.current?.focus());
+  }, [onSearchChange]);
 
   const FilterButton = ({ filter }: { filter: MenuFilter }) => {
     const active = menuFilter === filter;
@@ -89,7 +108,7 @@ export const CategoryNavigation: React.FC<Props> = ({ categories, searchQuery, o
   };
 
   return (
-    <div ref={navRef} className="sticky top-[66px] z-40 border-b border-[#eadfd7] bg-[#fffdfb]/95 shadow-[0_3px_16px_rgba(73,37,24,.07)] backdrop-blur-xl md:top-[59px]">
+    <div ref={navRef} className="sticky top-[66px] z-40 border-b border-[#eadfd7] bg-[#fffdfb]/98 shadow-[0_3px_16px_rgba(73,37,24,.07)] md:top-[59px]">
       <div className="mx-auto max-w-5xl px-3 py-2 sm:px-5 sm:py-2.5">
         <div className="flex w-full min-w-0 items-center gap-1.5 sm:gap-2">
           <div ref={stripRef} className="no-scrollbar flex min-w-0 flex-1 gap-1.5 overflow-x-auto px-0.5 sm:gap-2" role="tablist" aria-label="Menu categories">
@@ -103,14 +122,14 @@ export const CategoryNavigation: React.FC<Props> = ({ categories, searchQuery, o
             <button type="button" onClick={() => setSearchOpen((value) => !value)} aria-label={searchOpen ? 'Close dish search' : 'Search menu'} aria-expanded={searchOpen} title="Search menu" className={`grid h-9 w-9 place-items-center rounded-full border transition active:scale-95 ${searchOpen ? 'border-[#bd3024] bg-[#bd3024] text-white shadow-[0_4px_12px_rgba(189,48,36,.25)]' : 'border-[#eadfd7] bg-white text-[#73594d] shadow-sm hover:border-[#bd3024] hover:text-[#bd3024]'}`}>
               {searchOpen ? <X className="h-4 w-4" /> : <Search className="h-4 w-4" />}
             </button>
-            <button type="button" onClick={handleRefresh} disabled={refreshing} aria-label="Refresh menu" title="Refresh menu" className="grid h-9 w-9 place-items-center rounded-full border border-[#eadfd7] bg-[#fffaf7] text-[#73594d] shadow-sm transition hover:border-[#bd3024] hover:bg-[#fff3ed] hover:text-[#bd3024] active:scale-95 disabled:cursor-wait disabled:opacity-70">
+            <button type="button" onClick={handleRefresh} disabled={refreshing} aria-label="Refresh menu" title="Refresh menu" className="grid h-9 w-9 place-items-center rounded-full border border-[#eadfd7] bg-[#fff7f1] text-[#8d4d24] shadow-sm transition hover:border-[#bd3024] hover:bg-[#fff0e7] hover:text-[#bd3024] active:scale-95 disabled:cursor-wait disabled:opacity-70">
               <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`} />
             </button>
           </div>
         </div>
 
         <div className="mt-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar sm:gap-2">
-          <span className="mr-0.5 shrink-0 text-[7px] font-bold uppercase tracking-[.16em] text-[#a88778] sm:mr-1 sm:text-[8px]">Filter</span>
+          <span className="mr-0.5 flex shrink-0 items-center gap-1 text-[7px] font-bold uppercase tracking-[.16em] text-[#a88778] sm:mr-1 sm:text-[8px]"><SlidersHorizontal className="h-2.5 w-2.5" /> Filter</span>
           <FilterButton filter="all" />
           <FilterButton filter="veg" />
           <FilterButton filter="nonveg" />
@@ -118,20 +137,26 @@ export const CategoryNavigation: React.FC<Props> = ({ categories, searchQuery, o
         </div>
 
         {searchOpen && (
-          <div className="mt-2">
-            <div className="relative flex h-11 items-center gap-2 rounded-2xl border border-[#ead8ce] bg-white/95 px-2 shadow-[0_8px_24px_rgba(80,42,28,.10)] ring-1 ring-[#fff]">
-              <div className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-[#fff4ed] text-[#bd3024]"><Search className="h-4 w-4" /></div>
-              <input ref={searchInputRef} autoFocus type="search" value={searchQuery} onChange={(e) => onSearchChange(e.target.value)} onKeyDown={(e) => { if (e.key === 'Escape') setSearchOpen(false); }} placeholder="Search dishes, soups, biryani…" aria-label="Search menu items" className="min-w-0 flex-1 bg-transparent text-[12px] font-medium text-[#3c2922] outline-none placeholder:text-[#b9a095] sm:text-[13px]" />
+          <div className="mt-2.5 rounded-[18px] border border-[#ead7cb] bg-[linear-gradient(135deg,#fffaf6,#ffffff)] p-2 shadow-[0_10px_30px_rgba(80,42,28,.11)] ring-1 ring-white">
+            <div className="flex min-h-11 items-center gap-2 rounded-[14px] border border-[#dfc8bb] bg-white px-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,.9)] focus-within:border-[#bd3024] focus-within:ring-2 focus-within:ring-[#bd3024]/10">
+              <div className="grid h-8 w-8 shrink-0 place-items-center rounded-[10px] bg-[#f8e9df] text-[#bd3024]"><Search className="h-4 w-4" /></div>
+              <input ref={searchInputRef} type="search" value={searchQuery} onChange={(e) => onSearchChange(e.target.value)} onKeyDown={(e) => { if (e.key === 'Escape') setSearchOpen(false); }} placeholder="Search dishes by name…" aria-label="Search menu items" className="min-w-0 flex-1 bg-transparent text-[13px] font-semibold text-[#35251f] outline-none placeholder:text-[#ad978c] sm:text-[14px]" />
               {searchQuery ? (
-                <button type="button" onClick={() => onSearchChange('')} aria-label="Clear search" className="grid h-8 w-8 shrink-0 place-items-center rounded-xl text-[#8f7062] transition hover:bg-[#fff4ed] hover:text-[#bd3024] active:scale-95"><X className="h-4 w-4" /></button>
-              ) : (
-                <span className="hidden shrink-0 items-center gap-1 rounded-lg bg-[#faf5f1] px-2 py-1 text-[8px] font-semibold text-[#a98a7d] sm:inline-flex"><Sparkles className="h-3 w-3" /> Quick search</span>
-              )}
+                <button type="button" onClick={() => onSearchChange('')} aria-label="Clear search" className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#f8eee8] text-[#7f6255] transition hover:bg-[#f2ddd1] hover:text-[#bd3024] active:scale-95"><X className="h-4 w-4" /></button>
+              ) : <span className="hidden shrink-0 items-center gap-1 rounded-full bg-[#faf3ee] px-2 py-1 text-[8px] font-bold text-[#a88778] sm:inline-flex"><Sparkles className="h-3 w-3" /> Instant</span>}
             </div>
-            <div className="mt-1.5 flex items-center justify-between px-1 text-[8px] text-[#a98a7d]">
-              <span>{searchQuery ? 'Searching the full menu' : 'Find a dish instantly'}</span>
-              {searchQuery && <span className="font-semibold text-[#bd3024]">{categories.reduce((n, c) => n + c.items.length, 0)} matches</span>}
+
+            <div className="mt-2 flex items-center justify-between gap-2 px-1">
+              <span className="text-[8px] font-semibold text-[#a48779]">{searchQuery ? `${resultCount} dishes in this view` : 'Find a dish instantly'}</span>
+              {searchQuery && <button type="button" onClick={() => onSearchChange('')} className="text-[8px] font-extrabold text-[#bd3024]">Clear search</button>}
             </div>
+
+            {!searchQuery && (
+              <div className="mt-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar" aria-label="Popular searches">
+                <span className="shrink-0 text-[8px] font-bold uppercase tracking-[.12em] text-[#b09588]">Try</span>
+                {suggestions.map((suggestion) => <button key={suggestion} type="button" onClick={() => chooseSuggestion(suggestion)} className="shrink-0 rounded-full border border-[#eadfd7] bg-white px-2.5 py-1.5 text-[9px] font-bold text-[#76574b] shadow-sm transition hover:border-[#bd3024] hover:text-[#bd3024] active:scale-95">{suggestion}</button>)}
+              </div>
+            )}
           </div>
         )}
       </div>
