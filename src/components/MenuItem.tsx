@@ -20,17 +20,29 @@ export const MenuItem: React.FC<MenuItemProps> = React.memo(({ item, onClick }) 
       ? `${item.fullPrice !== undefined ? `${currencySymbol}${item.fullPrice}` : ''}${item.fullPrice !== undefined && item.halfPrice !== undefined ? ' / ' : ''}${item.halfPrice !== undefined ? `${currencySymbol}${item.halfPrice}` : ''}`
       : item.price !== undefined ? `${currencySymbol}${item.price}` : '—';
 
+  const openDetails = () => { if (item.isAvailable) onClick(item); };
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
+    if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openDetails(); }
+  };
+
   return (
     <>
-      <article className={`pdf-menu-item ${item.isAvailable ? '' : 'opacity-50'}`}>
-        <button type="button" disabled={!item.isAvailable} onClick={() => onClick(item)} className="pdf-menu-item-main" aria-label={`View details for ${item.name}`}>
+      <article
+        className={`pdf-menu-item cursor-pointer ${item.isAvailable ? '' : 'opacity-50 cursor-not-allowed'}`}
+        onClick={openDetails}
+        onKeyDown={handleKeyDown}
+        role="button"
+        tabIndex={item.isAvailable ? 0 : -1}
+        aria-label={`View details for ${item.name}`}
+      >
+        <div className="pdf-menu-item-main">
           <span className={`pdf-veg ${item.isVeg ? 'pdf-veg--yes' : 'pdf-veg--no'}`} aria-hidden="true"><span /></span>
           <span className="pdf-menu-item-name">{item.name}</span>
           {item.isPopular && <Star className="pdf-menu-badge" aria-label="Popular" />}
           {!item.isPopular && item.isNew && <Sparkles className="pdf-menu-badge" aria-label="New" />}
-        </button>
+        </div>
         <span className="pdf-menu-price">{price}</span>
-        <button type="button" disabled={!item.isAvailable || (!hasVariants && item.price === undefined && !item.priceLabel)} onClick={() => hasVariants ? setChoiceOpen(true) : addItem(item)} className="pdf-add-button" aria-label={hasVariants ? `Choose size for ${item.name}` : `Add ${item.name} to cart`} title={hasVariants ? 'Choose size' : 'Add to cart'}>
+        <button type="button" disabled={!item.isAvailable || (!hasVariants && item.price === undefined && !item.priceLabel)} onClick={(event) => { event.stopPropagation(); if (hasVariants) setChoiceOpen(true); else addItem(item); }} className="pdf-add-button" aria-label={hasVariants ? `Choose size for ${item.name}` : `Add ${item.name} to cart`} title={hasVariants ? 'Choose size' : 'Add to cart'}>
           {quantity > 0 ? <span className="pdf-add-count">{quantity}</span> : <Plus className="h-3 w-3" />}
         </button>
       </article>
