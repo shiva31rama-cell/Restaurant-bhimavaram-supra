@@ -55,24 +55,27 @@ export const WelcomePage: React.FC<Props> = ({ restaurant, categories, onViewMen
   return (
     <main className="w-full max-w-full overflow-x-clip bg-[var(--menu-bg)] pb-0">
       <section className="relative overflow-hidden border-b border-[#eadfd7] bg-[#fffaf7]">
-        <div className="welcome-actions absolute right-3 top-3 z-[40] flex items-center gap-2 sm:right-5 sm:top-4">
-          <button
-            type="button"
-            onClick={onRefresh}
-            aria-label="Refresh welcome page"
-            title="Refresh"
-            className="welcome-action welcome-action--refresh inline-flex items-center gap-1.5 rounded-full border border-[#e7c39f] bg-[#fff1df] px-3 py-2 text-[10px] font-extrabold text-[#8d4d24] shadow-[0_6px_20px_rgba(83,43,25,.16)] transition hover:border-[#d99b67] hover:bg-[#ffe5c7] active:scale-[.98]"
-          >
-            <RefreshCw className="h-3 w-3" /> Refresh
-          </button>
-          <button
-            type="button"
-            onClick={onViewMenu}
-            aria-label="View full menu"
-            className="welcome-action welcome-action--menu inline-flex items-center gap-1.5 rounded-full border border-[var(--color-primary)] bg-[var(--color-primary)] px-3.5 py-2 text-[10px] font-extrabold text-white shadow-[0_6px_20px_rgba(83,43,25,.22)] transition hover:bg-[var(--color-primary-hover)] active:scale-[.98]"
-          >
-            View Menu <ArrowRight className="h-3 w-3" />
-          </button>
+        {/* These are intentionally viewport-fixed on Page 1 so Refresh/View Menu stay visible while scrolling. */}
+        <div className="welcome-actions fixed inset-x-0 top-0 z-[90] flex justify-end gap-2 px-3 pt-[max(0.5rem,env(safe-area-inset-top))] sm:px-5 sm:pt-3 pointer-events-none">
+          <div className="flex items-center gap-2 pointer-events-auto">
+            <button
+              type="button"
+              onClick={onRefresh}
+              aria-label="Refresh welcome page"
+              title="Refresh"
+              className="welcome-action welcome-action--refresh inline-flex items-center gap-1.5 rounded-full border border-[#e7c39f] bg-[#fffaf7]/95 px-3 py-2 text-[10px] font-extrabold text-[#8d4d24] shadow-[0_6px_20px_rgba(83,43,25,.16)] backdrop-blur-sm transition hover:border-[#d99b67] hover:bg-[#ffe5c7] active:scale-[.98]"
+            >
+              <RefreshCw className="h-3 w-3" /> Refresh
+            </button>
+            <button
+              type="button"
+              onClick={onViewMenu}
+              aria-label="View full menu"
+              className="welcome-action welcome-action--menu inline-flex items-center gap-1.5 rounded-full border border-[var(--color-primary)] bg-[var(--color-primary)] px-3.5 py-2 text-[10px] font-extrabold text-white shadow-[0_6px_20px_rgba(83,43,25,.22)] transition hover:bg-[var(--color-primary-hover)] active:scale-[.98]"
+            >
+              View Menu <ArrowRight className="h-3 w-3" />
+            </button>
+          </div>
         </div>
 
         <div className="mx-auto w-full max-w-5xl px-3 pb-5 pt-16 text-center sm:px-5 sm:pb-8 sm:pt-20">
