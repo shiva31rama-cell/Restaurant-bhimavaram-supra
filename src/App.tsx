@@ -1,4 +1,4 @@
-import { useCallback, useDeferredValue, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { RestaurantHeader } from './components/RestaurantHeader';
 import { CategoryNavigation } from './components/CategoryNavigation';
@@ -21,7 +21,6 @@ export type AppPage = 'welcome' | 'menu';
 function App() {
   const [page, setPage] = useState<AppPage>('menu');
   const [searchQuery, setSearchQuery] = useState('');
-  const deferredSearchQuery = useDeferredValue(searchQuery);
   const [menuFilter, setMenuFilter] = useState<MenuFilter>('all');
   const [selectedItem, setSelectedItem] = useState<MenuItemData | null>(null);
   const [cartOpen, setCartOpen] = useState(false);
@@ -37,7 +36,7 @@ function App() {
   }, []);
 
   const filteredCategories = useMemo(() => {
-    const query = deferredSearchQuery.trim().toLowerCase();
+    const query = searchQuery.trim().toLowerCase();
     return MENU_DATA.map((category) => {
       const items = category.items.filter((item) => {
         const searchable = `${category.name} ${item.name} ${item.description ?? ''} ${item.badge ?? ''}`.toLowerCase();
@@ -48,16 +47,42 @@ function App() {
       });
       return items.length ? { ...category, items } : null;
     }).filter((category): category is NonNullable<typeof category> => category !== null);
-  }, [deferredSearchQuery, menuFilter]);
+  }, [searchQuery, menuFilter]);
 
-  const totalVisibleItems = useMemo(() => filteredCategories.reduce((total, category) => total + category.items.length, 0), [filteredCategories]);
+  const totalVisibleItems = useMemo(
+    () => filteredCategories.reduce((total, category) => total + category.items.length, 0),
+    [filteredCategories],
+  );
   const hasActiveFilter = searchQuery.trim().length > 0 || menuFilter !== 'all';
-  const clearFilters = useCallback(() => { setSearchQuery(''); setMenuFilter('all'); }, []);
+
+  const clearFilters = useCallback(() => {
+    setSearchQuery('');
+    setMenuFilter('all');
+    window.requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  }, []);
+
+  const handleFilterChange = useCallback((filter: MenuFilter) => {
+    setMenuFilter(filter);
+    // Filtering changes the visible section set. Always return the customer to the
+    // beginning so the result never appears to be "stuck" at the previous scroll position.
+    window.requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }, []);
+
   const handleItemClick = useCallback((item: MenuItemData) => setSelectedItem(item), []);
   const handleSpecialItemClick = useCallback((item: MenuItemData) => setSelectedItem(item), []);
   const handleCloseDetails = useCallback(() => setSelectedItem(null), []);
-  const openMenu = useCallback(() => { setPage('menu'); window.scrollTo({ top: 0, behavior: 'auto' }); }, []);
-  const openWelcome = useCallback(() => { setPage('welcome'); setSearchQuery(''); setMenuFilter('all'); window.scrollTo({ top: 0, behavior: 'auto' }); }, []);
+  const openMenu = useCallback(() => {
+    setPage('menu');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, []);
+  const openWelcome = useCallback(() => {
+    setPage('welcome');
+    setSearchQuery('');
+    setMenuFilter('all');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, []);
 
   useEffect(() => {
     if (!selectedItem) return;
@@ -87,9 +112,29 @@ function App() {
                   <p className="mx-auto mt-0.5 max-w-xl text-[9px] leading-4 text-[#8c6d5f] sm:text-[12px]">Authentic flavours, generous portions and family-style dining in Bhimavaram.</p>
                 </div>
               </section>
-              <CategoryNavigation categories={filteredCategories} searchQuery={searchQuery} onSearchChange={setSearchQuery} menuFilter={menuFilter} onFilterChange={setMenuFilter} />
-              {filteredCategories.length > 0 ? <div className="animate-menu-enter">{filteredCategories.map((category) => <MenuSection key={category.id} category={category} onItemClick={handleItemClick} />)}</div> : <section className="flex min-h-[40vh] items-center justify-center px-5 py-16"><div className="text-center"><p className="text-xs font-bold uppercase tracking-[.16em] text-[#b78d7a]">Menu search</p><h2 className="font-display mt-2 text-2xl font-bold">No dishes found</h2><p className="mt-2 text-sm text-[var(--menu-muted)]">Try another dish name or reset the filters.</p><button type="button" onClick={clearFilters} className="mt-5 rounded-full bg-[var(--color-primary)] px-5 py-3 text-sm font-bold text-white">Show all dishes</button></div></section>}
-              {hasActiveFilter && filteredCategories.length > 0 && <div className="border-t border-[#eadfd7] px-3 py-3"><div className="mx-auto flex max-w-4xl items-center justify-between rounded-xl border border-[#eadfd7] bg-white px-3 py-2"><p className="text-xs text-[var(--menu-muted)]">Showing <strong className="text-[var(--menu-text)]">{totalVisibleItems}</strong> {totalVisibleItems === 1 ? 'dish' : 'dishes'}</p><button type="button" onClick={clearFilters} className="text-xs font-bold text-[var(--color-primary)]">Clear</button></div></div>}
+              <CategoryNavigation categories={filteredCategories} searchQuery={searchQuery} onSearchChange={setSearchQuery} menuFilter={menuFilter} onFilterChange={handleFilterChange} />
+              {filteredCategories.length > 0 ? (
+                <div className="animate-menu-enter">
+                  {filteredCategories.map((category) => <MenuSection key={category.id} category={category} onItemClick={handleItemClick} />)}
+                </div>
+              ) : (
+                <section className="flex min-h-[40vh] items-center justify-center px-5 py-16">
+                  <div className="text-center">
+                    <p className="text-xs font-bold uppercase tracking-[.16em] text-[#b78d7a]">Menu search</p>
+                    <h2 className="font-display mt-2 text-2xl font-bold">No dishes found</h2>
+                    <p className="mt-2 text-sm text-[var(--menu-muted)]">Try another dish name or reset the filters.</p>
+                    <button type="button" onClick={clearFilters} className="mt-5 rounded-full bg-[var(--color-primary)] px-5 py-3 text-sm font-bold text-white">Show all dishes</button>
+                  </div>
+                </section>
+              )}
+              {hasActiveFilter && filteredCategories.length > 0 && (
+                <div className="border-t border-[#eadfd7] px-3 py-3">
+                  <div className="mx-auto flex max-w-4xl items-center justify-between rounded-xl border border-[#eadfd7] bg-white px-3 py-2">
+                    <p className="text-xs text-[var(--menu-muted)]">Showing <strong className="text-[var(--menu-text)]">{totalVisibleItems}</strong> {totalVisibleItems === 1 ? 'dish' : 'dishes'}</p>
+                    <button type="button" onClick={clearFilters} className="text-xs font-bold text-[var(--color-primary)]">Clear</button>
+                  </div>
+                </div>
+              )}
             </main>
           )}
           <Footer logoOverride={page === 'welcome' ? RESTAURANT_INFO.specialLogo : RESTAURANT_INFO.logo} />
