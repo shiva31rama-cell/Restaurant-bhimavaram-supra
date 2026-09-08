@@ -1,5 +1,5 @@
 import { useCallback, useDeferredValue, useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, RefreshCw } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { RestaurantHeader } from './components/RestaurantHeader';
 import { CategoryNavigation } from './components/CategoryNavigation';
 import { MenuSection } from './components/MenuSection';
@@ -58,7 +58,6 @@ function App() {
   const handleCloseDetails = useCallback(() => setSelectedItem(null), []);
   const openMenu = useCallback(() => { setPage('menu'); window.scrollTo({ top: 0, behavior: 'auto' }); }, []);
   const openWelcome = useCallback(() => { setPage('welcome'); setSearchQuery(''); setMenuFilter('all'); window.scrollTo({ top: 0, behavior: 'auto' }); }, []);
-  const refreshPage = useCallback(() => { window.location.reload(); }, []);
 
   useEffect(() => {
     if (!selectedItem) return;
@@ -79,7 +78,6 @@ function App() {
               <div className="sticky top-[66px] z-30 border-b border-[#eadfd7] bg-[#fffaf5]/95 px-3 py-1 backdrop-blur-md md:top-[59px]">
                 <div className="mx-auto flex max-w-6xl items-center justify-between gap-2">
                   <button type="button" onClick={openWelcome} className="inline-flex items-center gap-1 rounded-full px-2 py-1 text-[9px] font-bold text-[#73594d] transition hover:bg-[#fff0e3] hover:text-[var(--color-primary)]"><ArrowLeft className="h-3 w-3" /> Restaurant Home</button>
-                  <button type="button" onClick={refreshPage} aria-label="Refresh menu" title="Refresh menu" className="inline-flex items-center gap-1 rounded-full border border-[#e3c7b5] bg-[#fff4e8] px-2.5 py-1 text-[9px] font-bold text-[#8d4d24] shadow-sm transition hover:border-[#c84a2a] hover:text-[#bd3024]"><RefreshCw className="h-3 w-3" /> Refresh</button>
                 </div>
               </div>
               <section className="menu-hero">
