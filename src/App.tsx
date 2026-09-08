@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useDeferredValue, useEffect, useMemo, useState } from 'react';
+import { Suspense, useCallback, useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, RefreshCw } from 'lucide-react';
 import { RestaurantHeader } from './components/RestaurantHeader';
 import { CategoryNavigation } from './components/CategoryNavigation';
@@ -13,13 +13,16 @@ import { RESTAURANT_INFO } from './config/restaurant';
 import { MENU_DATA } from './data/menu';
 import type { MenuItemData } from './data/menu';
 
-const MenuItemDetails = lazy(() => import('./components/MenuItemDetails').then((module) => ({ default: module.MenuItemDetails })));
+// The detail component is loaded asynchronously, but the loading state must
+// never create a full-screen pointer-blocking layer. This prevents a stale or
+// slow deployment chunk from making the entire menu appear frozen.
+const MenuItemDetails = import('./components/MenuItemDetails').then((module) => ({ default: module.MenuItemDetails }));
 export type MenuFilter = 'all' | 'veg' | 'nonveg';
 export type AppPage = 'welcome' | 'menu';
 
 function App() {
-  // The restaurant menu is now the landing screen: customers see the compact
-  // printed-menu-inspired categories immediately after scanning the QR code.
+  // The new restaurant version intentionally opens directly on the compact
+  // printed-menu-inspired screen after the QR code is scanned.
   const [page, setPage] = useState<AppPage>('menu');
   const [searchQuery, setSearchQuery] = useState('');
   const deferredSearchQuery = useDeferredValue(searchQuery);
@@ -101,7 +104,7 @@ function App() {
           <CartBar onOpen={() => setCartOpen(true)} />
           <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />
           {selectedItem && (
-            <Suspense fallback={<div className="fixed inset-0 z-[100] grid place-items-center bg-[#3a170d]/50 backdrop-blur-sm" role="status"><div className="rounded-2xl bg-white px-6 py-5 text-sm font-bold shadow-2xl">Loading dish details…</div></div>}>
+            <Suspense fallback={null}>
               <MenuItemDetails item={selectedItem} onClose={handleCloseDetails} />
             </Suspense>
           )}
