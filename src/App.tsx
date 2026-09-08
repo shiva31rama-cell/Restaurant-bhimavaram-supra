@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useDeferredValue, useEffect, useMemo, useState } from 'react';
+import { useCallback, useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, RefreshCw } from 'lucide-react';
 import { RestaurantHeader } from './components/RestaurantHeader';
 import { CategoryNavigation } from './components/CategoryNavigation';
@@ -7,13 +7,14 @@ import { Footer } from './components/Footer';
 import { CartBar } from './components/CartBar';
 import { CartDrawer } from './components/CartDrawer';
 import { WelcomePage } from './components/WelcomePage';
+import { MenuItemDetails } from './components/MenuItemDetails';
+import { PageControls } from './components/PageControls';
 import { CartProvider } from './context/CartContext';
 import { AppErrorBoundary } from './components/AppErrorBoundary';
 import { RESTAURANT_INFO } from './config/restaurant';
 import { MENU_DATA } from './data/menu';
 import type { MenuItemData } from './data/menu';
 
-const MenuItemDetails = lazy(() => import('./components/MenuItemDetails').then((module) => ({ default: module.MenuItemDetails })));
 export type MenuFilter = 'all' | 'veg' | 'nonveg';
 export type AppPage = 'welcome' | 'menu';
 
@@ -94,13 +95,10 @@ function App() {
             </main>
           )}
           <Footer logoOverride={page === 'welcome' ? RESTAURANT_INFO.specialLogo : RESTAURANT_INFO.logo} />
+          <PageControls />
           <CartBar onOpen={() => setCartOpen(true)} />
           <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />
-          {selectedItem && (
-            <Suspense fallback={<div className="fixed inset-0 z-[100] grid place-items-center bg-[#3a170d]/50 backdrop-blur-sm" role="status"><div className="rounded-2xl bg-white px-6 py-5 text-sm font-bold shadow-2xl">Loading dish details…</div></div>}>
-              <MenuItemDetails item={selectedItem} onClose={handleCloseDetails} />
-            </Suspense>
-          )}
+          {selectedItem && <MenuItemDetails item={selectedItem} onClose={handleCloseDetails} />}
         </div>
       </CartProvider>
     </AppErrorBoundary>
