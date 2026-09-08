@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Plus, Sparkles, Star, X } from 'lucide-react';
+import { Plus, Sparkles, Star, X, Check } from 'lucide-react';
 import type { MenuItemData } from '../data/menu';
 import { RESTAURANT_INFO } from '../config/restaurant';
 import { useCart, type CartVariant } from '../context/CartContext';
@@ -11,14 +11,36 @@ export const MenuItem: React.FC<MenuItemProps> = React.memo(({ item, onClick }) 
   const { lines, addItem } = useCart();
   const [choiceOpen, setChoiceOpen] = useState(false);
   const quantity = lines.filter((line) => line.item.id === item.id).reduce((sum, line) => sum + line.quantity, 0);
-  const hasVariants = item.fullPrice !== undefined || item.halfPrice !== undefined;
-  const chooseVariant = (variant: CartVariant) => { addItem(item, variant); setChoiceOpen(false); };
+  const hasFull = item.fullPrice !== undefined;
+  const hasHalf = item.halfPrice !== undefined;
+  const hasBothSizes = hasFull && hasHalf;
+  const hasOneSize = hasFull !== hasHalf;
+
+  const chooseVariant = (variant: CartVariant) => {
+    addItem(item, variant);
+    setChoiceOpen(false);
+  };
+
+  const addFromButton = () => {
+    if (!item.isAvailable) return;
+    if (hasBothSizes) {
+      setChoiceOpen(true);
+      return;
+    }
+    if (hasFull) addItem(item, 'full');
+    else if (hasHalf) addItem(item, 'half');
+    else addItem(item, 'regular');
+  };
 
   const price = item.priceLabel
     ? item.priceLabel
-    : hasVariants
-      ? `${item.fullPrice !== undefined ? `${currencySymbol}${item.fullPrice}` : ''}${item.fullPrice !== undefined && item.halfPrice !== undefined ? ' / ' : ''}${item.halfPrice !== undefined ? `${currencySymbol}${item.halfPrice}` : ''}`
-      : item.price !== undefined ? `${currencySymbol}${item.price}` : '—';
+    : hasBothSizes
+      ? `${currencySymbol}${item.fullPrice} / ${currencySymbol}${item.halfPrice}`
+      : hasFull
+        ? `${currencySymbol}${item.fullPrice} Full`
+        : hasHalf
+          ? `${currencySymbol}${item.halfPrice} 1/2`
+          : item.price !== undefined ? `${currencySymbol}${item.price}` : '—';
 
   const openDetails = () => { if (item.isAvailable) onClick(item); };
   const handleKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
@@ -42,21 +64,25 @@ export const MenuItem: React.FC<MenuItemProps> = React.memo(({ item, onClick }) 
           {!item.isPopular && item.isNew && <Sparkles className="pdf-menu-badge" aria-label="New" />}
         </div>
         <span className="pdf-menu-price">{price}</span>
-        <button type="button" disabled={!item.isAvailable || (!hasVariants && item.price === undefined && !item.priceLabel)} onClick={(event) => { event.stopPropagation(); if (hasVariants) setChoiceOpen(true); else addItem(item); }} className="pdf-add-button" aria-label={hasVariants ? `Choose size for ${item.name}` : `Add ${item.name} to cart`} title={hasVariants ? 'Choose size' : 'Add to cart'}>
+        <button type="button" disabled={!item.isAvailable || (!hasOneSize && !hasBothSizes && item.price === undefined && !item.priceLabel)} onClick={(event) => { event.stopPropagation(); addFromButton(); }} className="pdf-add-button" aria-label={hasBothSizes ? `Choose Full or 1/2 for ${item.name}` : `Add ${item.name} to cart`} title={hasBothSizes ? 'Choose size' : 'Add to cart'}>
           {quantity > 0 ? <span className="pdf-add-count">{quantity}</span> : <Plus className="h-3 w-3" />}
         </button>
       </article>
 
-      {choiceOpen && (
-        <div className="fixed inset-0 z-[130] grid place-items-center bg-[#21130f]/60 px-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label={`Choose size for ${item.name}`} onMouseDown={(e) => { if (e.currentTarget === e.target) setChoiceOpen(false); }}>
-          <div className="w-full max-w-sm rounded-2xl bg-[#fffaf5] p-4 shadow-2xl">
-            <div className="flex items-start justify-between gap-3">
-              <div className="min-w-0"><p className="text-[10px] font-bold uppercase tracking-[.16em] text-[#b83a25]">Choose option</p><h3 className="mt-1 break-words font-display text-lg font-bold text-[#35251f]">{item.name}</h3><p className="mt-1 text-xs text-[#8c6d5f]">Choose Full or 1/2 before adding to your cart.</p></div>
-              <button type="button" onClick={() => setChoiceOpen(false)} className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#f5e5d8] text-[#6e5043]" aria-label="Close"><X className="h-4 w-4" /></button>
+      {choiceOpen && hasBothSizes && (
+        <div className="fixed inset-0 z-[130] grid place-items-center bg-[#21130f]/58 px-4" role="dialog" aria-modal="true" aria-label={`Choose size for ${item.name}`} onMouseDown={(e) => { if (e.currentTarget === e.target) setChoiceOpen(false); }}>
+          <div className="w-full max-w-sm overflow-hidden rounded-[22px] border border-white/70 bg-[#fffaf5] shadow-[0_22px_70px_rgba(45,18,10,.35)]">
+            <div className="flex items-start justify-between gap-3 border-b border-[#eadfd7] px-4 py-4">
+              <div className="min-w-0">
+                <p className="text-[9px] font-extrabold uppercase tracking-[.18em] text-[#bd3024]">Choose size</p>
+                <h3 className="mt-1 break-words font-display text-xl font-bold text-[#35251f]">{item.name}</h3>
+                <p className="mt-1 text-xs leading-5 text-[#8c6d5f]">Select Full or 1/2. The selected size and price will be saved separately in your cart.</p>
+              </div>
+              <button type="button" onClick={() => setChoiceOpen(false)} className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[#eadfd7] bg-white text-[#6e5043] shadow-sm" aria-label="Close size selector"><X className="h-4 w-4" /></button>
             </div>
-            <div className="mt-4 grid grid-cols-2 gap-3">
-              {item.fullPrice !== undefined && <button type="button" onClick={() => chooseVariant('full')} className="rounded-xl border-2 border-[#e2c9b8] bg-white p-3 text-left transition hover:border-[#bd3024]"><span className="block text-xs font-bold text-[#8c6d5f]">Full</span><span className="mt-1 block text-lg font-extrabold text-[#bd3024]">{currencySymbol}{item.fullPrice}</span></button>}
-              {item.halfPrice !== undefined && <button type="button" onClick={() => chooseVariant('half')} className="rounded-xl border-2 border-[#e2c9b8] bg-white p-3 text-left transition hover:border-[#bd3024]"><span className="block text-xs font-bold text-[#8c6d5f]">1/2</span><span className="mt-1 block text-lg font-extrabold text-[#bd3024]">{currencySymbol}{item.halfPrice}</span></button>}
+            <div className="grid grid-cols-2 gap-3 p-4">
+              {hasFull && <button type="button" onClick={() => chooseVariant('full')} className="group rounded-2xl border border-[#e2c9b8] bg-white p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-[#bd3024] hover:shadow-md active:scale-[.98]"><span className="flex items-center justify-between text-xs font-extrabold uppercase tracking-wide text-[#76574b]">Full <Check className="h-4 w-4 text-[#bd3024] opacity-0 transition group-hover:opacity-100" /></span><span className="mt-2 block text-2xl font-black text-[#bd3024]">{currencySymbol}{item.fullPrice}</span><span className="mt-1 block text-[10px] font-semibold text-[#9b7c6e]">Full portion</span></button>}
+              {hasHalf && <button type="button" onClick={() => chooseVariant('half')} className="group rounded-2xl border border-[#e2c9b8] bg-white p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-[#bd3024] hover:shadow-md active:scale-[.98]"><span className="flex items-center justify-between text-xs font-extrabold uppercase tracking-wide text-[#76574b]">1/2 <Check className="h-4 w-4 text-[#bd3024] opacity-0 transition group-hover:opacity-100" /></span><span className="mt-2 block text-2xl font-black text-[#bd3024]">{currencySymbol}{item.halfPrice}</span><span className="mt-1 block text-[10px] font-semibold text-[#9b7c6e]">Half portion</span></button>}
             </div>
           </div>
         </div>
