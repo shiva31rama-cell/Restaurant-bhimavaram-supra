@@ -56,59 +56,49 @@ export const WelcomePage: React.FC<Props> = ({ restaurant, categories, onViewMen
 
   return (
     <main className="bg-[var(--menu-bg)] pb-0">
-      <svg aria-hidden="true" className="pointer-events-none absolute h-0 w-0 overflow-hidden">
-        <defs>
-          <filter id="suprabhath-remove-black" colorInterpolationFilters="sRGB">
-            <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0.2126 0.7152 0.0722 0 0" />
-          </filter>
-        </defs>
-      </svg>
-
-      {/* Persistent controls: stay visible while the welcome/specials page is scrolled. */}
-      <div className="fixed right-3 top-3 z-[100] flex items-center gap-2 sm:right-5 sm:top-4">
-        <button
-          type="button"
-          onClick={() => window.location.reload()}
-          aria-label="Refresh page"
-          title="Refresh"
-          className="inline-flex items-center gap-1.5 rounded-full border border-[#e7c39f] bg-[#fff1df] px-3 py-2 text-[10px] font-extrabold text-[#8d4d24] shadow-[0_6px_20px_rgba(83,43,25,.16)] backdrop-blur transition hover:bg-[#ffe5c7] hover:border-[#d99b67] active:scale-[.98]"
-        >
-          <RefreshCw className="h-3 w-3" /> Refresh
-        </button>
-        <button
-          type="button"
-          onClick={onViewMenu}
-          aria-label="View full menu"
-          className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-primary)] bg-[var(--color-primary)] px-3.5 py-2 text-[10px] font-extrabold text-white shadow-[0_6px_20px_rgba(83,43,25,.22)] transition hover:bg-[var(--color-primary-hover)] active:scale-[.98]"
-        >
-          View Menu <ArrowRight className="h-3 w-3" />
-        </button>
-      </div>
-
       <section className="relative overflow-hidden border-b border-[#eadfd7] bg-[#fffaf7]">
+        <div className="fixed right-3 top-3 z-[100] flex items-center gap-2 sm:right-5 sm:top-4">
+          <button
+            type="button"
+            onClick={onViewMenu}
+            aria-label="Refresh and open menu"
+            title="Refresh"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#e7c39f] bg-[#fff1df] px-3 py-2 text-[10px] font-extrabold text-[#8d4d24] shadow-[0_6px_20px_rgba(83,43,25,.16)] transition hover:bg-[#ffe5c7] hover:border-[#d99b67] active:scale-[.98]"
+          >
+            <RefreshCw className="h-3 w-3" /> Refresh
+          </button>
+          <button
+            type="button"
+            onClick={onViewMenu}
+            aria-label="View full menu"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-primary)] bg-[var(--color-primary)] px-3.5 py-2 text-[10px] font-extrabold text-white shadow-[0_6px_20px_rgba(83,43,25,.22)] transition hover:bg-[var(--color-primary-hover)] active:scale-[.98]"
+          >
+            View Menu <ArrowRight className="h-3 w-3" />
+          </button>
+        </div>
+
         <div className="mx-auto max-w-5xl px-3 pb-5 pt-16 text-center sm:px-5 sm:pb-8 sm:pt-20">
           <div className="relative mx-auto h-[220px] w-full max-w-[565px] overflow-hidden rounded-[22px] bg-[#fffaf7] shadow-[0_18px_55px_rgba(83,43,25,.16)] sm:h-[280px] md:h-[315px]">
-            {heroImage && (
-              <div aria-hidden="true" className="absolute inset-0">
-                <div className="absolute inset-[-14%] scale-110 bg-cover bg-center blur-2xl" style={{ backgroundImage: `url(${heroImage})` }} />
-                <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,247,238,.52),rgba(255,255,255,.28),rgba(255,235,215,.46))]" />
+            {heroImage && <div aria-hidden="true" className="absolute inset-0"><div className="absolute inset-0 scale-110 bg-cover bg-center opacity-35" style={{ backgroundImage: `url(${heroImage})` }} /><div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,247,238,.70),rgba(255,255,255,.38),rgba(255,235,215,.66))]" /></div>}
+            <div className="relative z-10 flex h-full w-full items-center justify-center px-3 py-3 sm:px-6 sm:py-5">
+              <div className="grid h-[175px] w-[175px] place-items-center rounded-full border-[6px] border-white bg-[#fff7d0] p-1.5 shadow-[0_14px_38px_rgba(61,24,12,.24)] sm:h-[230px] sm:w-[230px] md:h-[260px] md:w-[260px]">
+                <div className="h-full w-full overflow-hidden rounded-full bg-[#fff7d0] ring-1 ring-[#e9d9c8]">
+                  <img src={restaurant.logo} onError={handleSpecialLogoError} alt={`${restaurant.name} restaurant logo`} width="260" height="260" className="h-full w-full rounded-full object-cover" decoding="async" />
+                </div>
               </div>
-            )}
-            <div className="relative z-10 flex h-full w-full items-center justify-center px-1 sm:px-2">
-              <img src={restaurant.specialLogo} onError={handleSpecialLogoError} alt={`${restaurant.name} restaurant logo`} width="565" height="351" className="h-full w-full object-contain drop-shadow-[0_8px_18px_rgba(61,24,12,.18)]" style={{ filter: 'url(#suprabhath-remove-black)' }} decoding="async" />
             </div>
           </div>
 
-          <div className="sr-only"><h1>{restaurant.name}</h1><p>{restaurant.tagline}</p></div>
+          <div className="mt-4"><p className="text-[9px] font-bold uppercase tracking-[.22em] text-[#bd3024]">{restaurant.name} Multi Cuisine Restaurant</p><h1 className="mt-1 font-display text-3xl font-bold text-[#3b2922] sm:text-4xl">Signature Picks</h1><p className="mx-auto mt-1 max-w-md text-[10px] leading-5 text-[#80665b] sm:text-xs">Authentic flavours, generous portions and family-style dining in Bhimavaram.</p></div>
         </div>
       </section>
 
       <section className="relative isolate mx-auto mt-4 max-w-5xl overflow-hidden rounded-[26px] border border-white/80 px-3 py-5 shadow-[0_16px_50px_rgba(83,43,25,.12)] sm:mt-6 sm:px-5 sm:py-7">
-        {heroImage && <div aria-hidden="true" className="absolute inset-0 -z-20 scale-110 bg-cover bg-center blur-2xl" style={{ backgroundImage: `url(${heroImage})` }} />}
+        {heroImage && <div aria-hidden="true" className="absolute inset-0 -z-20 scale-110 bg-cover bg-center opacity-20" style={{ backgroundImage: `url(${heroImage})` }} />}
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(135deg,rgba(255,250,247,.91),rgba(255,255,255,.80),rgba(255,247,240,.90))]" />
 
         <div className="mb-4 px-1 text-center sm:mb-5">
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-[#e7cfc3] bg-white/85 px-3 py-1 text-[9px] font-bold uppercase tracking-[.18em] text-[var(--color-primary)] shadow-sm backdrop-blur"><Sparkles className="h-3.5 w-3.5" /> Today's selection</div>
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-[#e7cfc3] bg-white/85 px-3 py-1 text-[9px] font-bold uppercase tracking-[.18em] text-[var(--color-primary)] shadow-sm"><Sparkles className="h-3.5 w-3.5" /> Today's selection</div>
           <h2 className="font-display mt-2 text-2xl font-bold leading-tight text-[#3b2922] sm:text-3xl">Suprabhath Signature Picks</h2>
           <p className="mx-auto mt-1 max-w-md text-[10px] leading-5 text-[#80665b] sm:text-xs">A few dishes we recommend for your first taste of Suprabhath.</p>
         </div>
@@ -116,7 +106,7 @@ export const WelcomePage: React.FC<Props> = ({ restaurant, categories, onViewMen
         {specialItems.length > 0 ? (
           <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4">
             {specialItems.map(({ category, item, image }) => (
-              <button key={`${category.id}-${item.id}`} type="button" onClick={() => onSpecialItemClick(item)} className="group overflow-hidden rounded-2xl border border-white/90 bg-white/90 text-left shadow-sm backdrop-blur-sm transition hover:-translate-y-0.5 hover:shadow-lg">
+              <button key={`${category.id}-${item.id}`} type="button" onClick={() => onSpecialItemClick(item)} className="group overflow-hidden rounded-2xl border border-white/90 bg-white/90 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg">
                 <div className="aspect-[4/3] overflow-hidden bg-[#fff7f2]"><img src={image} alt={`${item.name} at ${restaurant.name}`} loading="lazy" decoding="async" width="640" height="480" className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" /></div>
                 <div className="p-2.5 sm:p-3.5"><div className="flex items-start justify-between gap-2"><div className="min-w-0"><span className="text-[8px] font-bold uppercase tracking-[.14em] text-[#bd3024] sm:text-[9px]">Signature pick</span><h3 className="mt-0.5 text-[11px] font-extrabold leading-4 text-[#3b2922] sm:text-sm">{item.name}</h3></div><ArrowRight className="mt-3 h-3.5 w-3.5 shrink-0 text-[var(--color-primary)]" /></div><div className="mt-2 text-xs font-extrabold text-[var(--color-primary)] sm:text-sm">{formatPrice(item)}</div></div>
               </button>
