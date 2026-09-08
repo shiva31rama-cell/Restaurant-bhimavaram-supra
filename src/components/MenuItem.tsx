@@ -14,16 +14,26 @@ export const MenuItem: React.FC<MenuItemProps> = React.memo(({ item, onClick }) 
   const hasVariants = item.fullPrice !== undefined || item.halfPrice !== undefined;
   const chooseVariant = (variant: CartVariant) => { addItem(item, variant); setChoiceOpen(false); };
 
+  const openDetails = () => { if (item.isAvailable) onClick(item); };
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
+    if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openDetails(); }
+  };
+
   return (
     <>
-      <article className={`group min-w-0 self-start overflow-hidden rounded-lg border border-[#eadfd7] bg-white px-1.5 py-2 transition hover:-translate-y-0.5 hover:border-[#d8b3a3] hover:shadow-[0_4px_12px_rgba(81,47,31,.06)] sm:rounded-xl sm:px-3.5 sm:py-3 ${item.isAvailable ? '' : 'opacity-50'}`}>
+      <article
+        className={`group min-w-0 cursor-pointer self-start overflow-hidden rounded-lg border border-[#eadfd7] bg-white px-1.5 py-2 transition hover:-translate-y-0.5 hover:border-[#d8b3a3] hover:shadow-[0_4px_12px_rgba(81,47,31,.06)] sm:rounded-xl sm:px-3.5 sm:py-3 ${item.isAvailable ? '' : 'opacity-50 cursor-not-allowed'}`}
+        onClick={openDetails}
+        onKeyDown={handleKeyDown}
+        role="button"
+        tabIndex={item.isAvailable ? 0 : -1}
+        aria-label={`View details for ${item.name}`}
+      >
         <div className="flex w-full min-w-0 items-start gap-x-1.5 sm:items-center sm:gap-x-2.5">
-          <button type="button" disabled={!item.isAvailable} onClick={() => onClick(item)} className="flex min-w-0 flex-1 items-start gap-x-1.5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#bd3024] focus-visible:ring-offset-1 sm:items-center sm:gap-x-2.5">
-            <span className="mt-1 flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-[2px] border-2 sm:mt-0 sm:h-3.5 sm:w-3.5 sm:rounded-[3px]" aria-label={item.isVeg ? 'Vegetarian' : 'Non-Vegetarian'}><span className={`h-1 w-1 rounded-full sm:h-1.5 sm:w-1.5 ${item.isVeg ? 'bg-emerald-600' : 'bg-[#d13a2b]'}`} /></span>
-            <span className="menu-item-name min-w-0 flex-1 pr-0.5 font-display font-bold text-[#35251f]" style={{ overflowWrap: 'normal', wordBreak: 'normal', hyphens: 'none', whiteSpace: 'normal', fontSize: 'clamp(11px, 2.8vw, 13px)', lineHeight: 1.35 }}>{item.name}{item.isPopular && <span className="hidden items-center gap-0.5 rounded-full bg-[#fff3ed] px-1.5 py-0.5 text-[7px] font-bold uppercase tracking-wide text-[#b23822] sm:inline-flex"><Star className="h-2.5 w-2.5 fill-current" /> Popular</span>}{!item.isPopular && item.isNew && <span className="hidden items-center gap-0.5 rounded-full bg-[#fff3ed] px-1.5 py-0.5 text-[7px] font-bold uppercase tracking-wide text-[#b23822] sm:inline-flex"><Sparkles className="h-2.5 w-2.5" /> New</span>}{item.badge && <span className="hidden rounded-full bg-[#f8eee8] px-1.5 py-0.5 text-[7px] font-bold uppercase tracking-wide text-[#9b7565] sm:inline">{item.badge}</span>}</span>
-          </button>
+          <span className="mt-1 flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-[2px] border-2 sm:mt-0 sm:h-3.5 sm:w-3.5 sm:rounded-[3px]" aria-label={item.isVeg ? 'Vegetarian' : 'Non-Vegetarian'}><span className={`h-1 w-1 rounded-full sm:h-1.5 sm:w-1.5 ${item.isVeg ? 'bg-emerald-600' : 'bg-[#d13a2b]'}`} /></span>
+          <span className="menu-item-name min-w-0 flex-1 pr-0.5 font-display font-bold text-[#35251f]" style={{ overflowWrap: 'normal', wordBreak: 'normal', hyphens: 'none', whiteSpace: 'normal', fontSize: 'clamp(11px, 2.8vw, 13px)', lineHeight: 1.35 }}>{item.name}{item.isPopular && <span className="hidden items-center gap-0.5 rounded-full bg-[#fff3ed] px-1.5 py-0.5 text-[7px] font-bold uppercase tracking-wide text-[#b23822] sm:inline-flex"><Star className="h-2.5 w-2.5 fill-current" /> Popular</span>}{!item.isPopular && item.isNew && <span className="hidden items-center gap-0.5 rounded-full bg-[#fff3ed] px-1.5 py-0.5 text-[7px] font-bold uppercase tracking-wide text-[#b23822] sm:inline-flex"><Sparkles className="h-2.5 w-2.5" /> New</span>}{item.badge && <span className="hidden rounded-full bg-[#f8eee8] px-1.5 py-0.5 text-[7px] font-bold uppercase tracking-wide text-[#9b7565] sm:inline">{item.badge}</span>}</span>
 
-          <div className="flex shrink-0 items-center gap-1">
+          <div className="flex shrink-0 items-center gap-1" onClick={(event) => event.stopPropagation()}>
             {item.priceLabel ? (
               <span className="w-[38px] min-w-[38px] shrink-0 self-start pt-0.5 text-right text-[7px] font-extrabold uppercase leading-3 text-[#bd3024] sm:w-auto sm:min-w-0 sm:text-[10px] sm:leading-4">{item.priceLabel}</span>
             ) : hasVariants ? (

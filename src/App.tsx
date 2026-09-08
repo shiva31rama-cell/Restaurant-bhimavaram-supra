@@ -1,5 +1,5 @@
-import { lazy, Suspense, useCallback, useDeferredValue, useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, RefreshCw } from 'lucide-react';
+import { useCallback, useDeferredValue, useEffect, useMemo, useState } from 'react';
+import { ArrowLeft } from 'lucide-react';
 import { RestaurantHeader } from './components/RestaurantHeader';
 import { CategoryNavigation } from './components/CategoryNavigation';
 import { MenuSection } from './components/MenuSection';
@@ -7,13 +7,14 @@ import { Footer } from './components/Footer';
 import { CartBar } from './components/CartBar';
 import { CartDrawer } from './components/CartDrawer';
 import { WelcomePage } from './components/WelcomePage';
+import { MenuItemDetails } from './components/MenuItemDetails';
+import { PageControls } from './components/PageControls';
 import { CartProvider } from './context/CartContext';
 import { AppErrorBoundary } from './components/AppErrorBoundary';
 import { RESTAURANT_INFO } from './config/restaurant';
 import { MENU_DATA } from './data/menu';
 import type { MenuItemData } from './data/menu';
 
-const MenuItemDetails = lazy(() => import('./components/MenuItemDetails').then((module) => ({ default: module.MenuItemDetails })));
 export type MenuFilter = 'all' | 'veg' | 'nonveg';
 export type AppPage = 'welcome' | 'menu';
 
@@ -57,7 +58,6 @@ function App() {
   const handleCloseDetails = useCallback(() => setSelectedItem(null), []);
   const openMenu = useCallback(() => { setPage('menu'); window.scrollTo({ top: 0, behavior: 'auto' }); }, []);
   const openWelcome = useCallback(() => { setPage('welcome'); setSearchQuery(''); setMenuFilter('all'); window.scrollTo({ top: 0, behavior: 'auto' }); }, []);
-  const refreshPage = useCallback(() => { window.location.reload(); }, []);
 
   useEffect(() => {
     if (!selectedItem) return;
@@ -78,7 +78,6 @@ function App() {
               <div className="sticky top-[66px] z-30 border-b border-[#eadfd7] bg-white/95 px-4 py-1.5 backdrop-blur-md md:top-[59px]">
                 <div className="mx-auto flex max-w-5xl items-center justify-between gap-2">
                   <button type="button" onClick={openWelcome} className="inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-[10px] font-bold text-[#73594d] transition hover:bg-[#fff7f2] hover:text-[var(--color-primary)]"><ArrowLeft className="h-3 w-3" /> Back to specials</button>
-                  <button type="button" onClick={refreshPage} aria-label="Refresh menu" title="Refresh menu" className="inline-flex items-center gap-1.5 rounded-full border border-[#eadfd7] bg-white px-3 py-1 text-[10px] font-bold text-[#73594d] shadow-sm transition hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"><RefreshCw className="h-3 w-3" /> Refresh</button>
                 </div>
               </div>
               <section className="menu-hero">
@@ -94,13 +93,10 @@ function App() {
             </main>
           )}
           <Footer logoOverride={page === 'welcome' ? RESTAURANT_INFO.specialLogo : RESTAURANT_INFO.logo} />
+          <PageControls />
           <CartBar onOpen={() => setCartOpen(true)} />
           <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />
-          {selectedItem && (
-            <Suspense fallback={<div className="fixed inset-0 z-[100] grid place-items-center bg-[#3a170d]/50 backdrop-blur-sm" role="status"><div className="rounded-2xl bg-white px-6 py-5 text-sm font-bold shadow-2xl">Loading dish details…</div></div>}>
-              <MenuItemDetails item={selectedItem} onClose={handleCloseDetails} />
-            </Suspense>
-          )}
+          {selectedItem && <MenuItemDetails item={selectedItem} onClose={handleCloseDetails} />}
         </div>
       </CartProvider>
     </AppErrorBoundary>
