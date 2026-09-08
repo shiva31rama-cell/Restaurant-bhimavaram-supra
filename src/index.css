@@ -52,6 +52,15 @@ img { display: block; max-width: 100%; }
 .animate-brand-reveal { animation: brandReveal 180ms ease-out both; }
 .animate-brand-logo-in { animation: brandLogoIn 300ms cubic-bezier(.22,.7,.26,1) both; }
 
+/* Small floating controls stay above the page and clear the floating cart. */
+.page-control-button { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid rgba(255,255,255,.92); border-radius: 999px; box-shadow: 0 5px 16px rgba(81,47,31,.18); transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease; -webkit-tap-highlight-color: transparent; }
+.page-control-button:hover { transform: translateY(-1px); box-shadow: 0 7px 20px rgba(81,47,31,.22); }
+.page-control-button:active { transform: scale(.94); }
+.page-control-button--primary { background: var(--color-primary); color: #fff; }
+.page-control-button--primary:hover { background: var(--color-primary-hover); }
+.page-control-button--refresh { background: #fff4e8; color: #8d4d24; border-color: #e3c7b5; }
+.page-control-button--refresh:hover { background: var(--color-primary); color: #fff; border-color: var(--color-primary); }
+
 :focus-visible { outline: 2px solid #bd3024; outline-offset: 3px; }
 
 @media (max-width: 640px) {
@@ -59,67 +68,14 @@ img { display: block; max-width: 100%; }
   .menu-performance-section { padding-top: 18px !important; padding-bottom: 18px !important; }
   .menu-performance-section > div > header { margin-bottom: 10px !important; }
 
-  /* Mobile: one category image stays on the left; the dish cards remain as two columns on the right. */
-  .category-mobile-layout {
-    grid-template-columns: clamp(104px, 30vw, 150px) minmax(0, 1fr) !important;
-    gap: 8px !important;
-    min-width: 0;
-    align-items: start;
-  }
-
-  .category-mobile-image-column {
-    min-width: 0;
-    width: 100%;
-    align-self: start;
-  }
-
-  /* IMPORTANT: make the existing category photo TALL, not WIDE.
-     The source image is unchanged; only its display frame becomes vertical. */
-  .category-mobile-image-shell {
-    width: 100%;
-    height: clamp(176px, 55vw, 300px) !important;
-    min-height: 176px !important;
-    max-height: 300px !important;
-    aspect-ratio: auto !important;
-  }
-
-  .category-mobile-image-frame {
-    width: 100%;
-    height: 100% !important;
-    min-height: 0 !important;
-    aspect-ratio: auto !important;
-  }
-
-  .category-mobile-image {
-    width: 100%;
-    height: 100% !important;
-    min-height: 0 !important;
-    object-fit: cover;
-    object-position: center center;
-  }
-
-  .category-mobile-items {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 6px !important;
-    min-width: 0;
-    align-items: start;
-    grid-auto-rows: max-content;
-  }
-
-  .category-mobile-items > * {
-    min-width: 0;
-    max-width: 100%;
-    height: fit-content;
-    align-self: start;
-  }
-
-  .menu-item-name {
-    min-width: 0;
-    overflow-wrap: normal !important;
-    word-break: normal !important;
-    hyphens: none !important;
-    white-space: normal !important;
-  }
+  .category-mobile-layout { grid-template-columns: clamp(104px, 30vw, 150px) minmax(0, 1fr) !important; gap: 8px !important; min-width: 0; align-items: start; }
+  .category-mobile-image-column { min-width: 0; width: 100%; align-self: start; }
+  .category-mobile-image-shell { width: 100%; height: clamp(176px, 55vw, 300px) !important; min-height: 176px !important; max-height: 300px !important; aspect-ratio: auto !important; }
+  .category-mobile-image-frame { width: 100%; height: 100% !important; min-height: 0 !important; aspect-ratio: auto !important; }
+  .category-mobile-image { width: 100%; height: 100% !important; min-height: 0 !important; object-fit: cover; object-position: center center; }
+  .category-mobile-items { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 6px !important; min-width: 0; align-items: start; grid-auto-rows: max-content; }
+  .category-mobile-items > * { min-width: 0; max-width: 100%; height: fit-content; align-self: start; }
+  .menu-item-name { min-width: 0; overflow-wrap: normal !important; word-break: normal !important; hyphens: none !important; white-space: normal !important; }
 }
 
 @media (max-width: 360px) {
