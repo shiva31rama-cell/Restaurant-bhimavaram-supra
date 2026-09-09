@@ -72,3 +72,35 @@ button,input { font:inherit; } button { -webkit-tap-highlight-color:transparent;
 /* Decorative layers must never block controls. */
 .pdf-menu-section-bg,.pdf-menu-section-overlay,.pdf-menu-image-wrap,.pdf-menu-category-image,.pdf-menu-image-caption{pointer-events:none}
 .pdf-menu-item-main,.pdf-add-button,button,a,input{position:relative}
+
+/* Category image presentation: preserve the complete source image, never crop or stretch it. */
+.pdf-menu-image-wrap{
+  height:clamp(48px,14vw,120px)!important;
+  min-height:0!important;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:rgba(255,248,231,.12);
+}
+.pdf-menu-category-image{
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  opacity:1!important;
+  background:transparent;
+}
+.pdf-menu-image-caption{display:none!important}
+
+@media (max-width:640px){
+  .pdf-menu-image-wrap{height:clamp(48px,14vw,60px)!important;margin-bottom:6px}
+  .pdf-menu-category-image{object-fit:contain!important}
+}
+@media (max-width:359px){
+  .pdf-menu-image-wrap{height:48px!important;margin-bottom:5px}
+}
+@media (min-width:900px){
+  .pdf-menu-image-wrap{height:120px!important;min-height:0!important}
+  .pdf-menu-category-image{min-height:0!important;object-fit:contain!important}
+}
