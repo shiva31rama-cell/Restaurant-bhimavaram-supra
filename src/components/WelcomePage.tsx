@@ -55,15 +55,15 @@ export const WelcomePage: React.FC<Props> = ({ restaurant, categories, onViewMen
   return (
     <main className="w-full max-w-full overflow-x-clip bg-[var(--menu-bg)] pb-0">
       <section className="relative overflow-hidden border-b border-[#eadfd7] bg-[#fffaf7]">
-        {/* These are intentionally viewport-fixed on Page 1 so Refresh/View Menu stay visible while scrolling. */}
-        <div className="welcome-actions fixed inset-x-0 top-0 z-[90] flex justify-end gap-2 px-3 pt-[max(0.5rem,env(safe-area-inset-top))] sm:px-5 sm:pt-3 pointer-events-none">
-          <div className="flex items-center gap-2 pointer-events-auto">
+        {/* Page-1 actions stay fixed at the top-right while scrolling. */}
+        <div className="welcome-actions fixed right-2 top-[max(0.5rem,env(safe-area-inset-top))] z-[90] pointer-events-none sm:right-4 sm:top-3">
+          <div className="flex items-center gap-1.5 rounded-full border border-[#eadfd7] bg-white/92 p-1 shadow-[0_6px_22px_rgba(83,43,25,.14)] backdrop-blur-md pointer-events-auto">
             <button
               type="button"
               onClick={onRefresh}
               aria-label="Refresh welcome page"
               title="Refresh"
-              className="welcome-action welcome-action--refresh inline-flex items-center gap-1.5 rounded-full border border-[#e7c39f] bg-[#fffaf7]/95 px-3 py-2 text-[10px] font-extrabold text-[#8d4d24] shadow-[0_6px_20px_rgba(83,43,25,.16)] backdrop-blur-sm transition hover:border-[#d99b67] hover:bg-[#ffe5c7] active:scale-[.98]"
+              className="welcome-action welcome-action--refresh inline-flex items-center gap-1.5 rounded-full border border-[#e7c39f] bg-[#fffaf7] px-3 py-1.5 text-[10px] font-extrabold text-[#8d4d24] shadow-sm transition hover:border-[#d99b67] hover:bg-[#ffe5c7] active:scale-[.98]"
             >
               <RefreshCw className="h-3 w-3" /> Refresh
             </button>
@@ -71,7 +71,7 @@ export const WelcomePage: React.FC<Props> = ({ restaurant, categories, onViewMen
               type="button"
               onClick={onViewMenu}
               aria-label="View full menu"
-              className="welcome-action welcome-action--menu inline-flex items-center gap-1.5 rounded-full border border-[var(--color-primary)] bg-[var(--color-primary)] px-3.5 py-2 text-[10px] font-extrabold text-white shadow-[0_6px_20px_rgba(83,43,25,.22)] transition hover:bg-[var(--color-primary-hover)] active:scale-[.98]"
+              className="welcome-action welcome-action--menu inline-flex items-center gap-1.5 rounded-full border border-[var(--color-primary)] bg-[var(--color-primary)] px-3.5 py-1.5 text-[10px] font-extrabold text-white shadow-sm transition hover:bg-[var(--color-primary-hover)] active:scale-[.98]"
             >
               View Menu <ArrowRight className="h-3 w-3" />
             </button>
@@ -79,7 +79,7 @@ export const WelcomePage: React.FC<Props> = ({ restaurant, categories, onViewMen
         </div>
 
         <div className="mx-auto w-full max-w-5xl px-3 pb-5 pt-16 text-center sm:px-5 sm:pb-8 sm:pt-20">
-          {/* Intentionally clean: the restaurant logo sits on a plain, transparent/white field. */}
+          {/* Clean transparent/white logo field — no category image behind the logo. */}
           <div className="relative mx-auto flex h-[190px] w-full max-w-[565px] items-center justify-center bg-transparent sm:h-[250px] md:h-[285px]">
             <div className="relative grid h-[166px] w-[166px] place-items-center rounded-full border-[6px] border-white bg-transparent p-1 shadow-[0_14px_38px_rgba(61,24,12,.18)] sm:h-[220px] sm:w-[220px] md:h-[250px] md:w-[250px]">
               <div className="h-full w-full overflow-hidden rounded-full bg-transparent ring-1 ring-[#e9d9c8]/70">
@@ -108,7 +108,7 @@ export const WelcomePage: React.FC<Props> = ({ restaurant, categories, onViewMen
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(135deg,rgba(255,250,247,.91),rgba(255,255,255,.80),rgba(255,247,240,.90))]" />
         <div className="mb-4 px-1 text-center sm:mb-5">
           <div className="inline-flex items-center gap-1.5 rounded-full border border-[#e7cfc3] bg-white/85 px-3 py-1 text-[9px] font-bold uppercase tracking-[.18em] text-[var(--color-primary)] shadow-sm">
-            <Sparkles className="h-3.5 w-3.5" /> Today's selection
+            <Sparkles className="h-3.5 w-3.5" /> Today&apos;s selection
           </div>
           <h2 className="font-display mt-2 text-2xl font-bold leading-tight text-[#3b2922] sm:text-3xl">Suprabhath Signature Picks</h2>
           <p className="mx-auto mt-1 max-w-md text-[10px] leading-5 text-[#80665b] sm:text-xs">A few dishes we recommend for your first taste of Suprabhath.</p>
