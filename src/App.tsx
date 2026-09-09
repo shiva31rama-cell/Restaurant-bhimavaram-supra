@@ -17,14 +17,36 @@ import type { MenuItemData } from './data/menu';
 export type MenuFilter = 'all' | 'veg' | 'nonveg';
 export type AppPage = 'welcome' | 'menu';
 
+const PAGE_SESSION_KEY = 'suprabhath-current-page';
+
+const getInitialPage = (): AppPage => {
+  try {
+    return sessionStorage.getItem(PAGE_SESSION_KEY) === 'menu' ? 'menu' : 'welcome';
+  } catch {
+    return 'welcome';
+  }
+};
+
+const rememberPage = (page: AppPage) => {
+  try {
+    sessionStorage.setItem(PAGE_SESSION_KEY, page);
+  } catch {
+    // The app still works when session storage is unavailable.
+  }
+};
+
 function App() {
-  // The QR entry point is always the Signature Picks / welcome screen.
-  // Menu navigation is explicit through the View Menu action.
-  const [page, setPage] = useState<AppPage>('welcome');
+  // A fresh QR visit starts at the Signature Picks screen. A normal browser
+  // refresh remembers whether the guest was already on the menu screen.
+  const [page, setPage] = useState<AppPage>(getInitialPage);
   const [searchQuery, setSearchQuery] = useState('');
   const [menuFilter, setMenuFilter] = useState<MenuFilter>('all');
   const [selectedItem, setSelectedItem] = useState<MenuItemData | null>(null);
   const [cartOpen, setCartOpen] = useState(false);
+
+  useEffect(() => {
+    rememberPage(page);
+  }, [page]);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -73,17 +95,19 @@ function App() {
 
   const openMenu = useCallback(() => {
     setPage('menu');
+    rememberPage('menu');
     setSelectedItem(null);
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
-  // Refresh the current application state without navigating to another page.
   const refreshCurrentPage = useCallback(() => {
+    rememberPage(page);
     window.location.reload();
-  }, []);
+  }, [page]);
 
   const openWelcome = useCallback(() => {
     setPage('welcome');
+    rememberPage('welcome');
     setSearchQuery('');
     setMenuFilter('all');
     setSelectedItem(null);
@@ -136,6 +160,7 @@ function App() {
                 onSearchChange={setSearchQuery}
                 menuFilter={menuFilter}
                 onFilterChange={handleFilterChange}
+                onRefresh={refreshCurrentPage}
               />
               {filteredCategories.length > 0 ? (
                 <div className="animate-menu-enter">
