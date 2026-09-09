@@ -9,9 +9,10 @@ interface Props {
   onSearchChange: (value: string) => void;
   menuFilter: MenuFilter;
   onFilterChange: (filter: MenuFilter) => void;
+  onRefresh: () => void;
 }
 
-export const CategoryNavigation: React.FC<Props> = ({ categories, searchQuery, onSearchChange, menuFilter, onFilterChange }) => {
+export const CategoryNavigation: React.FC<Props> = ({ categories, searchQuery, onSearchChange, menuFilter, onFilterChange, onRefresh }) => {
   const [activeId, setActiveId] = useState(categories[0]?.id ?? '');
   const [searchOpen, setSearchOpen] = useState(false);
   const stripRef = useRef<HTMLDivElement>(null);
@@ -47,7 +48,6 @@ export const CategoryNavigation: React.FC<Props> = ({ categories, searchQuery, o
 
   const goTop = useCallback(() => window.scrollTo({ top: 0, behavior: 'smooth' }), []);
   const goBottom = useCallback(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' }), []);
-  const refresh = useCallback(() => window.location.reload(), []);
 
   useEffect(() => {
     if (categories.length && !categories.some((c) => c.id === activeId)) setActiveId(categories[0].id);
@@ -99,11 +99,12 @@ export const CategoryNavigation: React.FC<Props> = ({ categories, searchQuery, o
     return <button type="button" aria-pressed={active} onClick={() => onFilterChange(filter)} className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-3 text-[10px] font-bold transition active:scale-[.97] sm:h-8 sm:px-3.5 sm:text-[11px] ${active ? 'border-[#bd3024] bg-[#bd3024] text-white shadow-[0_4px_12px_rgba(189,48,36,.22)]' : 'border-[#eadfd7] bg-white/90 text-[#73594d] hover:border-[#d59a7e] hover:text-[#a72b1f]'}`}>{filter === 'all' ? <Utensils className="h-3 w-3" /> : filter === 'veg' ? <Leaf className="h-3 w-3" /> : <span className="h-3 w-3 rounded-full border-2 border-current" />}{filter === 'nonveg' ? 'Non-Veg' : filter === 'veg' ? 'Veg' : 'All'}</button>;
   };
 
-  const controlClass = 'grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#e5cdbf] bg-[#bd3024] text-white shadow-[0_4px_12px_rgba(94,35,24,.18)] transition hover:bg-[#a5241b] active:scale-95';
+  const iconControlClass = 'grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#e5cdbf] bg-[#bd3024] text-white shadow-[0_4px_12px_rgba(94,35,24,.18)] transition hover:bg-[#a5241b] active:scale-95';
 
   return (
     <div ref={navRef} className="sticky top-[66px] z-40 border-b border-[#eadfd7] bg-[#fffdfb]/98 shadow-[0_3px_16px_rgba(73,37,24,.07)] md:top-[59px]">
       <div className="mx-auto max-w-5xl px-3 py-2 sm:px-5 sm:py-2.5">
+        {/* Row 1: categories + search + refresh. The refresh action stays beside search. */}
         <div className="flex w-full min-w-0 items-center gap-1.5 sm:gap-2">
           <div ref={stripRef} className="no-scrollbar flex min-w-0 flex-1 gap-1.5 overflow-x-auto px-0.5 sm:gap-2" role="tablist" aria-label="Menu categories">
             {categories.map((category) => {
@@ -116,16 +117,23 @@ export const CategoryNavigation: React.FC<Props> = ({ categories, searchQuery, o
             <button type="button" onClick={() => setSearchOpen((value) => !value)} aria-label={searchOpen ? 'Close dish search' : 'Search menu'} aria-expanded={searchOpen} title="Search menu" className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border transition active:scale-95 ${searchOpen ? 'border-[#bd3024] bg-[#bd3024] text-white shadow-[0_4px_12px_rgba(189,48,36,.25)]' : 'border-[#eadfd7] bg-white text-[#73594d] shadow-sm hover:border-[#bd3024] hover:text-[#bd3024]'}`}>
               {searchOpen ? <X className="h-3.5 w-3.5" /> : <Search className="h-3.5 w-3.5" />}
             </button>
-            <button type="button" onClick={goTop} aria-label="Go to top" title="Go to top" className={controlClass}><ArrowUp className="h-3.5 w-3.5" /></button>
-            <button type="button" onClick={goBottom} aria-label="Go to bottom" title="Go to bottom" className={controlClass}><ArrowDown className="h-3.5 w-3.5" /></button>
-            <button type="button" onClick={refresh} aria-label="Refresh menu" title="Refresh menu" className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#e3c7b5] bg-[#fff4e8] text-[#8d4d24] shadow-sm transition hover:border-[#bd3024] hover:bg-[#bd3024] hover:text-white active:scale-95"><RefreshCw className="h-3.5 w-3.5" /></button>
+            <button type="button" onClick={onRefresh} aria-label="Refresh menu" title="Refresh menu" className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#e3c7b5] bg-[#fff4e8] text-[#8d4d24] shadow-sm transition hover:border-[#bd3024] hover:bg-[#bd3024] hover:text-white active:scale-95">
+              <RefreshCw className="h-3.5 w-3.5" />
+            </button>
           </div>
         </div>
 
-        <div className="mt-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar sm:gap-2">
-          <span className="mr-0.5 flex shrink-0 items-center gap-1 text-[7px] font-bold uppercase tracking-[.16em] text-[#a88778] sm:mr-1 sm:text-[8px]"><SlidersHorizontal className="h-2.5 w-2.5" /> Filter</span>
-          <FilterButton filter="all" /><FilterButton filter="veg" /><FilterButton filter="nonveg" />
-          {menuFilter !== 'all' && <span className="ml-auto shrink-0 rounded-full border border-[#f0d9cc] bg-[#fff7f2] px-2.5 py-1 text-[8px] font-bold text-[#ae3524] sm:px-3 sm:text-[9px]">{menuFilter === 'veg' ? 'Vegetarian' : 'Non-Vegetarian'}</span>}
+        {/* Row 2: filters and scroll controls. Separating them prevents controls from covering Non-Veg. */}
+        <div className="mt-2 flex min-w-0 items-center gap-1.5 sm:gap-2">
+          <div className="no-scrollbar flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto sm:gap-2">
+            <span className="mr-0.5 flex shrink-0 items-center gap-1 text-[7px] font-bold uppercase tracking-[.16em] text-[#a88778] sm:mr-1 sm:text-[8px]"><SlidersHorizontal className="h-2.5 w-2.5" /> Filter</span>
+            <FilterButton filter="all" /><FilterButton filter="veg" /><FilterButton filter="nonveg" />
+            {menuFilter !== 'all' && <span className="shrink-0 rounded-full border border-[#f0d9cc] bg-[#fff7f2] px-2.5 py-1 text-[8px] font-bold text-[#ae3524] sm:px-3 sm:text-[9px]">{menuFilter === 'veg' ? 'Vegetarian' : 'Non-Vegetarian'}</span>}
+          </div>
+          <div className="flex shrink-0 items-center gap-1 rounded-full border border-[#eadfd7] bg-white/90 p-0.5 shadow-sm" aria-label="Page scroll controls">
+            <button type="button" onClick={goTop} aria-label="Go to top" title="Go to top" className={iconControlClass}><ArrowUp className="h-3.5 w-3.5" /></button>
+            <button type="button" onClick={goBottom} aria-label="Go to bottom" title="Go to bottom" className={iconControlClass}><ArrowDown className="h-3.5 w-3.5" /></button>
+          </div>
         </div>
 
         {searchOpen && <div className="menu-search-panel mt-2 rounded-[16px] border border-[#e5cfc3] bg-white/98 p-2 shadow-[0_12px_30px_rgba(69,35,23,.13)]">
