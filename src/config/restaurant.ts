@@ -21,8 +21,8 @@ export const RESTAURANT_INFO: RestaurantConfig = {
   currencySymbol: '₹', currencyCode: 'INR', openingHours: 'Monday – Sunday: 11:00 AM – 11:00 PM',
   specialItemIds: [
     'tandoori-vanjaram',
-    'unique-chicken',
     'chicken-tikka',
+    'unique-chicken',
     'dragon-chicken',
     'dilkush-biryani',
     'chitti-mutyalu-chicken-bir',
