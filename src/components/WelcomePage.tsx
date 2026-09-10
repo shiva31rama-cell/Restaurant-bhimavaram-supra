@@ -12,14 +12,14 @@ export const WelcomePage: React.FC<Props> = ({ restaurant, categories, onViewMen
     const usedItemIds = new Set<string>();
     const usedCategoryIds = new Set<string>();
     for (const itemId of restaurant.specialItemIds) {
-      if (entries.length >= 6) break;
+      if (entries.length >= 8) break;
       const category = categories.find((candidate) => candidate.items.some((item) => item.id === itemId));
       const item = category?.items.find((candidate) => candidate.id === itemId);
       if (!category || !item || usedItemIds.has(item.id)) continue;
       entries.push({ category, item, image: getCategoryImage(category.name) }); usedItemIds.add(item.id); usedCategoryIds.add(category.id);
     }
     for (const category of categories) {
-      if (entries.length >= 6) break;
+      if (entries.length >= 8) break;
       if (usedCategoryIds.has(category.id)) continue;
       const item = category.items.find((candidate) => !usedItemIds.has(candidate.id));
       if (!item) continue;
@@ -27,7 +27,7 @@ export const WelcomePage: React.FC<Props> = ({ restaurant, categories, onViewMen
     }
     return entries;
   }, [categories, restaurant.specialItemIds]);
-  const formatPrice = (item: MenuItemData) => item.fullPrice != null && item.halfPrice != null ? `₹${item.fullPrice} / ₹${item.halfPrice}` : item.price != null ? `₹${item.price}` : item.priceLabel ?? 'Ask us';
+  const formatPrice = (item: MenuItemData) => item.priceLabel ?? (item.price != null ? `₹${item.price}` : 'Ask us');
   const handleSpecialLogoError = (event: React.SyntheticEvent<HTMLImageElement>) => { const image = event.currentTarget; image.onerror = null; image.src = restaurant.logo; };
   const heroImage = categories.length ? getCategoryImage(categories[0].name) : undefined;
   return (
