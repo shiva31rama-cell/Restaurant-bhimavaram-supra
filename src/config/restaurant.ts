@@ -19,6 +19,15 @@ export const RESTAURANT_INFO: RestaurantConfig = {
   instagramUrl: 'https://www.instagram.com/suprabhaathfoods/', facebookUrl: 'https://www.facebook.com/Suprabhaath/',
   googleMapsUrl: 'https://www.google.com/maps/place/Suprabath+Restaurant/@16.5453424,81.5179814,17z/',
   currencySymbol: '₹', currencyCode: 'INR', openingHours: 'Monday – Sunday: 11:00 AM – 11:00 PM',
-  specialItemIds: ['panner-tikka', 'premium-dilkush-biryani', 'konaseema-chicken-biryani', 'jumbo-prawns-biryani'],
+  specialItemIds: [
+    'tandoori-vanjaram',
+    'unique-chicken',
+    'chicken-tikka',
+    'dragon-chicken',
+    'dilkush-biryani',
+    'chitti-mutyalu-chicken-bir',
+    'apricot-delight',
+    'kurranika-mitta-with-icecream',
+  ],
   theme: { primary: '#BD3024', hover: '#A5241B', light: '#FFF7F2', accent: '#EF7B2B', pageBackground: '#FFFFFF', surface: '#FFFFFF' },
 };
