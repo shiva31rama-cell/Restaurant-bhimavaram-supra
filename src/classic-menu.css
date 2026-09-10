@@ -40,8 +40,10 @@
 .category-tile:hover img { transform: scale(1.035); }
 
 .brand-name,
+.header-wordmark,
 .suprabhath-wordmark { font-family: "Brush Script MT","Segoe Script","URW Chancery L",cursive; font-style: italic; font-weight: 700; }
-.brand-name { display: block; color: #fffdfd; font-size: clamp(17px,5vw,24px); line-height: .9; letter-spacing: -.055em; -webkit-text-stroke: 1px #9d084c; paint-order: stroke fill; text-shadow: 0 1px 0 #9d084c,0 2px 0 #b51b62,0 3px 0 #d86b9b,0 4px 7px rgba(112,8,57,.18); transform: rotate(-1deg); transform-origin: left center; }
+.brand-name,
+.header-wordmark { display: block; color: #fffdfd; font-size: clamp(17px,5vw,24px); line-height: .9; letter-spacing: -.055em; -webkit-text-stroke: 1px #9d084c; paint-order: stroke fill; text-shadow: 0 1px 0 #9d084c,0 2px 0 #b51b62,0 3px 0 #d86b9b,0 4px 7px rgba(112,8,57,.18); transform: rotate(-1deg); transform-origin: left center; }
 .suprabhath-wordmark { display: inline-block; margin: 0; padding: 0 .08em .12em; color: #fffdfd; font-size: clamp(54px,17vw,118px); line-height: .82; letter-spacing: -.055em; white-space: nowrap; -webkit-text-stroke: clamp(2px,.65vw,5px) #9d084c; paint-order: stroke fill; text-shadow: 0 3px 0 #9d084c,0 6px 0 #b51b62,0 9px 0 #d86b9b,0 11px 13px rgba(112,8,57,.22); transform: rotate(-1deg); }
 .suprabhath-wordmark--footer { margin-top: 10px; max-width: 175px; font-size: clamp(34px,9vw,48px); line-height: .78; text-align: left; }
 
@@ -61,7 +63,7 @@
   .classic-menu-items .pdf-add-button { width: 26px; height: 26px; flex-basis: 26px; border-radius: 8px; }
   .classic-menu-items .pdf-veg { width: 8px; height: 8px; flex-basis: 8px; }
   .classic-menu-items .pdf-veg span { width: 3px; height: 3px; }
-  .brand-name { max-width: 122px; font-size: clamp(16px,5vw,21px); line-height: .86; }
+  .brand-name,.header-wordmark { max-width: 122px; font-size: clamp(16px,5vw,21px); line-height: .86; }
   .suprabhath-wordmark { font-size: clamp(48px,17vw,86px); }
   .suprabhath-wordmark--footer { font-size: clamp(31px,9vw,42px); max-width: 150px; }
 }
@@ -72,7 +74,7 @@
   .classic-menu-items .pdf-menu-item-name { font-size: 7.8px; }
   .classic-menu-items .pdf-menu-price { min-width: 28px; font-size: 6.9px; }
   .classic-menu-items .pdf-add-button { width: 24px; height: 24px; flex-basis: 24px; }
-  .brand-name { max-width: 105px; font-size: 15px; }
+  .brand-name,.header-wordmark { max-width: 105px; font-size: 15px; }
   .suprabhath-wordmark { font-size: clamp(42px,16.5vw,68px); }
   .suprabhath-wordmark--footer { font-size: 29px; max-width: 135px; }
 }
@@ -82,6 +84,6 @@
   .classic-category-image-wrap { width: 88px; height: 88px; border-radius: 18px; }
   .classic-menu-items { gap: 9px; }
   .classic-menu-items .pdf-menu-item { min-height: 56px; padding: 8px 9px 8px 11px; }
-  .brand-name { font-size: 28px; max-width: 190px; }
+  .brand-name,.header-wordmark { font-size: 28px; max-width: 190px; }
 }
 @media (prefers-reduced-motion:reduce) { .category-tile img,.classic-menu-items .pdf-menu-item { transition:none; } }
