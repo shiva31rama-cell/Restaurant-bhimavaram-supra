@@ -1,1 +1,0 @@
-Wordmark styling follows the supplied reference image.
