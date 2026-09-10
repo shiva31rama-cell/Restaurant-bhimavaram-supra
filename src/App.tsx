@@ -17,7 +17,7 @@ export type MenuFilter = 'all' | 'veg' | 'nonveg';
 export type AppPage = 'welcome' | 'menu';
 const PAGE_SESSION_KEY = 'suprabhath-current-page';
 const getInitialPage = (): AppPage => { try { return sessionStorage.getItem(PAGE_SESSION_KEY) === 'menu' ? 'menu' : 'welcome'; } catch { return 'welcome'; } };
-const rememberPage = (page: AppPage) => { try { sessionStorage.setItem(PAGE_SESSION_KEY, page); } catch {} };
+const rememberPage = (page: AppPage) => { try { sessionStorage.setItem(PAGE_SESSION_KEY, page); } catch { /* Storage unavailable; keep the app usable. */ } };
 function App() {
   const [page, setPage] = useState<AppPage>(getInitialPage);
   const [searchQuery, setSearchQuery] = useState('');
@@ -35,7 +35,6 @@ function App() {
   const handleSpecialItemClick = useCallback((item: MenuItemData) => setSelectedItem(item), []);
   const handleCloseDetails = useCallback(() => setSelectedItem(null), []);
   const openMenu = useCallback(() => { setPage('menu'); rememberPage('menu'); setSelectedItem(null); window.scrollTo({ top: 0, behavior: 'auto' }); }, []);
-  const openCategory = useCallback((categoryId: string) => { setPage('menu'); rememberPage('menu'); setSelectedItem(null); window.requestAnimationFrame(() => { window.requestAnimationFrame(() => { const section = document.getElementById(categoryId); if (!section) return; const headerOffset = 112; window.scrollTo({ top: Math.max(0, section.getBoundingClientRect().top + window.scrollY - headerOffset), behavior: 'smooth' }); }); }); }, []);
   const refreshCurrentPage = useCallback(() => { rememberPage(page); window.location.reload(); }, [page]);
   const openWelcome = useCallback(() => { setPage('welcome'); rememberPage('welcome'); setSearchQuery(''); setMenuFilter('all'); setSelectedItem(null); setCartOpen(false); window.scrollTo({ top: 0, behavior: 'auto' }); }, []);
   return <AppErrorBoundary><CartProvider><div className="min-h-screen w-full max-w-full overflow-x-clip bg-[var(--menu-bg)] text-[var(--menu-text)]">
