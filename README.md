@@ -1,32 +1,84 @@
-# React + TypeScript + Vite
+# Suprabhath Multi Cuisine Restaurant — Digital Menu
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Production digital-menu project for **Suprabhath Multi Cuisine Restaurant, Bhimavaram**.
 
-Currently, two official plugins are available:
+This is a mobile-first React + TypeScript + Vite menu. The current menu is intentionally static: menu content and restaurant configuration are bundled with the frontend, while Cloudflare Pages handles production deployment and global delivery.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Stack
 
-## React Compiler
+- React
+- TypeScript
+- Vite
+- Tailwind CSS tooling
+- GitHub + GitHub Actions
+- Cloudflare Pages
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## How it works
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```text
+Menu/config data
+      |
+      v
+GitHub main
+      |
+      v
+Cloudflare Pages
+      |
+      v
+Built static website
+      |
+      v
+Customer browser
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+The browser handles search, Veg/Non-Veg filtering, category navigation, item details, and the current cart experience locally. No database is required for those operations.
+
+## Important locations
+
+| Purpose | Location |
+|---|---|
+| Menu data | `src/data/menu.ts` |
+| Restaurant configuration | `src/config/restaurant.ts` |
+| UI components | `src/components/` |
+| Client state | `src/context/` |
+| Source assets | `src/assets/` |
+| Public/deploy assets | `public/` |
+| Cloudflare headers | `public/_headers` |
+| CI | `.github/workflows/ci.yml` |
+| Architecture notes | `docs/ARCHITECTURE.md` |
+| Cloudflare notes | `docs/CLOUDFLARE.md` |
+| Deployment runbook | `docs/DEPLOYMENT.md` |
+| Plain-language project notes | `docs/PROJECT-NOTES.md` |
+
+## Local commands
+
+```bash
+npm ci
+npm run dev
+npm run lint
+npm run build
+```
+
+## Cloudflare Pages settings
+
+- Repository: `shiva31rama-cell/Restaurant-bhimavaram-supra`
+- Production branch: `main`
+- Build command: `npm run build`
+- Output directory: `dist`
+- Node.js: 22 recommended to match CI
+
+The repository already contains `public/_headers` for Cloudflare Pages security and caching rules.
+
+## CI
+
+GitHub Actions validates pull requests and pushes to `main` by installing dependencies, running a high-severity npm audit, running Oxlint, and building the production bundle.
+
+## Future architecture
+
+Dynamic features such as customer feedback/reviews should be added separately through a server-side API, such as a Cloudflare Worker with a D1 database. The static menu should remain static unless a feature genuinely needs server-side state.
+
+For multi-restaurant expansion, keep reusable UI separate from restaurant configuration/data so one product architecture can support Classic, Premium, Moderate, Mass, and other visual variants without duplicating business logic.
+
+## Documentation
+
+Start with [`docs/PROJECT-NOTES.md`](docs/PROJECT-NOTES.md), then read [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and [`docs/CLOUDFLARE.md`](docs/CLOUDFLARE.md).
