@@ -20,19 +20,11 @@ export const MenuSection: React.FC<MenuSectionProps> = React.memo(({ category, o
       <div className="classic-menu-section-inner">
         <header className="classic-category-header">
           <div className="classic-category-image-wrap">
-            <img
-              src={categoryImage}
-              alt=""
-              loading="lazy"
-              decoding="async"
-              width="160"
-              height="160"
-              className="classic-category-image"
-            />
+            <img src={categoryImage} alt="" loading="lazy" decoding="async" width="160" height="160" className="classic-category-image" />
           </div>
           <div className="classic-category-copy">
             <p className="classic-category-kicker">Suprabhath · Multi Cuisine</p>
-            <h2 id={`${category.id}-heading"`} className="classic-category-title">{category.name}</h2>
+            <h2 id={`${category.id}-heading`} className="classic-category-title">{category.name}</h2>
             <p className="classic-category-count">{category.items.length} {category.items.length === 1 ? 'dish' : 'dishes'}</p>
           </div>
           <span className="classic-category-number" aria-hidden="true">{String(category.items.length).padStart(2, '0')}</span>
