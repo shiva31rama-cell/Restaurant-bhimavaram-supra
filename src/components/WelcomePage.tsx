@@ -13,7 +13,7 @@ interface Props {
   onSpecialItemClick: (item: MenuItemData) => void;
 }
 
-export const WelcomePage: React.FC<Props> = ({ restaurant, categories, onViewMenu, onCategoryClick, onRefresh, onSpecialItemClick }) => {
+export const WelcomePage: React.FC<Props> = ({ restaurant, categories, onViewMenu, onRefresh, onSpecialItemClick }) => {
   const specialItems = useMemo(() => {
     const entries: Array<{ category: MenuCategory; item: MenuItemData; image: string }> = [];
     const usedItemIds = new Set<string>();
@@ -75,39 +75,6 @@ export const WelcomePage: React.FC<Props> = ({ restaurant, categories, onViewMen
             <p className="text-[8px] font-bold uppercase tracking-[.2em] text-[#68785b] sm:text-[9px]">{restaurant.name} Multi Cuisine Restaurant</p>
             <h1 className="mt-1 font-display text-[28px] font-bold leading-tight text-[#263b2c] sm:text-4xl">Good Food, Happy Moments</h1>
             <p className="mx-auto mt-1 max-w-md text-[9px] leading-5 text-[#766b5e] sm:text-xs">Authentic flavours, generous portions and family-style dining in Bhimavaram.</p>
-          </div>
-        </div>
-      </section>
-
-      <section className="category-grid-shell mx-auto mt-3 w-full max-w-5xl px-3 sm:mt-5 sm:px-5">
-        <div className="rounded-[22px] border border-[#e6dccd] bg-[#fffdf9] p-2.5 shadow-[0_10px_32px_rgba(64,53,35,.08)] sm:p-4">
-          <div className="mb-2.5 flex items-end justify-between gap-3 px-1 sm:mb-3">
-            <div className="min-w-0 text-left">
-              <p className="text-[8px] font-bold uppercase tracking-[.18em] text-[#8b9278] sm:text-[9px]">Explore by category</p>
-              <h2 className="font-display mt-0.5 text-xl font-bold leading-tight text-[#263b2c] sm:text-2xl">Our Menu</h2>
-            </div>
-            <span className="shrink-0 rounded-full border border-[#ded8c9] bg-[#f7f6ef] px-2.5 py-1 text-[8px] font-bold text-[#716957] sm:text-[9px]">{categories.length} categories</span>
-          </div>
-
-          <div className="grid grid-cols-4 gap-1.5 sm:grid-cols-4 sm:gap-2.5">
-            {categories.map((category) => {
-              const image = getCategoryImage(category.name);
-              return (
-                <button
-                  key={category.id}
-                  type="button"
-                  onClick={() => onCategoryClick(category.id)}
-                  className="category-tile group min-w-0 rounded-[13px] border border-[#e9e2d6] bg-[#fff] p-1.5 text-center shadow-[0_2px_8px_rgba(65,52,32,.05)] transition hover:-translate-y-0.5 hover:border-[#b8c2a7] hover:bg-[#fbfcf7] hover:shadow-md active:scale-[.98] sm:rounded-[15px] sm:p-2"
-                  aria-label={`Open ${category.name}, ${category.items.length} items`}
-                >
-                  <div className="mx-auto aspect-square w-full max-w-[66px] overflow-hidden rounded-[10px] bg-[#f7f4ec] sm:max-w-[78px] sm:rounded-[11px]">
-                    <img src={image} alt="" loading="lazy" decoding="async" width="120" height="120" className="h-full w-full object-cover" />
-                  </div>
-                  <span className="mt-1 block truncate text-[8px] font-extrabold leading-3 text-[#403b31] sm:text-[10px] sm:leading-4">{category.name}</span>
-                  <span className="mt-0.5 block text-[6.5px] font-semibold text-[#9a907e] sm:text-[8px]">{category.items.length} items</span>
-                </button>
-              );
-            })}
           </div>
         </div>
       </section>
