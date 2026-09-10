@@ -49,6 +49,7 @@ The browser handles search, Veg/Non-Veg filtering, category navigation, item det
 | Cloudflare notes | `docs/CLOUDFLARE.md` |
 | Deployment runbook | `docs/DEPLOYMENT.md` |
 | Plain-language project notes | `docs/PROJECT-NOTES.md` |
+| Commands & troubleshooting | `docs/COMMANDS-AND-TROUBLESHOOTING.md` |
 
 ## Local commands
 
@@ -58,6 +59,8 @@ npm run dev
 npm run lint
 npm run build
 ```
+
+For menu editing, Git/GitHub recovery, Cloudflare deployment errors, performance checks, automatic safe fixes, and production checklists, read [`docs/COMMANDS-AND-TROUBLESHOOTING.md`](docs/COMMANDS-AND-TROUBLESHOOTING.md).
 
 ## Cloudflare Pages settings
 
@@ -81,4 +84,4 @@ For multi-restaurant expansion, keep reusable UI separate from restaurant config
 
 ## Documentation
 
-Start with [`docs/PROJECT-NOTES.md`](docs/PROJECT-NOTES.md), then read [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and [`docs/CLOUDFLARE.md`](docs/CLOUDFLARE.md).
+Start with [`docs/PROJECT-NOTES.md`](docs/PROJECT-NOTES.md), then read [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`docs/CLOUDFLARE.md`](docs/CLOUDFLARE.md), and [`docs/COMMANDS-AND-TROUBLESHOOTING.md`](docs/COMMANDS-AND-TROUBLESHOOTING.md).
