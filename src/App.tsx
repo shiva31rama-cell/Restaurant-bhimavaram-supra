@@ -36,8 +36,6 @@ const rememberPage = (page: AppPage) => {
 };
 
 function App() {
-  // A fresh QR visit starts at the Signature Picks screen. A normal browser
-  // refresh remembers whether the guest was already on the menu screen.
   const [page, setPage] = useState<AppPage>(getInitialPage);
   const [searchQuery, setSearchQuery] = useState('');
   const [menuFilter, setMenuFilter] = useState<MenuFilter>('all');
@@ -100,6 +98,20 @@ function App() {
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
+  const openCategory = useCallback((categoryId: string) => {
+    setPage('menu');
+    rememberPage('menu');
+    setSelectedItem(null);
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        const section = document.getElementById(categoryId);
+        if (!section) return;
+        const headerOffset = 112;
+        window.scrollTo({ top: Math.max(0, section.getBoundingClientRect().top + window.scrollY - headerOffset), behavior: 'smooth' });
+      });
+    });
+  }, []);
+
   const refreshCurrentPage = useCallback(() => {
     rememberPage(page);
     window.location.reload();
@@ -125,17 +137,18 @@ function App() {
               restaurant={RESTAURANT_INFO}
               categories={MENU_DATA}
               onViewMenu={openMenu}
+              onCategoryClick={openCategory}
               onRefresh={refreshCurrentPage}
               onSpecialItemClick={handleSpecialItemClick}
             />
           ) : (
             <main id="menu" className="w-full max-w-full overflow-x-clip bg-[var(--menu-bg)]">
-              <div className="sticky top-[66px] z-30 border-b border-[#eadfd7] bg-[#fffaf5]/95 px-3 py-1 md:top-[59px]">
+              <div className="sticky top-[66px] z-30 border-b border-[#e6dccd] bg-[#fffdf9]/96 px-3 py-1 md:top-[59px]">
                 <div className="mx-auto flex max-w-6xl items-center justify-between gap-2">
                   <button
                     type="button"
                     onClick={openWelcome}
-                    className="inline-flex items-center gap-1 rounded-full px-2 py-1 text-[9px] font-bold text-[#73594d] transition hover:bg-[#fff0e3] hover:text-[var(--color-primary)]"
+                    className="inline-flex items-center gap-1 rounded-full px-2 py-1 text-[9px] font-bold text-[#665a4d] transition hover:bg-[#f4eee2] hover:text-[var(--color-primary)]"
                   >
                     <ArrowLeft className="h-3 w-3" /> Restaurant Home
                   </button>
@@ -143,15 +156,9 @@ function App() {
               </div>
               <section className="menu-hero">
                 <div className="mx-auto max-w-5xl px-3 py-3 text-center sm:px-5 sm:py-5">
-                  <p className="mb-0.5 text-[7px] font-bold uppercase tracking-[.26em] text-[#bd3024] sm:text-[9px]">
-                    Suprabhath Multi Cuisine Restaurant
-                  </p>
-                  <h1 className="font-display text-[25px] font-bold leading-tight tracking-tight text-[#3b2922] sm:text-[38px]">
-                    Our Menu
-                  </h1>
-                  <p className="mx-auto mt-0.5 max-w-xl text-[9px] leading-4 text-[#8c6d5f] sm:text-[12px]">
-                    Authentic flavours, generous portions and family-style dining in Bhimavaram.
-                  </p>
+                  <p className="mb-0.5 text-[7px] font-bold uppercase tracking-[.26em] text-[#6b7b5c] sm:text-[9px]">Suprabhath Multi Cuisine Restaurant</p>
+                  <h1 className="font-display text-[25px] font-bold leading-tight tracking-tight text-[#263b2c] sm:text-[38px]">Our Menu</h1>
+                  <p className="mx-auto mt-0.5 max-w-xl text-[9px] leading-4 text-[#766b5e] sm:text-[12px]">Authentic flavours, generous portions and family-style dining in Bhimavaram.</p>
                 </div>
               </section>
               <CategoryNavigation
@@ -171,29 +178,18 @@ function App() {
               ) : (
                 <section className="flex min-h-[40vh] items-center justify-center px-5 py-16">
                   <div className="text-center">
-                    <p className="text-xs font-bold uppercase tracking-[.16em] text-[#b78d7a]">Menu search</p>
+                    <p className="text-xs font-bold uppercase tracking-[.16em] text-[#9a8b78]">Menu search</p>
                     <h2 className="font-display mt-2 text-2xl font-bold">No dishes found</h2>
                     <p className="mt-2 text-sm text-[var(--menu-muted)]">Try another dish name or reset the filters.</p>
-                    <button
-                      type="button"
-                      onClick={clearFilters}
-                      className="mt-5 rounded-full bg-[var(--color-primary)] px-5 py-3 text-sm font-bold text-white"
-                    >
-                      Show all dishes
-                    </button>
+                    <button type="button" onClick={clearFilters} className="mt-5 rounded-full bg-[var(--color-primary)] px-5 py-3 text-sm font-bold text-white">Show all dishes</button>
                   </div>
                 </section>
               )}
               {hasActiveFilter && filteredCategories.length > 0 && (
-                <div className="border-t border-[#eadfd7] px-3 py-3">
-                  <div className="mx-auto flex max-w-4xl items-center justify-between rounded-xl border border-[#eadfd7] bg-white px-3 py-2">
-                    <p className="text-xs text-[var(--menu-muted)]">
-                      Showing <strong className="text-[var(--menu-text)]">{totalVisibleItems}</strong>{' '}
-                      {totalVisibleItems === 1 ? 'dish' : 'dishes'}
-                    </p>
-                    <button type="button" onClick={clearFilters} className="text-xs font-bold text-[var(--color-primary)]">
-                      Clear
-                    </button>
+                <div className="border-t border-[#e6dccd] px-3 py-3">
+                  <div className="mx-auto flex max-w-4xl items-center justify-between rounded-xl border border-[#e6dccd] bg-white px-3 py-2">
+                    <p className="text-xs text-[var(--menu-muted)]">Showing <strong className="text-[var(--menu-text)]">{totalVisibleItems}</strong> {totalVisibleItems === 1 ? 'dish' : 'dishes'}</p>
+                    <button type="button" onClick={clearFilters} className="text-xs font-bold text-[var(--color-primary)]">Clear</button>
                   </div>
                 </div>
               )}
