@@ -33,6 +33,17 @@ Customer browser
 
 The browser handles search, Veg/Non-Veg filtering, category navigation, item details, and the current cart experience locally. No database is required for those operations.
 
+## Start here
+
+If you want to understand the complete system before changing anything, read:
+
+- [`docs/SYSTEM-STRUCTURE.md`](docs/SYSTEM-STRUCTURE.md) — complete working structure, data flow, Cloudflare burden, multi-restaurant plan, and current-vs-future status
+- [`docs/PROJECT-NOTES.md`](docs/PROJECT-NOTES.md) — plain-language notes
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — technical architecture
+- [`docs/CLOUDFLARE.md`](docs/CLOUDFLARE.md) — Cloudflare deployment notes
+- [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) — deployment runbook
+- [`docs/COMMANDS-AND-TROUBLESHOOTING.md`](docs/COMMANDS-AND-TROUBLESHOOTING.md) — commands, recovery, and troubleshooting
+
 ## Important locations
 
 | Purpose | Location |
@@ -45,6 +56,7 @@ The browser handles search, Veg/Non-Veg filtering, category navigation, item det
 | Public/deploy assets | `public/` |
 | Cloudflare headers | `public/_headers` |
 | CI | `.github/workflows/ci.yml` |
+| Complete system notes | `docs/SYSTEM-STRUCTURE.md` |
 | Architecture notes | `docs/ARCHITECTURE.md` |
 | Cloudflare notes | `docs/CLOUDFLARE.md` |
 | Deployment runbook | `docs/DEPLOYMENT.md` |
@@ -68,13 +80,16 @@ For menu editing, Git/GitHub recovery, Cloudflare deployment errors, performance
 - Production branch: `main`
 - Build command: `npm run build`
 - Output directory: `dist`
+- Root directory: `/`
 - Node.js: 22 recommended to match CI
 
 The repository already contains `public/_headers` for Cloudflare Pages security and caching rules.
 
+The live Cloudflare account-level Git connection must be verified in the Cloudflare dashboard; repository files alone cannot prove that connection.
+
 ## CI
 
-GitHub Actions validates pull requests and pushes to `main` by installing dependencies, running a high-severity npm audit, running Oxlint, and building the production bundle.
+GitHub Actions validates pushes and pull requests by installing dependencies, running a high-severity npm audit, running Oxlint, and building the production bundle.
 
 ## Future architecture
 
@@ -82,6 +97,6 @@ Dynamic features such as customer feedback/reviews should be added separately th
 
 For multi-restaurant expansion, keep reusable UI separate from restaurant configuration/data so one product architecture can support Classic, Premium, Moderate, Mass, and other visual variants without duplicating business logic.
 
-## Documentation
+## Commercial scope note
 
-Start with [`docs/PROJECT-NOTES.md`](docs/PROJECT-NOTES.md), then read [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`docs/CLOUDFLARE.md`](docs/CLOUDFLARE.md), and [`docs/COMMANDS-AND-TROUBLESHOOTING.md`](docs/COMMANDS-AND-TROUBLESHOOTING.md).
+A quoted restaurant price should match the features actually implemented. A QR menu and static hosting are part of the current product. Live admin editing, cloud menu management, customer reviews, and ratings require the planned dynamic backend and should not be presented as completed until they are implemented and tested.
