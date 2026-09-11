@@ -310,7 +310,7 @@ Production branch: main
 Node.js: 22 recommended
 ```
 
-Cloudflare's current documentation confirms that Git-integrated Pages projects can automatically deploy pushes, create preview deployments, and expose deployment status in GitHub. citeturn0search1turn0search5
+Cloudflare's current Pages documentation supports GitHub/GitLab integration, automatic deployments from connected branches, preview deployments, and GitHub deployment status checks.
 
 **Important:** GitHub files cannot prove that the Cloudflare account-level Git connection is actually installed and connected. That final check must be done in the Cloudflare dashboard.
 
@@ -320,7 +320,7 @@ Cloudflare's current documentation confirms that Git-integrated Pages projects c
 
 For the current static menu, Cloudflare's runtime burden is very small.
 
-A customer opening the menu mostly causes requests for static assets. Cloudflare currently states that static asset requests on Pages are free and unlimited on both Free and paid plans. citeturn0search7
+Static asset requests on Pages are currently free and unlimited on both Free and paid plans.
 
 So the main practical load is:
 
@@ -344,7 +344,7 @@ The biggest practical factors are:
 4. Dynamic API requests if we add Workers/Functions
 5. Database reads/writes if we add D1
 
-Cloudflare Pages currently allows up to 20,000 files on the Free plan and a maximum individual asset size of 25 MiB. citeturn0search11
+Cloudflare Pages currently allows up to 20,000 files on the Free plan and a maximum individual asset size of 25 MiB.
 
 For this project, **image optimization is more important than worrying about normal static customer visits**.
 
