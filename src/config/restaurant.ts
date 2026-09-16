@@ -17,7 +17,9 @@ export const RESTAURANT_INFO: RestaurantConfig = {
   address: '3-1-87, Beside Kishore Petrol Bunk, Undi Road, Bhimavaram - 534202, West Godavari Dist, Andhra Pradesh.',
   phone: '7799066644', secondaryPhone: '8816222239', email: 'suprabhathfoods@gmail.com',
   instagramUrl: 'https://www.instagram.com/suprabhaathfoods/', facebookUrl: 'https://www.facebook.com/Suprabhaath/',
-  googleMapsUrl: 'https://www.google.com/maps/place/Suprabath+Restaurant/@16.5453424,81.5179814,17z/',
+  // Fixed restaurant destination: this is a place/search URL, not a directions URL, so Google Maps
+  // opens Suprabhath Restaurant itself instead of using the customer's current position as the destination.
+  googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Suprabath%20Restaurant%2C%203-1-87%2C%20Beside%20Kishore%20Petrol%20Bunk%2C%20Undi%20Road%2C%20Bhimavaram%2C%20Andhra%20Pradesh%20534202',
   currencySymbol: '₹', currencyCode: 'INR', openingHours: 'Monday – Sunday: 11:00 AM – 11:00 PM',
   specialItemIds: [
     'tandoori-vanjaram',
