@@ -68,7 +68,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "onion-salad",
         name: "Onion Salad",
-        description: "Fresh onion slices served as a simple, crunchy accompaniment.",
+        description:
+          "Fresh onion slices served as a simple, crunchy accompaniment.",
         price: 40,
         isVeg: true,
         isAvailable: true,
@@ -76,7 +77,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "green-salad",
         name: "Green Salad",
-        description: "A refreshing mix of fresh vegetables served as a light salad.",
+        description:
+          "A refreshing mix of fresh vegetables served as a light salad.",
         price: 50,
         isVeg: true,
         isAvailable: true,
@@ -94,7 +96,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "veg-sweet-corn-soup",
         name: "Veg Sweet Corn Soup",
-        description: "A comforting vegetable soup with sweet corn and a light savoury broth.",
+        description:
+          "A comforting vegetable soup with sweet corn and a light savoury broth.",
         fullPrice: 130,
         halfPrice: 180,
         isVeg: true,
@@ -103,7 +106,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "tomato-soup",
         name: "Tomato Soup",
-        description: "A warm, smooth tomato soup with a mildly tangy, savoury flavour.",
+        description:
+          "A warm, smooth tomato soup with a mildly tangy, savoury flavour.",
         fullPrice: 130,
         halfPrice: 180,
         isVeg: true,
@@ -112,7 +116,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "veg-lemon-coriender-soup",
         name: "Veg Lemon Couriender Soup",
-        description: "A light vegetable soup with lemon and coriander for a fresh, zesty finish.",
+        description:
+          "A light vegetable soup with lemon and coriander for a fresh, zesty finish.",
         fullPrice: 130,
         halfPrice: 190,
         isVeg: true,
@@ -130,7 +135,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "veg-dragon-soup",
         name: "Veg Dragon Soup",
-        description: "A spicy Indo-Chinese style vegetable soup with bold, aromatic flavours.",
+        description:
+          "A spicy Indo-Chinese style vegetable soup with bold, aromatic flavours.",
         fullPrice: 130,
         halfPrice: 180,
         isVeg: true,
@@ -139,7 +145,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "veg-noodle-soup",
         name: "Veg Noodle Soup",
-        description: "A comforting vegetable soup with noodles and savoury seasoning.",
+        description:
+          "A comforting vegetable soup with noodles and savoury seasoning.",
         fullPrice: 130,
         halfPrice: 180,
         isVeg: true,
@@ -148,7 +155,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "veg-manchow-soup",
         name: "Veg Manchow Soup",
-        description: "A spicy Indo-Chinese vegetable soup with noodles and aromatic seasoning.",
+        description:
+          "A spicy Indo-Chinese vegetable soup with noodles and aromatic seasoning.",
         fullPrice: 130,
         halfPrice: 180,
         isVeg: true,
@@ -157,7 +165,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "veg-clear-soup",
         name: "Veg Clear Soup",
-        description: "A light, clear vegetable broth with a clean savoury flavour.",
+        description:
+          "A light, clear vegetable broth with a clean savoury flavour.",
         fullPrice: 130,
         halfPrice: 180,
         isVeg: true,
@@ -166,7 +175,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "veg-hot-sour-soup",
         name: "Veg Hot & Sour Soup",
-        description: "A bold soup balancing spicy and tangy flavours with vegetables.",
+        description:
+          "A bold soup balancing spicy and tangy flavours with vegetables.",
         fullPrice: 130,
         halfPrice: 180,
         isVeg: true,
@@ -175,7 +185,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "spicy-lemon-soup",
         name: "Spicy Lemon Soup",
-        description: "A zesty soup combining lemon brightness with a spicy finish.",
+        description:
+          "A zesty soup combining lemon brightness with a spicy finish.",
         fullPrice: 130,
         halfPrice: 190,
         isVeg: true,
@@ -194,7 +205,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "sweet-corn-chicken-soup",
         name: "Sweet Corn Chicken Soup",
-        description: "A comforting chicken soup with sweet corn and a savoury broth.",
+        description:
+          "A comforting chicken soup with sweet corn and a savoury broth.",
         fullPrice: 150,
         halfPrice: 220,
         isVeg: false,
@@ -212,7 +224,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "chkn-dragon-soup",
         name: "CHKN Dragon Soup",
-        description: "A spicy Indo-Chinese style chicken soup with bold flavours.",
+        description:
+          "A spicy Indo-Chinese style chicken soup with bold flavours.",
         fullPrice: 150,
         halfPrice: 220,
         isVeg: false,
@@ -221,7 +234,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "chicken-manchow-soup",
         name: "Chicken Manchow Soup",
-        description: "A hot and spicy chicken soup with vegetables and noodles.",
+        description:
+          "A hot and spicy chicken soup with vegetables and noodles.",
         fullPrice: 150,
         halfPrice: 220,
         isVeg: false,
@@ -230,7 +244,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "sea-food-soup",
         name: "Sea Food Soup",
-        description: "A savoury soup featuring seafood in a warm, aromatic broth.",
+        description:
+          "A savoury soup featuring seafood in a warm, aromatic broth.",
         fullPrice: 160,
         halfPrice: 220,
         isVeg: false,
@@ -248,7 +263,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "chicken-hot-sour-soup",
         name: "Chicken Hot & Sour Soup",
-        description: "A chicken soup with a lively balance of spicy and tangy flavours.",
+        description:
+          "A chicken soup with a lively balance of spicy and tangy flavours.",
         fullPrice: 150,
         halfPrice: 220,
         isVeg: false,
@@ -257,7 +273,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "chi-lemon-coriender-soup",
         name: "CHI Lemon Couriender Soup",
-        description: "A light chicken soup with lemon and coriander for a fresh finish.",
+        description:
+          "A light chicken soup with lemon and coriander for a fresh finish.",
         fullPrice: 150,
         halfPrice: 220,
         isVeg: false,
@@ -266,7 +283,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "mutton-soup",
         name: "Mutton Soup",
-        description: "A hearty, savoury soup featuring mutton in a warming broth.",
+        description:
+          "A hearty, savoury soup featuring mutton in a warming broth.",
         fullPrice: 150,
         halfPrice: 220,
         isVeg: false,
@@ -285,7 +303,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "gobhi-65",
         name: "Gobhi 65",
-        description: "Crispy cauliflower pieces tossed with aromatic spices and herbs.",
+        description:
+          "Crispy cauliflower pieces tossed with aromatic spices and herbs.",
         price: 280,
         isVeg: true,
         isAvailable: true,
@@ -293,7 +312,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "panner-65",
         name: "Panner 65",
-        description: "Crispy paneer pieces tossed with aromatic spices and herbs.",
+        description:
+          "Crispy paneer pieces tossed with aromatic spices and herbs.",
         price: 380,
         isVeg: true,
         isAvailable: true,
@@ -301,7 +321,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "pepper-mushroom",
         name: "Pepper Mushroom",
-        description: "A savoury pepper mushroom starter prepared with aromatic seasoning.",
+        description:
+          "A savoury pepper mushroom starter prepared with aromatic seasoning.",
         price: 380,
         isVeg: true,
         isAvailable: true,
@@ -317,7 +338,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "crispy-corn",
         name: "Crispy Corn",
-        description: "Crispy corn kernels seasoned with savoury spices for a crunchy snack.",
+        description:
+          "Crispy corn kernels seasoned with savoury spices for a crunchy snack.",
         price: 300,
         isVeg: true,
         isAvailable: true,
@@ -325,7 +347,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "minted-veg",
         name: "Minted Veg",
-        description: "A flavourful vegetable starter with a refreshing mint-forward seasoning.",
+        description:
+          "A flavourful vegetable starter with a refreshing mint-forward seasoning.",
         price: 360,
         isVeg: true,
         isAvailable: true,
@@ -333,7 +356,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "baby-corn-manchurian",
         name: "Baby Corn Manchurian",
-        description: "Crispy baby corn tossed in a savoury Indo-Chinese Manchurian sauce.",
+        description:
+          "Crispy baby corn tossed in a savoury Indo-Chinese Manchurian sauce.",
         price: 300,
         isVeg: true,
         isAvailable: true,
@@ -341,7 +365,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "gobhi-manchurian",
         name: "Gobhi Manchurian",
-        description: "Crispy cauliflower tossed in a savoury Indo-Chinese Manchurian sauce.",
+        description:
+          "Crispy cauliflower tossed in a savoury Indo-Chinese Manchurian sauce.",
         price: 270,
         isVeg: true,
         isAvailable: true,
@@ -349,7 +374,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "veg-manchurian",
         name: "Veg Manchurian",
-        description: "Vegetable bites tossed in a savoury Indo-Chinese Manchurian sauce.",
+        description:
+          "Vegetable bites tossed in a savoury Indo-Chinese Manchurian sauce.",
         price: 280,
         isVeg: true,
         isAvailable: true,
@@ -357,7 +383,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "tai-potato",
         name: "Tai Potato",
-        description: "Crispy potato preparation with a savoury, mildly spicy Asian-style seasoning.",
+        description:
+          "Crispy potato preparation with a savoury, mildly spicy Asian-style seasoning.",
         price: 270,
         isVeg: true,
         isAvailable: true,
@@ -365,7 +392,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "chilly-paneer",
         name: "Chilly Paneer",
-        description: "Paneer tossed with chilli, peppers and savoury Indo-Chinese seasoning.",
+        description:
+          "Paneer tossed with chilli, peppers and savoury Indo-Chinese seasoning.",
         price: 380,
         isVeg: true,
         isAvailable: true,
@@ -373,7 +401,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "paneer-man-dry",
         name: "Paneer Man Dry",
-        description: "Dry paneer preparation with a savoury, aromatic Indo-Chinese-style seasoning.",
+        description:
+          "Dry paneer preparation with a savoury, aromatic Indo-Chinese-style seasoning.",
         price: 380,
         isVeg: true,
         isAvailable: true,
@@ -381,7 +410,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "dragon-veg",
         name: "Dragon Veg",
-        description: "Crispy vegetables tossed in a bold, spicy Indo-Chinese style sauce.",
+        description:
+          "Crispy vegetables tossed in a bold, spicy Indo-Chinese style sauce.",
         price: 280,
         isVeg: true,
         isAvailable: true,
@@ -397,7 +427,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "chilli-mushroom",
         name: "Chilli Mushroom",
-        description: "Tender mushrooms tossed with chilli and savoury seasoning.",
+        description:
+          "Tender mushrooms tossed with chilli and savoury seasoning.",
         price: 380,
         isVeg: true,
         isAvailable: true,
@@ -405,7 +436,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "chilli-baby-corn",
         name: "Chilli Baby Corn",
-        description: "Crispy baby corn tossed with chilli, peppers and savoury seasoning.",
+        description:
+          "Crispy baby corn tossed with chilli, peppers and savoury seasoning.",
         price: 300,
         isVeg: true,
         isAvailable: true,
@@ -413,7 +445,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "chilli-gobhi",
         name: "Chilli Gobhi",
-        description: "Crispy cauliflower tossed with chilli, peppers and savoury seasoning.",
+        description:
+          "Crispy cauliflower tossed with chilli, peppers and savoury seasoning.",
         price: 280,
         isVeg: true,
         isAvailable: true,
@@ -421,7 +454,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "mushroom-manchurian",
         name: "Mushroom Manchurian",
-        description: "Mushrooms tossed in a savoury Indo-Chinese Manchurian sauce.",
+        description:
+          "Mushrooms tossed in a savoury Indo-Chinese Manchurian sauce.",
         price: 380,
         isVeg: true,
         isAvailable: true,
@@ -429,7 +463,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "garlic-butter-panner",
         name: "Garlic Butter Panner",
-        description: "Paneer tossed with garlic and buttery seasoning for a rich savoury flavour.",
+        description:
+          "Paneer tossed with garlic and buttery seasoning for a rich savoury flavour.",
         price: 380,
         isVeg: true,
         isAvailable: true,
@@ -445,7 +480,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "crunchy-panner-roll",
         name: "Crunchy Panner Roll",
-        description: "Crispy rolls featuring seasoned paneer with a crunchy exterior.",
+        description:
+          "Crispy rolls featuring seasoned paneer with a crunchy exterior.",
         price: 380,
         isVeg: true,
         isAvailable: true,
@@ -463,7 +499,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "panner-tikka",
         name: "Panner Tikka",
-        description: "Marinated paneer grilled until lightly charred and aromatic.",
+        description:
+          "Marinated paneer grilled until lightly charred and aromatic.",
         price: 420,
         isVeg: true,
         isAvailable: true,
@@ -471,7 +508,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "grilled-pineapple",
         name: "Grilled Pineapple",
-        description: "Pineapple grilled for a lightly caramelised, warm and juicy bite.",
+        description:
+          "Pineapple grilled for a lightly caramelised, warm and juicy bite.",
         price: 380,
         isVeg: true,
         isAvailable: true,
@@ -479,7 +517,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "grilled-fruit",
         name: "Grilled Fruit",
-        description: "Assorted fruit grilled for a warm, lightly caramelised flavour.",
+        description:
+          "Assorted fruit grilled for a warm, lightly caramelised flavour.",
         price: 350,
         isVeg: true,
         isAvailable: true,
@@ -497,7 +536,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "chicken-manchurian-dry",
         name: "Chicken Manchurian Dry",
-        description: "Crispy chicken pieces tossed in a savoury Indo-Chinese Manchurian seasoning.",
+        description:
+          "Crispy chicken pieces tossed in a savoury Indo-Chinese Manchurian seasoning.",
         price: 400,
         isVeg: false,
         isAvailable: true,
@@ -505,7 +545,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "prawn-manchurian-dry",
         name: "Prawn Manchurian Dry",
-        description: "Crispy prawns tossed in a savoury Indo-Chinese Manchurian seasoning.",
+        description:
+          "Crispy prawns tossed in a savoury Indo-Chinese Manchurian seasoning.",
         price: 420,
         isVeg: false,
         isAvailable: true,
@@ -513,7 +554,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "chillu-chicken",
         name: "Chillu Chicken",
-        description: "Chicken prepared with a chilli-forward savoury seasoning.",
+        description:
+          "Chicken prepared with a chilli-forward savoury seasoning.",
         price: 400,
         isVeg: false,
         isAvailable: true,
@@ -537,7 +579,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "chicken-magistick",
         name: "Chicken Magistick",
-        description: "Crispy chicken strips seasoned with bold spices for a savoury bite.",
+        description:
+          "Crispy chicken strips seasoned with bold spices for a savoury bite.",
         price: 400,
         isVeg: false,
         isAvailable: true,
@@ -545,7 +588,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "chicken-555",
         name: "Chicken 555",
-        description: "Crispy chicken pieces tossed with aromatic spices and a bold savoury seasoning.",
+        description:
+          "Crispy chicken pieces tossed with aromatic spices and a bold savoury seasoning.",
         price: 400,
         isVeg: false,
         isAvailable: true,
@@ -553,7 +597,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "pepper-chicken",
         name: "Pepper Chicken",
-        description: "Chicken seasoned with cracked pepper and aromatic spices.",
+        description:
+          "Chicken seasoned with cracked pepper and aromatic spices.",
         price: 400,
         isVeg: false,
         isAvailable: true,
@@ -569,7 +614,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "ginger-chicken",
         name: "Ginger Chicken",
-        description: "Chicken seasoned with ginger and aromatic savoury spices.",
+        description:
+          "Chicken seasoned with ginger and aromatic savoury spices.",
         price: 400,
         isVeg: false,
         isAvailable: true,
@@ -577,7 +623,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "szechwan-chicken",
         name: "Szechwan Chicken",
-        description: "Chicken tossed in a bold, spicy Szechwan-style seasoning.",
+        description:
+          "Chicken tossed in a bold, spicy Szechwan-style seasoning.",
         price: 400,
         isVeg: false,
         isAvailable: true,
@@ -585,7 +632,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "prawn-salt-pepper",
         name: "Prawn Salt & Pepper",
-        description: "Crispy prawns seasoned with salt, pepper and aromatic spices.",
+        description:
+          "Crispy prawns seasoned with salt, pepper and aromatic spices.",
         price: 420,
         isVeg: false,
         isAvailable: true,
@@ -593,7 +641,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "lemon-chicken",
         name: "Lemon Chicken",
-        description: "Chicken with a bright lemony flavour balanced by savoury seasoning.",
+        description:
+          "Chicken with a bright lemony flavour balanced by savoury seasoning.",
         price: 400,
         isVeg: false,
         isAvailable: true,
@@ -601,7 +650,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "yoga-chicken",
         name: "Yoga Chicken",
-        description: "A signature chicken preparation with a savoury, aromatic flavour.",
+        description:
+          "A signature chicken preparation with a savoury, aromatic flavour.",
         price: 380,
         isVeg: false,
         isAvailable: true,
@@ -609,7 +659,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "chicken-lollypop",
         name: "Chicken Lollypop",
-        description: "Crispy chicken lollipop pieces prepared as a spicy, savoury starter.",
+        description:
+          "Crispy chicken lollipop pieces prepared as a spicy, savoury starter.",
         price: 390,
         isVeg: false,
         isAvailable: true,
@@ -617,7 +668,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "fried-wings",
         name: "Fried Wings",
-        description: "Crispy fried chicken wings seasoned with aromatic spices.",
+        description:
+          "Crispy fried chicken wings seasoned with aromatic spices.",
         price: 390,
         isVeg: false,
         isAvailable: true,
@@ -625,7 +677,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "kango-chicken-full",
         name: "Kango Chicken Full",
-        description: "A savoury kango chicken full starter prepared with aromatic seasoning.",
+        description:
+          "A savoury kango chicken full starter prepared with aromatic seasoning.",
         price: 520,
         isVeg: false,
         isAvailable: true,
@@ -633,7 +686,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "kango-chicken-half",
         name: "Kango Chicken Half",
-        description: "A savoury kango chicken half starter prepared with aromatic seasoning.",
+        description:
+          "A savoury kango chicken half starter prepared with aromatic seasoning.",
         price: 330,
         isVeg: false,
         isAvailable: true,
@@ -641,7 +695,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "bhimavaram-chicken-full",
         name: "Bhimavaram Chicken Full",
-        description: "A savoury bhimavaram chicken full starter prepared with aromatic seasoning.",
+        description:
+          "A savoury bhimavaram chicken full starter prepared with aromatic seasoning.",
         price: 530,
         isVeg: false,
         isAvailable: true,
@@ -649,7 +704,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "bhimavaram-chicken-half",
         name: "Bhimavaram Chicken Half",
-        description: "A savoury bhimavaram chicken half starter prepared with aromatic seasoning.",
+        description:
+          "A savoury bhimavaram chicken half starter prepared with aromatic seasoning.",
         price: 350,
         isVeg: false,
         isAvailable: true,
@@ -657,7 +713,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "suprem-chicken",
         name: "Suprem Chicken",
-        description: "A signature chicken preparation with a rich, savoury flavour.",
+        description:
+          "A signature chicken preparation with a rich, savoury flavour.",
         price: 400,
         isVeg: false,
         isAvailable: true,
@@ -665,7 +722,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "chilli-fish",
         name: "Chilli Fish",
-        description: "Crispy fish tossed with chilli, peppers and savoury seasoning.",
+        description:
+          "Crispy fish tossed with chilli, peppers and savoury seasoning.",
         price: 410,
         isVeg: false,
         isAvailable: true,
@@ -681,7 +739,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "chicken-nakmakhai",
         name: "Chicken Nakmakhai",
-        description: "A signature chicken preparation with bold, savoury seasoning.",
+        description:
+          "A signature chicken preparation with bold, savoury seasoning.",
         price: 420,
         isVeg: false,
         isAvailable: true,
@@ -697,7 +756,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "unique-chicken",
         name: "Unique Chicken",
-        description: "A signature chicken preparation with bold, savoury flavours.",
+        description:
+          "A signature chicken preparation with bold, savoury flavours.",
         price: 420,
         isVeg: false,
         isAvailable: true,
@@ -705,7 +765,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "egg-chilli",
         name: "Egg Chilli",
-        description: "Egg pieces tossed with chilli, peppers and savoury Indo-Chinese seasoning.",
+        description:
+          "Egg pieces tossed with chilli, peppers and savoury Indo-Chinese seasoning.",
         price: 290,
         isVeg: false,
         isAvailable: true,
@@ -721,7 +782,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "dragon-chicken",
         name: "Dragon Chicken",
-        description: "Crispy chicken tossed in a bold, spicy garlic-chilli style sauce.",
+        description:
+          "Crispy chicken tossed in a bold, spicy garlic-chilli style sauce.",
         price: 420,
         isVeg: false,
         isAvailable: true,
@@ -729,7 +791,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "spicy-fried-prawn",
         name: "Spicy Fried Prawn",
-        description: "Crispy fried prawns tossed with spicy aromatic seasoning.",
+        description:
+          "Crispy fried prawns tossed with spicy aromatic seasoning.",
         price: 460,
         isVeg: false,
         isAvailable: true,
@@ -737,7 +800,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "lovely-chicken",
         name: "Lovely Chicken",
-        description: "A signature chicken preparation with a savoury, aromatic flavour.",
+        description:
+          "A signature chicken preparation with a savoury, aromatic flavour.",
         price: 400,
         isVeg: false,
         isAvailable: true,
@@ -745,7 +809,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "malaysian-chicken",
         name: "Malaysian Chicken",
-        description: "Chicken prepared with a savoury Malaysian-style seasoning.",
+        description:
+          "Chicken prepared with a savoury Malaysian-style seasoning.",
         price: 400,
         isVeg: false,
         isAvailable: true,
@@ -753,7 +818,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "chicken-spring-roll",
         name: "Chicken Spring Roll",
-        description: "Crispy rolls filled with seasoned chicken and vegetables.",
+        description:
+          "Crispy rolls filled with seasoned chicken and vegetables.",
         price: 420,
         isVeg: false,
         isAvailable: true,
@@ -761,7 +827,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "cashew-chicken",
         name: "Cashew Chicken",
-        description: "Tender chicken combined with cashews in a savoury, aromatic preparation.",
+        description:
+          "Tender chicken combined with cashews in a savoury, aromatic preparation.",
         price: 420,
         isVeg: false,
         isAvailable: true,
@@ -793,7 +860,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "chicken-65",
         name: "Chicken 65",
-        description: "Crispy fried chicken pieces tossed with aromatic spices and herbs.",
+        description:
+          "Crispy fried chicken pieces tossed with aromatic spices and herbs.",
         price: 400,
         isVeg: false,
         isAvailable: true,
@@ -801,7 +869,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "chicken-dragon-roll",
         name: "Chicken Dragon Roll",
-        description: "Crispy rolls filled with seasoned chicken in a bold, spicy style.",
+        description:
+          "Crispy rolls filled with seasoned chicken in a bold, spicy style.",
         price: 400,
         isVeg: false,
         isAvailable: true,
@@ -819,7 +888,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "tandoori-chicken",
         name: "Tandoori Chicken",
-        description: "Juicy marinated chicken roasted in a tandoor for smoky, spiced flavours.",
+        description:
+          "Juicy marinated chicken roasted in a tandoor for smoky, spiced flavours.",
         fullPrice: 650,
         halfPrice: 350,
         isVeg: false,
@@ -828,7 +898,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "murgh-nizami-kabab",
         name: "Murgh Nizami Kabab",
-        description: "Tender chicken kebab prepared with aromatic spices in a rich, savoury style.",
+        description:
+          "Tender chicken kebab prepared with aromatic spices in a rich, savoury style.",
         fullPrice: 530,
         halfPrice: 270,
         isVeg: false,
@@ -837,7 +908,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "tangdi-kabab",
         name: "Tangdi Kabab",
-        description: "Juicy chicken drumsticks marinated with aromatic spices and cooked until tender.",
+        description:
+          "Juicy chicken drumsticks marinated with aromatic spices and cooked until tender.",
         fullPrice: 400,
         halfPrice: 220,
         isVeg: false,
@@ -846,7 +918,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "chicken-tikka",
         name: "Chicken Tikka",
-        description: "Marinated chicken pieces grilled until lightly charred and aromatic.",
+        description:
+          "Marinated chicken pieces grilled until lightly charred and aromatic.",
         price: 400,
         isVeg: false,
         isAvailable: true,
@@ -854,7 +927,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "chicken-malai-tikka",
         name: "Chicken Malai Tikka",
-        description: "Tender chicken marinated in a creamy, aromatic seasoning and grilled.",
+        description:
+          "Tender chicken marinated in a creamy, aromatic seasoning and grilled.",
         price: 420,
         isVeg: false,
         isAvailable: true,
@@ -862,7 +936,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "tandoori-pomfret",
         name: "Tandoori Pomfret",
-        description: "Pomfret marinated with aromatic spices and cooked in the tandoor.",
+        description:
+          "Pomfret marinated with aromatic spices and cooked in the tandoor.",
         priceLabel: "As per size",
         isVeg: false,
         isAvailable: true,
@@ -870,7 +945,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "fish-tikka",
         name: "Fish Tikka",
-        description: "Marinated fish pieces grilled until lightly charred and aromatic.",
+        description:
+          "Marinated fish pieces grilled until lightly charred and aromatic.",
         price: 420,
         isVeg: false,
         isAvailable: true,
@@ -878,7 +954,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "tandoori-vanjaram",
         name: "Tandoori Vanjaram",
-        description: "Vanjaram fish marinated with aromatic spices and cooked in the tandoor.",
+        description:
+          "Vanjaram fish marinated with aromatic spices and cooked in the tandoor.",
         priceLabel: "As per size",
         isVeg: false,
         isAvailable: true,
@@ -886,7 +963,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "tandoori-prawn",
         name: "Tandoori Prawn",
-        description: "Prawns marinated with aromatic spices and cooked in the tandoor.",
+        description:
+          "Prawns marinated with aromatic spices and cooked in the tandoor.",
         priceLabel: "As per size",
         isVeg: false,
         isAvailable: true,
@@ -894,7 +972,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "badami-chicken-kabab",
         name: "Badami Chicken Kabab",
-        description: "Tender chicken kebab with aromatic seasoning and a nutty badami-style finish.",
+        description:
+          "Tender chicken kebab with aromatic seasoning and a nutty badami-style finish.",
         price: 450,
         isVeg: false,
         isAvailable: true,
@@ -936,7 +1015,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "butter-paratha",
         name: "Butter Paratha",
-        description: "Layered paratha finished with butter for a rich, flaky bite.",
+        description:
+          "Layered paratha finished with butter for a rich, flaky bite.",
         price: 70,
         isVeg: true,
         isAvailable: true,
@@ -944,7 +1024,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "garlic-naan",
         name: "Garlic Naan",
-        description: "Soft naan topped with aromatic garlic and baked until lightly crisp.",
+        description:
+          "Soft naan topped with aromatic garlic and baked until lightly crisp.",
         price: 70,
         isVeg: true,
         isAvailable: true,
@@ -952,7 +1033,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "butter-naan",
         name: "Butter Naan",
-        description: "Soft naan finished with butter for a rich, tender texture.",
+        description:
+          "Soft naan finished with butter for a rich, tender texture.",
         price: 60,
         isVeg: true,
         isAvailable: true,
@@ -976,7 +1058,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "kulcha",
         name: "Kulcha",
-        description: "Soft leavened Indian flatbread with a lightly crisp surface.",
+        description:
+          "Soft leavened Indian flatbread with a lightly crisp surface.",
         price: 60,
         isVeg: true,
         isAvailable: true,
@@ -984,7 +1067,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "panjabi-naan",
         name: "Panjabi Naan",
-        description: "Soft Punjabi-style naan baked for a warm, lightly charred finish.",
+        description:
+          "Soft Punjabi-style naan baked for a warm, lightly charred finish.",
         price: 50,
         isVeg: true,
         isAvailable: true,
@@ -1000,7 +1084,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "roti",
         name: "Roti",
-        description: "Soft Indian flatbread cooked until lightly crisp around the edges.",
+        description:
+          "Soft Indian flatbread cooked until lightly crisp around the edges.",
         price: 40,
         isVeg: true,
         isAvailable: true,
@@ -1024,7 +1109,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "mogalai-naan",
         name: "Mogalai Naan",
-        description: "Rich, soft naan prepared in a Mughlai-style presentation.",
+        description:
+          "Rich, soft naan prepared in a Mughlai-style presentation.",
         price: 80,
         isVeg: true,
         isAvailable: true,
@@ -1058,7 +1144,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "methi-chaman",
         name: "Methi Chaman",
-        description: "A rich vegetarian curry featuring methi and a creamy, aromatic gravy.",
+        description:
+          "A rich vegetarian curry featuring methi and a creamy, aromatic gravy.",
         price: 370,
         isVeg: true,
         isAvailable: true,
@@ -1098,7 +1185,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "tomato-cashew-curry",
         name: "Tomato Cashew Curry",
-        description: "Tomato and cashews combined in a rich, mildly spiced curry.",
+        description:
+          "Tomato and cashews combined in a rich, mildly spiced curry.",
         price: 350,
         isVeg: true,
         isAvailable: true,
@@ -1106,7 +1194,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "mix-veg-curry",
         name: "Mix Veg Curry",
-        description: "Mixed vegetables cooked together in a flavourful, spiced gravy.",
+        description:
+          "Mixed vegetables cooked together in a flavourful, spiced gravy.",
         price: 350,
         isVeg: true,
         isAvailable: true,
@@ -1146,7 +1235,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "paneer-sahi-kurma",
         name: "Paneer Sahi Kurma",
-        description: "Paneer cooked in a rich, creamy and mildly spiced kurma gravy.",
+        description:
+          "Paneer cooked in a rich, creamy and mildly spiced kurma gravy.",
         price: 380,
         isVeg: true,
         isAvailable: true,
@@ -1154,7 +1244,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "paneer-ki-koffty",
         name: "Paneer Ki Koffty",
-        description: "Soft paneer-based kofta dumplings served in a rich gravy.",
+        description:
+          "Soft paneer-based kofta dumplings served in a rich gravy.",
         price: 370,
         isVeg: true,
         isAvailable: true,
@@ -1170,7 +1261,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "paneer-tikka-masala",
         name: "Paneer Tikka Masala",
-        description: "Grilled paneer pieces simmered in a rich, spiced masala gravy.",
+        description:
+          "Grilled paneer pieces simmered in a rich, spiced masala gravy.",
         price: 380,
         isVeg: true,
         isAvailable: true,
@@ -1186,7 +1278,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "sup-sp-veg-curry",
         name: "Sup SP Veg Curry",
-        description: "A signature mixed-vegetable curry with a rich, savoury flavour.",
+        description:
+          "A signature mixed-vegetable curry with a rich, savoury flavour.",
         price: 310,
         isVeg: true,
         isAvailable: true,
@@ -1194,7 +1287,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "veg-kundan-kasa-curry",
         name: "Veg Kundan Kasa Curry",
-        description: "A rich, aromatic vegetable curry prepared in a spiced gravy.",
+        description:
+          "A rich, aromatic vegetable curry prepared in a spiced gravy.",
         price: 270,
         isVeg: true,
         isAvailable: true,
@@ -1210,7 +1304,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "paneer-shabnam-curry",
         name: "Paneer Shabnam Curry",
-        description: "Paneer cooked in a rich, aromatic curry with a creamy finish.",
+        description:
+          "Paneer cooked in a rich, aromatic curry with a creamy finish.",
         price: 330,
         isVeg: true,
         isAvailable: true,
@@ -1218,7 +1313,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "capsicum-paneer-curry",
         name: "Capsicum Paneer Curry",
-        description: "Paneer and capsicum cooked together in a flavourful curry.",
+        description:
+          "Paneer and capsicum cooked together in a flavourful curry.",
         price: 320,
         isVeg: true,
         isAvailable: true,
@@ -1226,7 +1322,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "plain-palak",
         name: "Plain Palak",
-        description: "A simple spinach preparation with a smooth, savoury flavour.",
+        description:
+          "A simple spinach preparation with a smooth, savoury flavour.",
         price: 280,
         isVeg: true,
         isAvailable: true,
@@ -1234,7 +1331,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "paneer-kadai-masala",
         name: "Paneer Kadai Masala",
-        description: "Paneer cooked with aromatic spices in a kadai-style masala gravy.",
+        description:
+          "Paneer cooked with aromatic spices in a kadai-style masala gravy.",
         price: 370,
         isVeg: true,
         isAvailable: true,
@@ -1242,7 +1340,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "veg-kolapuri",
         name: "Veg Kolapuri",
-        description: "Mixed vegetables cooked in a bold, spicy Kolhapuri-style gravy.",
+        description:
+          "Mixed vegetables cooked in a bold, spicy Kolhapuri-style gravy.",
         price: 290,
         isVeg: true,
         isAvailable: true,
@@ -1266,7 +1365,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "aloo-gobi",
         name: "Aloo Gobi",
-        description: "Potato and cauliflower cooked with aromatic Indian spices.",
+        description:
+          "Potato and cauliflower cooked with aromatic Indian spices.",
         price: 270,
         isVeg: true,
         isAvailable: true,
@@ -1274,7 +1374,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "dal-tadaka",
         name: "Dal Tadaka",
-        description: "Lentils tempered with aromatic spices for a warm, comforting flavour.",
+        description:
+          "Lentils tempered with aromatic spices for a warm, comforting flavour.",
         price: 240,
         isVeg: true,
         isAvailable: true,
@@ -1292,7 +1393,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "cashew-chicken-curry",
         name: "Cashew Chicken Curry",
-        description: "Tender chicken cooked in a rich, nutty cashew gravy with aromatic spices.",
+        description:
+          "Tender chicken cooked in a rich, nutty cashew gravy with aromatic spices.",
         price: 400,
         isVeg: false,
         isAvailable: true,
@@ -1300,7 +1402,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "hyd-chi-curry-bone",
         name: "Hyd Chi Curry Bone",
-        description: "Chicken with bone cooked in a rich, spiced Hyderabadi-style curry.",
+        description:
+          "Chicken with bone cooked in a rich, spiced Hyderabadi-style curry.",
         price: 400,
         isVeg: false,
         isAvailable: true,
@@ -1308,7 +1411,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "mutton-mogalai-curry",
         name: "Mutton Mogalai Curry",
-        description: "Tender mutton cooked in a rich, aromatic Mughlai-style gravy.",
+        description:
+          "Tender mutton cooked in a rich, aromatic Mughlai-style gravy.",
         price: 480,
         isVeg: false,
         isAvailable: true,
@@ -1316,7 +1420,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "chicken-mogalai-curry",
         name: "Chicken Mogalai Curry",
-        description: "Tender chicken cooked in a rich, aromatic Mughlai-style gravy.",
+        description:
+          "Tender chicken cooked in a rich, aromatic Mughlai-style gravy.",
         price: 400,
         isVeg: false,
         isAvailable: true,
@@ -1324,7 +1429,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "chi-rogan-josh",
         name: "Chi Rogan Josh",
-        description: "Chicken cooked in a rich, aromatic Rogan Josh-style gravy.",
+        description:
+          "Chicken cooked in a rich, aromatic Rogan Josh-style gravy.",
         price: 410,
         isVeg: false,
         isAvailable: true,
@@ -1332,7 +1438,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "hyd-chi-curry-bl",
         name: "Hyd Chi Curry B/L",
-        description: "Hyd Chi Curry B/L prepared as a rich, savoury main-course dish.",
+        description:
+          "Hyd Chi Curry B/L prepared as a rich, savoury main-course dish.",
         price: 410,
         isVeg: false,
         isAvailable: true,
@@ -1340,7 +1447,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "chicken-afgani",
         name: "Chicken Afgani",
-        description: "Tender chicken prepared in a rich, creamy Afghani-style seasoning.",
+        description:
+          "Tender chicken prepared in a rich, creamy Afghani-style seasoning.",
         price: 380,
         isVeg: false,
         isAvailable: true,
@@ -1356,7 +1464,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "murgi-masala",
         name: "Murgi Masala",
-        description: "Chicken with bone cooked in a spicy, aromatic masala gravy.",
+        description:
+          "Chicken with bone cooked in a spicy, aromatic masala gravy.",
         price: 410,
         isVeg: false,
         isAvailable: true,
@@ -1364,7 +1473,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "egg-burji",
         name: "Egg Burji",
-        description: "Scrambled egg cooked with aromatic spices for a savoury, comforting dish.",
+        description:
+          "Scrambled egg cooked with aromatic spices for a savoury, comforting dish.",
         price: 260,
         isVeg: false,
         isAvailable: true,
@@ -1388,7 +1498,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "mutton-rogan-josh",
         name: "Mutton Rogan Josh",
-        description: "Tender mutton cooked in a rich, aromatic Rogan Josh-style gravy.",
+        description:
+          "Tender mutton cooked in a rich, aromatic Rogan Josh-style gravy.",
         price: 510,
         isVeg: false,
         isAvailable: true,
@@ -1396,7 +1507,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "mutton-keema-masala",
         name: "Mutton Keema Masala",
-        description: "Minced mutton cooked with aromatic spices in a rich masala.",
+        description:
+          "Minced mutton cooked with aromatic spices in a rich masala.",
         price: 500,
         isVeg: false,
         isAvailable: true,
@@ -1404,7 +1516,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "mutton-curry-bl",
         name: "Mutton Curry B/L",
-        description: "Mutton Curry B/L prepared as a rich, savoury main-course dish.",
+        description:
+          "Mutton Curry B/L prepared as a rich, savoury main-course dish.",
         price: 500,
         isVeg: false,
         isAvailable: true,
@@ -1420,7 +1533,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "prawn-pepper-masala",
         name: "Prawn Pepper Masala",
-        description: "Prawns cooked with pepper and aromatic spices in a rich masala.",
+        description:
+          "Prawns cooked with pepper and aromatic spices in a rich masala.",
         price: 400,
         isVeg: false,
         isAvailable: true,
@@ -1444,7 +1558,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "pepper-chicken-masala",
         name: "Pepper Chicken Masala",
-        description: "Chicken cooked with pepper and aromatic spices in a rich masala gravy.",
+        description:
+          "Chicken cooked with pepper and aromatic spices in a rich masala gravy.",
         price: 400,
         isVeg: false,
         isAvailable: true,
@@ -1452,7 +1567,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "chicken-tikka-masala",
         name: "Chicken Tikka Masala",
-        description: "Grilled chicken pieces simmered in a rich, spiced tomato-based masala.",
+        description:
+          "Grilled chicken pieces simmered in a rich, spiced tomato-based masala.",
         price: 420,
         isVeg: false,
         isAvailable: true,
@@ -1460,7 +1576,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "butter-chicken",
         name: "Butter Chicken",
-        description: "Tender chicken cooked in a rich, creamy tomato-butter gravy.",
+        description:
+          "Tender chicken cooked in a rich, creamy tomato-butter gravy.",
         price: 410,
         isVeg: false,
         isAvailable: true,
@@ -1468,7 +1585,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "kadai-chicken",
         name: "Kadai Chicken",
-        description: "Chicken cooked in a spicy tomato-onion kadai-style gravy with aromatic spices.",
+        description:
+          "Chicken cooked in a spicy tomato-onion kadai-style gravy with aromatic spices.",
         price: 400,
         isVeg: false,
         isAvailable: true,
@@ -1476,7 +1594,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "chi-curry-bl",
         name: "Chi Curry B/L",
-        description: "Chi Curry B/L prepared as a rich, savoury main-course dish.",
+        description:
+          "Chi Curry B/L prepared as a rich, savoury main-course dish.",
         price: 400,
         isVeg: false,
         isAvailable: true,
@@ -1500,7 +1619,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "mutton-curry-bones",
         name: "Mutton Curry Bones",
-        description: "Mutton with bones cooked in a hearty, spiced curry gravy.",
+        description:
+          "Mutton with bones cooked in a hearty, spiced curry gravy.",
         price: 480,
         isVeg: false,
         isAvailable: true,
@@ -1518,7 +1638,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "dilkush-biryani",
         name: "Dilkush Biryani",
-        description: "Fragrant biryani rice prepared with spiced meat and aromatic seasonings.",
+        description:
+          "Fragrant biryani rice prepared with spiced meat and aromatic seasonings.",
         price: 580,
         isVeg: false,
         isAvailable: true,
@@ -1526,7 +1647,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "premium-dilkush-biryani",
         name: "Premium Dilkush Biryani",
-        description: "A premium-style biryani featuring fragrant rice, spiced meat and aromatic seasonings.",
+        description:
+          "A premium-style biryani featuring fragrant rice, spiced meat and aromatic seasonings.",
         price: 650,
         isVeg: false,
         isAvailable: true,
@@ -1542,7 +1664,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "premium-gunturu-biryani",
         name: "Premium Gunturu Biryani",
-        description: "A premium Guntur-style biryani with fragrant rice and bold spices.",
+        description:
+          "A premium Guntur-style biryani with fragrant rice and bold spices.",
         price: 650,
         isVeg: false,
         isAvailable: true,
@@ -1550,7 +1673,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "kabab-biryani-3-pcs",
         name: "Kabab Biryani 3 Pcs",
-        description: "Fragrant biryani rice served with three pieces of seasoned kabab.",
+        description:
+          "Fragrant biryani rice served with three pieces of seasoned kabab.",
         price: 420,
         isVeg: false,
         isAvailable: true,
@@ -1558,7 +1682,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "mutton-keema-biryani",
         name: "Mutton Keema Biryani",
-        description: "Fragrant biryani rice combined with seasoned minced mutton.",
+        description:
+          "Fragrant biryani rice combined with seasoned minced mutton.",
         price: 550,
         isVeg: false,
         isAvailable: true,
@@ -1566,7 +1691,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "mutton-biryani-boneless",
         name: "Mutton Biryani Boneless",
-        description: "Fragrant biryani rice layered with tender boneless mutton and aromatic spices.",
+        description:
+          "Fragrant biryani rice layered with tender boneless mutton and aromatic spices.",
         price: 520,
         isVeg: false,
         isAvailable: true,
@@ -1574,7 +1700,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "mini-mutton-biryani-boneless",
         name: "Mini Mutton Biryani Boneless",
-        description: "A smaller portion of fragrant biryani rice with tender boneless mutton.",
+        description:
+          "A smaller portion of fragrant biryani rice with tender boneless mutton.",
         price: 420,
         isVeg: false,
         isAvailable: true,
@@ -1582,7 +1709,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "mix-biryani",
         name: "Mix Biryani",
-        description: "A mixed biryani combining fragrant rice with a variety of savoury meat flavours.",
+        description:
+          "A mixed biryani combining fragrant rice with a variety of savoury meat flavours.",
         price: 480,
         isVeg: false,
         isAvailable: true,
@@ -1590,7 +1718,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "egg-biryani",
         name: "Egg Biryani",
-        description: "Fragrant biryani rice layered with seasoned egg and aromatic spices.",
+        description:
+          "Fragrant biryani rice layered with seasoned egg and aromatic spices.",
         price: 320,
         isVeg: false,
         isAvailable: true,
@@ -1598,7 +1727,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "special-prawn-biryani",
         name: "Special Prawn Biryani",
-        description: "Fragrant biryani rice layered with seasoned prawns and aromatic spices.",
+        description:
+          "Fragrant biryani rice layered with seasoned prawns and aromatic spices.",
         price: 400,
         isVeg: false,
         isAvailable: true,
@@ -1606,7 +1736,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "fish-biryani",
         name: "Fish Biryani",
-        description: "Fragrant biryani rice layered with seasoned fish and aromatic spices.",
+        description:
+          "Fragrant biryani rice layered with seasoned fish and aromatic spices.",
         price: 380,
         isVeg: false,
         isAvailable: true,
@@ -1614,7 +1745,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "chicken-dum-biryani",
         name: "Chicken Dum Biryani",
-        description: "Fragrant rice layered with spiced chicken and slow-cooked in dum style.",
+        description:
+          "Fragrant rice layered with spiced chicken and slow-cooked in dum style.",
         price: 380,
         isVeg: false,
         isAvailable: true,
@@ -1622,7 +1754,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "hyderabad-chicken-fp-biryani",
         name: "Hyderabad Chicken F/P Biryani",
-        description: "Fragrant Hyderabadi-style biryani served with a chicken fry piece.",
+        description:
+          "Fragrant Hyderabadi-style biryani served with a chicken fry piece.",
         price: 420,
         isVeg: false,
         isAvailable: true,
@@ -1630,7 +1763,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "jumbo-prawns-biryani",
         name: "Jumbo Prawns Biryani",
-        description: "Fragrant biryani rice layered with seasoned jumbo prawns and aromatic spices.",
+        description:
+          "Fragrant biryani rice layered with seasoned jumbo prawns and aromatic spices.",
         price: 520,
         isVeg: false,
         isAvailable: true,
@@ -1638,7 +1772,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "konaseema-chicken-biryani",
         name: "Konaseema Chicken Biryani",
-        description: "Aromatic chicken biryani inspired by the bold flavours of Konaseema cuisine.",
+        description:
+          "Aromatic chicken biryani inspired by the bold flavours of Konaseema cuisine.",
         price: 450,
         isVeg: false,
         isAvailable: true,
@@ -1646,7 +1781,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "kabab-biryani-2-pcs",
         name: "Kabab Biryani 2 Pcs",
-        description: "Fragrant biryani rice served with two pieces of seasoned kabab.",
+        description:
+          "Fragrant biryani rice served with two pieces of seasoned kabab.",
         price: 350,
         isVeg: false,
         isAvailable: true,
@@ -1654,7 +1790,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "special-egg-biryani",
         name: "Special Egg Biryani",
-        description: "Fragrant biryani rice prepared with seasoned egg and aromatic spices.",
+        description:
+          "Fragrant biryani rice prepared with seasoned egg and aromatic spices.",
         price: 350,
         isVeg: false,
         isAvailable: true,
@@ -1662,7 +1799,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "chicken-jumbo-biryani",
         name: "Chicken Jumbo Biryani",
-        description: "A generous biryani featuring fragrant rice, tender chicken and aromatic spices.",
+        description:
+          "A generous biryani featuring fragrant rice, tender chicken and aromatic spices.",
         price: 650,
         isVeg: false,
         isAvailable: true,
@@ -1670,7 +1808,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "prawn-biryani",
         name: "Prawn Biryani",
-        description: "Fragrant biryani rice layered with seasoned prawns and aromatic spices.",
+        description:
+          "Fragrant biryani rice layered with seasoned prawns and aromatic spices.",
         price: 380,
         isVeg: false,
         isAvailable: true,
@@ -1678,7 +1817,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "mini-prawn-biryani",
         name: "Mini Prawn Biryani",
-        description: "A smaller portion of fragrant biryani rice with seasoned prawns.",
+        description:
+          "A smaller portion of fragrant biryani rice with seasoned prawns.",
         price: 300,
         isVeg: false,
         isAvailable: true,
@@ -1686,7 +1826,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "mutton-mogalai-biryani",
         name: "Mutton Mogalai Biryani",
-        description: "Fragrant biryani rice prepared with mutton and rich Mughlai-style spices.",
+        description:
+          "Fragrant biryani rice prepared with mutton and rich Mughlai-style spices.",
         price: 520,
         isVeg: false,
         isAvailable: true,
@@ -1694,7 +1835,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "chicken-joint-biryani",
         name: "Chicken Joint Biryani",
-        description: "Fragrant biryani rice served with a seasoned chicken joint.",
+        description:
+          "Fragrant biryani rice served with a seasoned chicken joint.",
         price: 350,
         isVeg: false,
         isAvailable: true,
@@ -1702,7 +1844,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "chicken-mogalai-biryani",
         name: "Chicken Mogalai Biryani",
-        description: "Fragrant biryani rice prepared with chicken and rich Mughlai-style spices.",
+        description:
+          "Fragrant biryani rice prepared with chicken and rich Mughlai-style spices.",
         price: 380,
         isVeg: false,
         isAvailable: true,
@@ -1710,7 +1853,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "mini-chicken-dum-fry-biryani",
         name: "Mini Chicken Dum/Fry Biryani",
-        description: "A smaller biryani portion featuring chicken prepared in dum/fry style.",
+        description:
+          "A smaller biryani portion featuring chicken prepared in dum/fry style.",
         price: 230,
         isVeg: false,
         isAvailable: true,
@@ -1718,7 +1862,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "chicken-fry-piece-biryani",
         name: "Chicken Fry Piece Biryani",
-        description: "Fragrant biryani rice served with a crispy, seasoned chicken fry piece.",
+        description:
+          "Fragrant biryani rice served with a crispy, seasoned chicken fry piece.",
         price: 380,
         isVeg: false,
         isAvailable: true,
@@ -1726,7 +1871,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "mutton-dilkush",
         name: "Mutton Dilkush",
-        description: "A rich signature mutton preparation served in Dilkush-style.",
+        description:
+          "A rich signature mutton preparation served in Dilkush-style.",
         price: 1050,
         isVeg: false,
         isAvailable: true,
@@ -1734,7 +1880,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "bvrm-mutton-fp-biryani-bones",
         name: "BVRM Mutton F/P Biryani Bones",
-        description: "Bhimavaram-style mutton biryani featuring bone-in meat and fragrant rice.",
+        description:
+          "Bhimavaram-style mutton biryani featuring bone-in meat and fragrant rice.",
         price: 490,
         isVeg: false,
         isAvailable: true,
@@ -1752,7 +1899,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "chitti-mutyalu-chicken-bir",
         name: "Chitti Mutyalu Chicken Bir",
-        description: "Fragrant Chitti Mutyalu rice prepared with seasoned chicken.",
+        description:
+          "Fragrant Chitti Mutyalu rice prepared with seasoned chicken.",
         price: 380,
         isVeg: false,
         isAvailable: true,
@@ -1760,7 +1908,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "mini-chitti-mutyalu-chicken-bir",
         name: "Mini Chitti Mutyalu Chicken Bir",
-        description: "A smaller Chitti Mutyalu rice preparation with seasoned chicken.",
+        description:
+          "A smaller Chitti Mutyalu rice preparation with seasoned chicken.",
         price: 230,
         isVeg: false,
         isAvailable: true,
@@ -1768,7 +1917,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "raju-gari-kodi-pulav",
         name: "Raju Gari Kodi Pulav",
-        description: "A flavourful chicken pulav prepared with aromatic rice and traditional spices.",
+        description:
+          "A flavourful chicken pulav prepared with aromatic rice and traditional spices.",
         price: 380,
         isVeg: false,
         isAvailable: true,
@@ -1776,7 +1926,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "rayalaseema-kodi-pulav",
         name: "Rayalaseema Kodi Pulav",
-        description: "A bold Rayalaseema-style chicken pulav with aromatic spices.",
+        description:
+          "A bold Rayalaseema-style chicken pulav with aromatic spices.",
         price: 600,
         isVeg: false,
         isAvailable: true,
@@ -1794,7 +1945,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "cashew-biryani",
         name: "Cashew Biryani",
-        description: "Fragrant biryani rice prepared with cashews and aromatic spices.",
+        description:
+          "Fragrant biryani rice prepared with cashews and aromatic spices.",
         price: 420,
         isVeg: true,
         isAvailable: true,
@@ -1802,7 +1954,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "sup-spl-vg-biryani",
         name: "Sup Spl VG Biryani",
-        description: "A signature vegetarian biryani with fragrant rice, vegetables and aromatic spices.",
+        description:
+          "A signature vegetarian biryani with fragrant rice, vegetables and aromatic spices.",
         price: 380,
         isVeg: true,
         isAvailable: true,
@@ -1810,7 +1963,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "mushroom-biryani",
         name: "Mushroom Biryani",
-        description: "Fragrant biryani rice layered with mushrooms and aromatic spices.",
+        description:
+          "Fragrant biryani rice layered with mushrooms and aromatic spices.",
         price: 320,
         isVeg: true,
         isAvailable: true,
@@ -1818,7 +1972,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "sp-curd-rice",
         name: "SP Curd Rice",
-        description: "A special curd rice preparation with a cool, creamy and mildly tangy flavour.",
+        description:
+          "A special curd rice preparation with a cool, creamy and mildly tangy flavour.",
         price: 140,
         isVeg: true,
         isAvailable: true,
@@ -1826,7 +1981,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "curd-rice",
         name: "Curd Rice",
-        description: "Soft rice mixed with creamy curd for a cool, mildly tangy finish.",
+        description:
+          "Soft rice mixed with creamy curd for a cool, mildly tangy finish.",
         price: 90,
         isVeg: true,
         isAvailable: true,
@@ -1834,7 +1990,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "ghee-rice",
         name: "Ghee Rice",
-        description: "Fragrant rice cooked with ghee for a rich, aromatic flavour.",
+        description:
+          "Fragrant rice cooked with ghee for a rich, aromatic flavour.",
         price: 250,
         isVeg: true,
         isAvailable: true,
@@ -1842,7 +1999,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "jeera-rice",
         name: "Jeera Rice",
-        description: "Fragrant rice tempered with cumin for a simple aromatic flavour.",
+        description:
+          "Fragrant rice tempered with cumin for a simple aromatic flavour.",
         price: 260,
         isVeg: true,
         isAvailable: true,
@@ -1850,7 +2008,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "veg-pulao",
         name: "Veg Pulao",
-        description: "Fragrant rice cooked with mixed vegetables and aromatic spices.",
+        description:
+          "Fragrant rice cooked with mixed vegetables and aromatic spices.",
         price: 280,
         isVeg: true,
         isAvailable: true,
@@ -1858,7 +2017,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "peec-pulao",
         name: "Peec Pulao",
-        description: "A flavourful pulao-style rice preparation with aromatic seasoning.",
+        description:
+          "A flavourful pulao-style rice preparation with aromatic seasoning.",
         price: 280,
         isVeg: true,
         isAvailable: true,
@@ -1866,7 +2026,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "veg-biryani",
         name: "Veg Biryani",
-        description: "Fragrant biryani rice layered with seasoned vegetables and aromatic spices.",
+        description:
+          "Fragrant biryani rice layered with seasoned vegetables and aromatic spices.",
         price: 300,
         isVeg: true,
         isAvailable: true,
@@ -1884,7 +2045,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "chilly-garlic-noodles-veg",
         name: "Chilly Garlic Noodles Veg",
-        description: "Wok-tossed noodles with chilli, garlic and savoury seasoning.",
+        description:
+          "Wok-tossed noodles with chilli, garlic and savoury seasoning.",
         price: 270,
         isVeg: true,
         isAvailable: true,
@@ -1892,7 +2054,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "veg-noodles",
         name: "Veg Noodles",
-        description: "Wok-tossed noodles with vegetables and savoury seasoning.",
+        description:
+          "Wok-tossed noodles with vegetables and savoury seasoning.",
         price: 240,
         isVeg: true,
         isAvailable: true,
@@ -1900,7 +2063,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "sz-veg-noodles",
         name: "SZ Veg Noodles",
-        description: "Wok-tossed noodles with vegetables and spicy Szechwan-style seasoning.",
+        description:
+          "Wok-tossed noodles with vegetables and spicy Szechwan-style seasoning.",
         price: 250,
         isVeg: true,
         isAvailable: true,
@@ -1908,7 +2072,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "veg-singpor-noodles",
         name: "Veg Singpor Noodles",
-        description: "Wok-tossed noodles with vegetables in a Singapore-style savoury seasoning.",
+        description:
+          "Wok-tossed noodles with vegetables in a Singapore-style savoury seasoning.",
         price: 270,
         isVeg: true,
         isAvailable: true,
@@ -1926,7 +2091,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "american-chopsey-chicken",
         name: "American Chopsey Chicken",
-        description: "Crispy noodles served with a savoury chicken and vegetable preparation.",
+        description:
+          "Crispy noodles served with a savoury chicken and vegetable preparation.",
         price: 320,
         isVeg: false,
         isAvailable: true,
@@ -1942,7 +2108,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "mix-noodles",
         name: "Mix Noodles",
-        description: "Wok-tossed noodles combined with a mix of savoury ingredients.",
+        description:
+          "Wok-tossed noodles combined with a mix of savoury ingredients.",
         price: 400,
         isVeg: false,
         isAvailable: true,
@@ -1950,7 +2117,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "ckn-singpr-noodles",
         name: "CKN Singpr Noodles",
-        description: "Wok-tossed chicken noodles with Singapore-style savoury seasoning.",
+        description:
+          "Wok-tossed chicken noodles with Singapore-style savoury seasoning.",
         price: 330,
         isVeg: false,
         isAvailable: true,
@@ -1958,7 +2126,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "szw-chk-noodles",
         name: "SZW CHK Noodles",
-        description: "Wok-tossed chicken noodles with spicy Szechwan-style seasoning.",
+        description:
+          "Wok-tossed chicken noodles with spicy Szechwan-style seasoning.",
         price: 320,
         isVeg: false,
         isAvailable: true,
@@ -1966,7 +2135,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "cly-grlk-ckn-noodles",
         name: "CLY GRLK CKN Noodles",
-        description: "Wok-tossed chicken noodles with chilli, garlic and savoury seasoning.",
+        description:
+          "Wok-tossed chicken noodles with chilli, garlic and savoury seasoning.",
         price: 320,
         isVeg: false,
         isAvailable: true,
@@ -1982,7 +2152,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "sz-chi-noodles",
         name: "SZ CHI Noodles",
-        description: "Wok-tossed chicken noodles with spicy Szechwan-style seasoning.",
+        description:
+          "Wok-tossed chicken noodles with spicy Szechwan-style seasoning.",
         price: 320,
         isVeg: false,
         isAvailable: true,
@@ -2016,7 +2187,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "cashew-fried-rice",
         name: "Cashew Fried Rice",
-        description: "Wok-fried rice with cashews and savoury aromatic seasoning.",
+        description:
+          "Wok-fried rice with cashews and savoury aromatic seasoning.",
         price: 380,
         isVeg: true,
         isAvailable: true,
@@ -2032,7 +2204,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "sp-paneer-fried-rice",
         name: "SP Paneer Fried Rice",
-        description: "A special wok-fried rice preparation with paneer and aromatic seasoning.",
+        description:
+          "A special wok-fried rice preparation with paneer and aromatic seasoning.",
         price: 420,
         isVeg: true,
         isAvailable: true,
@@ -2048,7 +2221,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "veg-sing-frd-rice",
         name: "Veg Sing Frd Rice",
-        description: "Wok-fried rice with vegetables in a Singapore-style seasoning.",
+        description:
+          "Wok-fried rice with vegetables in a Singapore-style seasoning.",
         price: 280,
         isVeg: true,
         isAvailable: true,
@@ -2056,7 +2230,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "sz-veg-frd-rice",
         name: "SZ Veg Frd Rice",
-        description: "Wok-fried rice with vegetables and spicy Szechwan-style seasoning.",
+        description:
+          "Wok-fried rice with vegetables and spicy Szechwan-style seasoning.",
         price: 280,
         isVeg: true,
         isAvailable: true,
@@ -2072,7 +2247,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "sp-veg-f-rice",
         name: "SP Veg F Rice",
-        description: "A special vegetable fried rice with savoury aromatic seasoning.",
+        description:
+          "A special vegetable fried rice with savoury aromatic seasoning.",
         price: 340,
         isVeg: true,
         isAvailable: true,
@@ -2080,7 +2256,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "sup-veg-fried-rice",
         name: "Sup Veg Fried Rice",
-        description: "A signature vegetable fried rice with a rich, savoury flavour.",
+        description:
+          "A signature vegetable fried rice with a rich, savoury flavour.",
         price: 300,
         isVeg: true,
         isAvailable: true,
@@ -2098,7 +2275,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "dilkush-fried-rice",
         name: "Dilkush Fried Rice",
-        description: "A signature fried rice preparation with bold, savoury seasoning.",
+        description:
+          "A signature fried rice preparation with bold, savoury seasoning.",
         price: 560,
         isVeg: false,
         isAvailable: true,
@@ -2106,7 +2284,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "sp-mutton-fried-rice",
         name: "SP Mutton Fried Rice",
-        description: "Special fried rice prepared with seasoned mutton and aromatic spices.",
+        description:
+          "Special fried rice prepared with seasoned mutton and aromatic spices.",
         price: 520,
         isVeg: false,
         isAvailable: true,
@@ -2114,7 +2293,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "szw-chi-f-rice",
         name: "SZW Chi F Rice",
-        description: "Fried rice with chicken and spicy Szechwan-style seasoning.",
+        description:
+          "Fried rice with chicken and spicy Szechwan-style seasoning.",
         price: 380,
         isVeg: false,
         isAvailable: true,
@@ -2130,7 +2310,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "sup-spl-chi-frd-rice",
         name: "Sup Spl Chi Frd Rice",
-        description: "A signature chicken fried rice with bold, savoury seasoning.",
+        description:
+          "A signature chicken fried rice with bold, savoury seasoning.",
         price: 420,
         isVeg: false,
         isAvailable: true,
@@ -2138,7 +2319,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "ckn-fp-frd-rice",
         name: "CKN F/P Frd Rice",
-        description: "Chicken fried rice served with a seasoned chicken fry piece.",
+        description:
+          "Chicken fried rice served with a seasoned chicken fry piece.",
         price: 380,
         isVeg: false,
         isAvailable: true,
@@ -2154,7 +2336,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "sp-prawn-frd-rice",
         name: "SP Prawn Frd Rice",
-        description: "Special fried rice prepared with prawns and aromatic seasoning.",
+        description:
+          "Special fried rice prepared with prawns and aromatic seasoning.",
         price: 420,
         isVeg: false,
         isAvailable: true,
@@ -2162,7 +2345,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "sp-chi-frd-rice",
         name: "SP Chi Frd Rice",
-        description: "Special chicken fried rice with aromatic savoury seasoning.",
+        description:
+          "Special chicken fried rice with aromatic savoury seasoning.",
         price: 380,
         isVeg: false,
         isAvailable: true,
@@ -2178,7 +2362,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "sezwan-prawn-f-rice",
         name: "Sezwan Prawn F Rice",
-        description: "Fried rice with prawns and spicy Szechwan-style seasoning.",
+        description:
+          "Fried rice with prawns and spicy Szechwan-style seasoning.",
         price: 400,
         isVeg: false,
         isAvailable: true,
@@ -2186,7 +2371,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "singapoor-chi-f-rice",
         name: "Singapoor Chi F Rice",
-        description: "Chicken fried rice with Singapore-style savoury seasoning.",
+        description:
+          "Chicken fried rice with Singapore-style savoury seasoning.",
         price: 380,
         isVeg: false,
         isAvailable: true,
@@ -2268,7 +2454,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "blue-curaco-mocktails",
         name: "Blue Curaco Mocktails",
-        description: "A chilled blue-coloured mocktail with a bright, fruity citrus-style flavour.",
+        description:
+          "A chilled blue-coloured mocktail with a bright, fruity citrus-style flavour.",
         price: 150,
         isVeg: true,
         isAvailable: true,
@@ -2276,7 +2463,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "green-apple-mocktails",
         name: "Green Apple Mocktails",
-        description: "A refreshing green apple mocktail with a crisp fruity flavour.",
+        description:
+          "A refreshing green apple mocktail with a crisp fruity flavour.",
         price: 150,
         isVeg: true,
         isAvailable: true,
@@ -2284,7 +2472,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "passion-fruit-mocktails",
         name: "Passion Fruit Mocktails",
-        description: "A chilled passion fruit mocktail with a bright, tangy-fruity flavour.",
+        description:
+          "A chilled passion fruit mocktail with a bright, tangy-fruity flavour.",
         price: 150,
         isVeg: true,
         isAvailable: true,
@@ -2292,7 +2481,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "milk-shake-with-ice-cream",
         name: "Milk Shake With Ice Cream",
-        description: "Creamy milkshake topped or served with ice cream for a rich finish.",
+        description:
+          "Creamy milkshake topped or served with ice cream for a rich finish.",
         price: 150,
         isVeg: true,
         isAvailable: true,
@@ -2318,7 +2508,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "apricot-delight",
         name: "Apricot Delight",
-        description: "A sweet apricot-based dessert with a soft, fruity finish.",
+        description:
+          "A sweet apricot-based dessert with a soft, fruity finish.",
         price: 180,
         isVeg: true,
         isAvailable: true,
@@ -2326,7 +2517,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "kurranika-mitta-with-icecream",
         name: "Kurranika Mitta With Icecream",
-        description: "A sweet traditional-style dessert served with a scoop of ice cream.",
+        description:
+          "A sweet traditional-style dessert served with a scoop of ice cream.",
         price: 160,
         isVeg: true,
         isAvailable: true,
@@ -2344,7 +2536,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "strawberry-chocolate",
         name: "Strawberry, Chocolate",
-        description: "A classic ice cream pairing of strawberry and chocolate flavours.",
+        description:
+          "A classic ice cream pairing of strawberry and chocolate flavours.",
         price: 100,
         isVeg: true,
         isAvailable: true,
@@ -2352,7 +2545,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "mango-vanilla",
         name: "Mango, Vanilla",
-        description: "A smooth ice cream pairing of mango and vanilla flavours.",
+        description:
+          "A smooth ice cream pairing of mango and vanilla flavours.",
         price: 100,
         isVeg: true,
         isAvailable: true,
@@ -2360,7 +2554,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "butterscotch",
         name: "Butterscotch",
-        description: "Creamy butterscotch-flavoured ice cream with a rich caramel-like taste.",
+        description:
+          "Creamy butterscotch-flavoured ice cream with a rich caramel-like taste.",
         price: 100,
         isVeg: true,
         isAvailable: true,
@@ -2368,7 +2563,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "caramel-nut-am-dry-fruit",
         name: "Caramel Nut, Am Dry Fruit",
-        description: "A rich ice cream flavour combining caramel, nuts and dry fruits.",
+        description:
+          "A rich ice cream flavour combining caramel, nuts and dry fruits.",
         price: 100,
         isVeg: true,
         isAvailable: true,
@@ -2384,7 +2580,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "fruit-salad-ice-cream",
         name: "Fruit Salad Ice Cream",
-        description: "Fresh fruit served with creamy ice cream for a refreshing dessert.",
+        description:
+          "Fresh fruit served with creamy ice cream for a refreshing dessert.",
         price: 130,
         isVeg: true,
         isAvailable: true,
@@ -2402,7 +2599,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "soft-drink-300ml",
         name: "Soft Drink (300 ml)",
-        description: "A chilled carbonated soft drink served in a 300 ml portion.",
+        description:
+          "A chilled carbonated soft drink served in a 300 ml portion.",
         price: 40,
         isVeg: true,
         isAvailable: true,
@@ -2410,7 +2608,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "fresh-lime-soda",
         name: "Fresh Lime Soda",
-        description: "Refreshing lime drink blended with sparkling soda for a bright citrus finish.",
+        description:
+          "Refreshing lime drink blended with sparkling soda for a bright citrus finish.",
         price: 40,
         isVeg: true,
         isAvailable: true,
@@ -2434,7 +2633,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "lassi",
         name: "Lassi",
-        description: "A cool, creamy yogurt-based drink with a mildly tangy flavour.",
+        description:
+          "A cool, creamy yogurt-based drink with a mildly tangy flavour.",
         price: 60,
         isVeg: true,
         isAvailable: true,
@@ -2442,7 +2642,8 @@ export const MENU_DATA: MenuCategory[] = [
       {
         id: "mango-lassi",
         name: "Mango Lassi",
-        description: "Creamy yogurt blended with ripe mango for a refreshing fruity drink.",
+        description:
+          "Creamy yogurt blended with ripe mango for a refreshing fruity drink.",
         price: 110,
         isVeg: true,
         isAvailable: true,

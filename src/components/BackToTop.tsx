@@ -1,37 +1,27 @@
-import React, { useEffect, useState } from 'react';
-import { ArrowUp } from 'lucide-react';
+import React, { useEffect, useState } from "react";
+import { ArrowUp } from "lucide-react";
 
 export const BackToTop: React.FC = () => {
-  const [isVisible, setIsVisible] =
-    useState(false);
+  const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsVisible(
-        window.scrollY > 500
-      );
+      setIsVisible(window.scrollY > 500);
     };
 
     handleScroll();
 
-    window.addEventListener(
-      'scroll',
-      handleScroll,
-      { passive: true }
-    );
+    window.addEventListener("scroll", handleScroll, { passive: true });
 
     return () => {
-      window.removeEventListener(
-        'scroll',
-        handleScroll
-      );
+      window.removeEventListener("scroll", handleScroll);
     };
   }, []);
 
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
-      behavior: 'smooth',
+      behavior: "smooth",
     });
   };
 
