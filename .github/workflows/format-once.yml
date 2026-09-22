@@ -37,7 +37,7 @@ jobs:
           if git diff --quiet; then
             echo "No formatting changes needed."
           else
-            git add src .github *.ts *.tsx *.js *.jsx *.json *.css *.html *.yml *.yaml 2>/dev/null || true
+            git add -A
             git commit -m "style: format code indentation"
             git push
           fi
