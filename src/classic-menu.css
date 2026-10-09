@@ -93,6 +93,9 @@
 .classic-menu-items {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: minmax(52px, auto);
+  align-content: start;
+  align-items: start;
   gap: 7px;
 }
 .classic-menu-items .pdf-menu-item {
@@ -284,6 +287,9 @@
     padding-top: 8px;
   }
   .classic-menu-items {
+    grid-auto-rows: minmax(49px, auto);
+    align-content: start;
+    align-items: start;
     gap: 5px;
   }
   .classic-menu-items .pdf-menu-item {
@@ -342,6 +348,9 @@
     column-gap: 4px;
   }
   .classic-menu-items {
+    grid-auto-rows: minmax(47px, auto);
+    align-content: start;
+    align-items: start;
     column-gap: 4px;
   }
   .classic-menu-items .pdf-menu-item {
