@@ -37,16 +37,6 @@ export const WelcomePage: React.FC<Props> = ({
       usedItemIds.add(item.id);
       usedCategoryIds.add(category.id);
     }
-    for (const category of categories) {
-      if (usedCategoryIds.has(category.id)) continue;
-      const item = category.items.find(
-        (candidate) => !usedItemIds.has(candidate.id),
-      );
-      if (!item) continue;
-      entries.push({ category, item, image: item.image ?? getCategoryImage(category.name) });
-      usedItemIds.add(item.id);
-      usedCategoryIds.add(category.id);
-    }
     return entries;
   }, [categories, restaurant.specialItemIds]);
   const formatPrice = (item: MenuItemData) =>
