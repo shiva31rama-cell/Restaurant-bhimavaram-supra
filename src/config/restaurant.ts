@@ -59,6 +59,8 @@ export const RESTAURANT_INFO: RestaurantConfig = {
     "chitti-mutyalu-chicken-bir",
     "apricot-delight",
     "kurranika-mitta-with-icecream",
+    "murgi-masala",
+    "mango-lassi",
   ],
   theme: {
     primary: "#BD3024",
