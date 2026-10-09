@@ -61,7 +61,7 @@ export const MENU_DATA: MenuCategory[] = [
       },
       {
         id: "cucumbar-salad",
-        name: "Cucumber Salad",
+        name: "Cucumbar Salad",
         description: "Fresh cucumber served as a cool, crisp salad.",
         price: 50,
         isVeg: true,
@@ -100,8 +100,8 @@ export const MENU_DATA: MenuCategory[] = [
         name: "Veg Sweet Corn Soup",
         description:
           "A comforting vegetable soup with sweet corn and a light savoury broth.",
-        fullPrice: 180,
-        halfPrice: 130,
+        fullPrice: 130,
+        halfPrice: 180,
         isVeg: true,
         isAvailable: true,
       },
@@ -110,18 +110,18 @@ export const MENU_DATA: MenuCategory[] = [
         name: "Tomato Soup",
         description:
           "A warm, smooth tomato soup with a mildly tangy, savoury flavour.",
-        fullPrice: 180,
-        halfPrice: 130,
+        fullPrice: 130,
+        halfPrice: 180,
         isVeg: true,
         isAvailable: true,
       },
       {
         id: "veg-lemon-coriender-soup",
-        name: "Veg Lemon Coriander Soup",
+        name: "Veg Lemon Couriender Soup",
         description:
           "A light vegetable soup with lemon and coriander for a fresh, zesty finish.",
-        fullPrice: 190,
-        halfPrice: 130,
+        fullPrice: 130,
+        halfPrice: 190,
         isVeg: true,
         isAvailable: true,
       },
@@ -129,8 +129,8 @@ export const MENU_DATA: MenuCategory[] = [
         id: "mushroom-soup",
         name: "Mushroom Soup",
         description: "A warm, savoury soup featuring tender mushrooms.",
-        fullPrice: 180,
-        halfPrice: 130,
+        fullPrice: 130,
+        halfPrice: 180,
         isVeg: true,
         isAvailable: true,
       },
@@ -139,8 +139,8 @@ export const MENU_DATA: MenuCategory[] = [
         name: "Veg Dragon Soup",
         description:
           "A spicy Indo-Chinese style vegetable soup with bold, aromatic flavours.",
-        fullPrice: 180,
-        halfPrice: 130,
+        fullPrice: 130,
+        halfPrice: 180,
         isVeg: true,
         isAvailable: true,
       },
@@ -149,8 +149,8 @@ export const MENU_DATA: MenuCategory[] = [
         name: "Veg Noodle Soup",
         description:
           "A comforting vegetable soup with noodles and savoury seasoning.",
-        fullPrice: 180,
-        halfPrice: 130,
+        fullPrice: 130,
+        halfPrice: 180,
         isVeg: true,
         isAvailable: true,
       },
@@ -159,8 +159,8 @@ export const MENU_DATA: MenuCategory[] = [
         name: "Veg Manchow Soup",
         description:
           "A spicy Indo-Chinese vegetable soup with noodles and aromatic seasoning.",
-        fullPrice: 180,
-        halfPrice: 130,
+        fullPrice: 130,
+        halfPrice: 180,
         isVeg: true,
         isAvailable: true,
       },
@@ -169,8 +169,8 @@ export const MENU_DATA: MenuCategory[] = [
         name: "Veg Clear Soup",
         description:
           "A light, clear vegetable broth with a clean savoury flavour.",
-        fullPrice: 180,
-        halfPrice: 130,
+        fullPrice: 130,
+        halfPrice: 180,
         isVeg: true,
         isAvailable: true,
       },
@@ -179,18 +179,18 @@ export const MENU_DATA: MenuCategory[] = [
         name: "Veg Hot & Sour Soup",
         description:
           "A bold soup balancing spicy and tangy flavours with vegetables.",
-        fullPrice: 180,
-        halfPrice: 130,
+        fullPrice: 130,
+        halfPrice: 180,
         isVeg: true,
         isAvailable: true,
       },
       {
         id: "spicy-lemon-soup",
-        name: "Spicy Lemon Soup",
+        name: "Spycy Lemon Soup",
         description:
           "A zesty soup combining lemon brightness with a spicy finish.",
-        fullPrice: 190,
-        halfPrice: 130,
+        fullPrice: 130,
+        halfPrice: 190,
         isVeg: true,
         isAvailable: true,
       },
@@ -209,8 +209,8 @@ export const MENU_DATA: MenuCategory[] = [
         name: "Sweet Corn Chicken Soup",
         description:
           "A comforting chicken soup with sweet corn and a savoury broth.",
-        fullPrice: 220,
-        halfPrice: 150,
+        fullPrice: 150,
+        halfPrice: 220,
         isVeg: false,
         isAvailable: true,
       },
@@ -218,8 +218,8 @@ export const MENU_DATA: MenuCategory[] = [
         id: "chkn-noodle-soup",
         name: "CHKN Noodle Soup",
         description: "A warm chicken soup with noodles and savoury seasoning.",
-        fullPrice: 220,
-        halfPrice: 150,
+        fullPrice: 150,
+        halfPrice: 220,
         isVeg: false,
         isAvailable: true,
       },
@@ -228,8 +228,8 @@ export const MENU_DATA: MenuCategory[] = [
         name: "CHKN Dragon Soup",
         description:
           "A spicy Indo-Chinese style chicken soup with bold flavours.",
-        fullPrice: 220,
-        halfPrice: 150,
+        fullPrice: 150,
+        halfPrice: 220,
         isVeg: false,
         isAvailable: true,
       },
@@ -238,8 +238,8 @@ export const MENU_DATA: MenuCategory[] = [
         name: "Chicken Manchow Soup",
         description:
           "A hot and spicy chicken soup with vegetables and noodles.",
-        fullPrice: 220,
-        halfPrice: 150,
+        fullPrice: 150,
+        halfPrice: 220,
         isVeg: false,
         isAvailable: true,
       },
@@ -248,8 +248,8 @@ export const MENU_DATA: MenuCategory[] = [
         name: "Sea Food Soup",
         description:
           "A savoury soup featuring seafood in a warm, aromatic broth.",
-        fullPrice: 220,
-        halfPrice: 160,
+        fullPrice: 160,
+        halfPrice: 220,
         isVeg: false,
         isAvailable: true,
       },
@@ -257,8 +257,8 @@ export const MENU_DATA: MenuCategory[] = [
         id: "prawns-soup",
         name: "Prawns Soup",
         description: "A warm, savoury soup featuring tender prawns.",
-        fullPrice: 220,
-        halfPrice: 160,
+        fullPrice: 160,
+        halfPrice: 220,
         isVeg: false,
         isAvailable: true,
       },
@@ -267,18 +267,18 @@ export const MENU_DATA: MenuCategory[] = [
         name: "Chicken Hot & Sour Soup",
         description:
           "A chicken soup with a lively balance of spicy and tangy flavours.",
-        fullPrice: 220,
-        halfPrice: 150,
+        fullPrice: 150,
+        halfPrice: 220,
         isVeg: false,
         isAvailable: true,
       },
       {
         id: "chi-lemon-coriender-soup",
-        name: "Chicken Lemon Coriander Soup",
+        name: "Chi Lemoncouriender Soup",
         description:
           "A light chicken soup with lemon and coriander for a fresh finish.",
-        fullPrice: 220,
-        halfPrice: 150,
+        fullPrice: 150,
+        halfPrice: 220,
         isVeg: false,
         isAvailable: true,
       },
@@ -287,8 +287,8 @@ export const MENU_DATA: MenuCategory[] = [
         name: "Mutton Soup",
         description:
           "A hearty, savoury soup featuring mutton in a warming broth.",
-        fullPrice: 220,
-        halfPrice: 150,
+        fullPrice: 150,
+        halfPrice: 220,
         isVeg: false,
         isAvailable: true,
       },
@@ -301,7 +301,7 @@ export const MENU_DATA: MenuCategory[] = [
   {
     id: "veg-starters",
     name: "Veg Starters",
-    columnBreakAfter: 11,
+    columnBreakAfter: 9,
     items: [
       {
         id: "gobhi-65",
@@ -314,7 +314,7 @@ export const MENU_DATA: MenuCategory[] = [
       },
       {
         id: "panner-65",
-        name: "Paneer 65",
+        name: "Panner 65",
         description:
           "Crispy paneer pieces tossed with aromatic spices and herbs.",
         price: 380,
@@ -394,7 +394,7 @@ export const MENU_DATA: MenuCategory[] = [
       },
       {
         id: "chilly-paneer",
-        name: "Chilli Paneer",
+        name: "Chilly Paneer",
         description:
           "Paneer tossed with chilli, peppers and savoury Indo-Chinese seasoning.",
         price: 380,
@@ -403,7 +403,7 @@ export const MENU_DATA: MenuCategory[] = [
       },
       {
         id: "paneer-man-dry",
-        name: "Paneer Man Dry",
+        name: "Panner Man Dry",
         description:
           "Dry paneer preparation with a savoury, aromatic Indo-Chinese-style seasoning.",
         price: 380,
@@ -421,7 +421,7 @@ export const MENU_DATA: MenuCategory[] = [
       },
       {
         id: "veg-springrool",
-        name: "Veg Spring Roll",
+        name: "Veg Springrool",
         description: "Crispy rolls filled with seasoned vegetables.",
         price: 300,
         isVeg: true,
@@ -465,7 +465,7 @@ export const MENU_DATA: MenuCategory[] = [
       },
       {
         id: "garlic-butter-panner",
-        name: "Garlic Butter Paneer",
+        name: "Garlic Butter Panner",
         description:
           "Paneer tossed with garlic and buttery seasoning for a rich savoury flavour.",
         price: 380,
@@ -474,7 +474,7 @@ export const MENU_DATA: MenuCategory[] = [
       },
       {
         id: "panner-spring-roll",
-        name: "Paneer Spring Roll",
+        name: "Panner Spring Roll",
         description: "Crispy rolls filled with seasoned paneer and vegetables.",
         price: 380,
         isVeg: true,
@@ -482,7 +482,7 @@ export const MENU_DATA: MenuCategory[] = [
       },
       {
         id: "crunchy-panner-roll",
-        name: "Crunchy Paneer Roll",
+        name: "Crunchy Panner Roll",
         description:
           "Crispy rolls featuring seasoned paneer with a crunchy exterior.",
         price: 380,
@@ -501,7 +501,7 @@ export const MENU_DATA: MenuCategory[] = [
     items: [
       {
         id: "panner-tikka",
-        name: "Paneer Tikka",
+        name: "Panner Tikka",
         description:
           "Marinated paneer grilled until lightly charred and aromatic.",
         price: 420,
@@ -535,7 +535,7 @@ export const MENU_DATA: MenuCategory[] = [
   {
     id: "non-veg-starters",
     name: "Non Veg Starters",
-    columnBreakAfter: 20,
+    columnBreakAfter: 26,
     items: [
       {
         id: "chicken-manchurian-dry",
@@ -557,7 +557,7 @@ export const MENU_DATA: MenuCategory[] = [
       },
       {
         id: "chillu-chicken",
-        name: "Chilli Chicken",
+        name: "Chillu Chicken",
         description:
           "Chicken prepared with a chilli-forward savoury seasoning.",
         price: 400,
@@ -566,7 +566,7 @@ export const MENU_DATA: MenuCategory[] = [
       },
       {
         id: "chillu-mutton",
-        name: "Chilli Mutton",
+        name: "Chillu Mutton",
         description: "Mutton prepared with a chilli-forward savoury seasoning.",
         price: 530,
         isVeg: false,
@@ -574,7 +574,7 @@ export const MENU_DATA: MenuCategory[] = [
       },
       {
         id: "chillu-prawns",
-        name: "Chilli Prawns",
+        name: "Chillu Prawns",
         description: "Prawns prepared with a chilli-forward savoury seasoning.",
         price: 430,
         isVeg: false,
@@ -725,7 +725,7 @@ export const MENU_DATA: MenuCategory[] = [
       },
       {
         id: "chilli-fish",
-        name: "Chilli Fish",
+        name: "Chillu Fish",
         description:
           "Crispy fish tossed with chilli, peppers and savoury seasoning.",
         price: 410,
@@ -768,7 +768,7 @@ export const MENU_DATA: MenuCategory[] = [
       },
       {
         id: "egg-chilli",
-        name: "Egg Chilli",
+        name: "Egg Chillu",
         description:
           "Egg pieces tossed with chilli, peppers and savoury Indo-Chinese seasoning.",
         price: 290,
@@ -991,11 +991,11 @@ export const MENU_DATA: MenuCategory[] = [
   {
     id: "breads",
     name: "Breads",
-    columnBreakAfter: 9,
+    columnBreakAfter: 12,
     items: [
       {
         id: "panner-naan",
-        name: "Paneer Naan",
+        name: "Panner Naan",
         description: "Soft naan stuffed with seasoned paneer.",
         price: 150,
         isVeg: true,
@@ -1145,7 +1145,7 @@ export const MENU_DATA: MenuCategory[] = [
   {
     id: "main-course-veg",
     name: "Main Course Veg",
-    columnBreakAfter: 14,
+    columnBreakAfter: 15,
     items: [
       {
         id: "methi-chaman",
@@ -1184,7 +1184,7 @@ export const MENU_DATA: MenuCategory[] = [
         id: "capsicum-cashew-curry",
         name: "Capsicum Cashew Curry",
         description: "Capsicum and cashews cooked in a rich, savoury curry.",
-        price: 320,
+        price: 350,
         isVeg: true,
         isAvailable: true,
       },
@@ -1269,7 +1269,7 @@ export const MENU_DATA: MenuCategory[] = [
         name: "Paneer Tikka Masala",
         description:
           "Grilled paneer pieces simmered in a rich, spiced masala gravy.",
-        price: 380,
+        price: 420,
         isVeg: true,
         isAvailable: true,
       },
@@ -1395,7 +1395,7 @@ export const MENU_DATA: MenuCategory[] = [
   {
     id: "main-course-non-veg",
     name: "Main Course Non Veg",
-    columnBreakAfter: 14,
+    columnBreakAfter: 16,
     items: [
       {
         id: "cashew-chicken-curry",
@@ -1641,6 +1641,7 @@ export const MENU_DATA: MenuCategory[] = [
   {
     id: "rice-varieties-non-veg",
     name: "Rice Varieties Non Veg",
+    columnBreakAfter: 19,
     items: [
       {
         id: "dilkush-biryani",
@@ -2097,7 +2098,7 @@ export const MENU_DATA: MenuCategory[] = [
     items: [
       {
         id: "american-chopsey-chicken",
-        name: "American Chopsey Chicken",
+        name: "American Chopsey Chiken",
         description:
           "Crispy noodles served with a savoury chicken and vegetable preparation.",
         price: 320,
