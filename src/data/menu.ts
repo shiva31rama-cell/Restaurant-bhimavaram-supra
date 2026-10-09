@@ -1145,7 +1145,7 @@ export const MENU_DATA: MenuCategory[] = [
   {
     id: "main-course-veg",
     name: "Main Course Veg",
-    columnBreakAfter: 12,
+    columnBreakAfter: 14,
     items: [
       {
         id: "methi-chaman",
