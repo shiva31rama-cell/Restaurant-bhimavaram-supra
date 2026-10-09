@@ -56,7 +56,7 @@ export const RESTAURANT_INFO: RestaurantConfig = {
     "unique-chicken",
     "dragon-chicken",
     "dilkush-biryani",
-    "chitti-mutyalu-chicken",
+    "chitti-mutyalu-chicken-bir",
     "apricot-delight",
     "kurranika-mitta-with-icecream",
     "murgi-masala",
