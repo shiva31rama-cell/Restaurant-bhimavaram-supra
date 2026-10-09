@@ -28,7 +28,6 @@ export const WelcomePage: React.FC<Props> = ({
     const usedItemIds = new Set<string>();
     const usedCategoryIds = new Set<string>();
     for (const itemId of restaurant.specialItemIds) {
-      if (entries.length >= 8) break;
       const category = categories.find((candidate) =>
         candidate.items.some((item) => item.id === itemId),
       );
