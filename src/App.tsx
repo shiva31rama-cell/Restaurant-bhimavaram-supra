@@ -13,7 +13,7 @@ import { AppErrorBoundary } from "./components/AppErrorBoundary";
 import { RESTAURANT_INFO } from "./config/restaurant";
 import { MENU_DATA } from "./data/menu";
 import type { MenuItemData } from "./data/menu";
-import wordmark from "./assets/suprabhath-wordmark.svg";
+import wordmark from "./assets/suprabhath-wordmark.png";
 export type MenuFilter = "all" | "veg" | "nonveg";
 export type AppPage = "welcome" | "menu";
 const PAGE_SESSION_KEY = "suprabhath-current-page";
