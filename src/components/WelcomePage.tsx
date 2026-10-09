@@ -170,9 +170,6 @@ export const WelcomePage: React.FC<Props> = ({
                     </div>
                     <ArrowRight className="mt-3 h-3.5 w-3.5 shrink-0 text-[var(--color-primary)]" />
                   </div>
-                  <div className="mt-2 text-xs font-extrabold text-[var(--color-primary)] sm:text-sm">
-                    {formatPrice(item)}
-                  </div>
                 </div>
               </button>
             ))}
