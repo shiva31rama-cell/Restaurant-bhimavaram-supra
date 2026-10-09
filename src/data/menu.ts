@@ -403,7 +403,7 @@ export const MENU_DATA: MenuCategory[] = [
       },
       {
         id: "paneer-man-dry",
-        name: "Panner Man Dry",
+        name: "Paneer Man Dry",
         description:
           "Dry paneer preparation with a savoury, aromatic Indo-Chinese-style seasoning.",
         price: 380,
