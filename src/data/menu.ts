@@ -1907,7 +1907,7 @@ export const MENU_DATA: MenuCategory[] = [
     items: [
       {
         id: "chitti-mutyalu-chicken-bir",
-        name: "Chitti Mutyalu Chicken Bir",
+        name: "Chitti Mutyalu Chicken Biryani",
         description:
           "Fragrant Chitti Mutyalu rice prepared with seasoned chicken.",
         price: 380,
@@ -1916,7 +1916,7 @@ export const MENU_DATA: MenuCategory[] = [
       },
       {
         id: "mini-chitti-mutyalu-chicken-bir",
-        name: "Mini Chitti Mutyalu Chicken Bir",
+        name: "Mini Chitti Mutyalu Chicken Biryani",
         description:
           "A smaller Chitti Mutyalu rice preparation with seasoned chicken.",
         price: 230,
