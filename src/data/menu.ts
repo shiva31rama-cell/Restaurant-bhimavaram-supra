@@ -1646,7 +1646,7 @@ export const MENU_DATA: MenuCategory[] = [
     items: [
       {
         id: "dilkush-biryani",
-        image: "/images/signature-dishes/dilkush-biryani.jpg"
+        image: "/images/signature-dishes/dilkush-biryani.jpg",
         name: "Dilkush Biryani",
         description:
           "Fragrant biryani rice prepared with spiced meat and aromatic seasonings.",
@@ -1908,7 +1908,7 @@ export const MENU_DATA: MenuCategory[] = [
     items: [
       {
         id: "chitti-mutyalu-chicken-bir",
-        image: "/images/signature-dishes/chitti-mutyalu-chicken-biryani.jpg"
+        image: "/images/signature-dishes/chitti-mutyalu-chicken-biryani.jpg",
         name: "Chitti Mutyalu Chicken Biryani",
         description:
           "Fragrant Chitti Mutyalu rice prepared with seasoned chicken.",
@@ -2518,7 +2518,7 @@ export const MENU_DATA: MenuCategory[] = [
     items: [
       {
         id: "apricot-delight",
-        image: "/images/signature-dishes/apricot-delight.jpg"
+        image: "/images/signature-dishes/apricot-delight.jpg",
         name: "Apricot Delight",
         description:
           "A sweet apricot-based dessert with a soft, fruity finish.",
