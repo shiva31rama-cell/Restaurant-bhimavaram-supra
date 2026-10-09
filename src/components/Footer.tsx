@@ -104,8 +104,8 @@ export const Footer: React.FC<FooterProps> = ({ logoOverride }) => {
         </div>
       </section>
       <div className="mx-auto max-w-4xl px-5 py-8 sm:px-6 sm:py-9">
-        <div id="about" className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          <div>
+        <div id="about" className="grid min-w-0 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="min-w-0">
             <div className="h-20 w-20 rounded-full bg-white p-[2px] ring-1 ring-[#eadfd7] shadow-[0_3px_8px_rgba(91,45,27,.18),inset_0_1px_2px_rgba(255,255,255,.95)] sm:h-24 sm:w-24">
               <div className="h-full w-full overflow-hidden rounded-full bg-[#fff7d0]">
                 <img
@@ -123,7 +123,7 @@ export const Footer: React.FC<FooterProps> = ({ logoOverride }) => {
             <img
               src={wordmark}
               alt="Suprabhath"
-              className="suprabhath-wordmark-image mt-3 block h-auto w-[190px] max-w-full object-contain object-left sm:w-[230px]"
+              className="suprabhath-wordmark-image mt-3 block h-auto w-[min(190px,100%)] max-w-full object-contain object-left sm:w-[230px]"
             />
             <p className="mt-2 text-xs leading-5 text-[#84675a]">
               {tagline}. Authentic flavours, generous portions and a warm family
