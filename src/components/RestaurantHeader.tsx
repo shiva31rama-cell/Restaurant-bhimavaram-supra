@@ -59,7 +59,7 @@ export const RestaurantHeader: React.FC = () => {
       id="top"
       className="sticky top-0 z-50 border-b border-[#eadfd7] bg-white/98 shadow-[0_2px_12px_rgba(91,45,27,.07)]"
     >
-      <div className="mx-auto flex min-h-[68px] max-w-5xl items-center gap-1 px-2 py-1.5 sm:min-h-[74px] sm:gap-3 sm:px-5">
+      <div className="mx-auto flex min-h-[64px] max-w-5xl items-center gap-1 px-1.5 py-1.5 min-[360px]:px-2 sm:min-h-[74px] sm:gap-3 sm:px-5">
         <a
           href="#top"
           className="flex min-w-0 flex-1 items-center gap-1 sm:flex-none sm:gap-2.5"
@@ -83,11 +83,11 @@ export const RestaurantHeader: React.FC = () => {
               className="pointer-events-none absolute inset-[3px] rounded-full border border-white/45"
             />
           </div>
-          <div className="min-w-0 max-w-[132px] shrink-0 leading-none min-[360px]:max-w-[148px] min-[390px]:max-w-[160px] sm:max-w-[210px]">
+          <div className="min-w-0 max-w-[112px] flex-1 leading-none min-[360px]:max-w-[148px] min-[390px]:max-w-[160px] sm:max-w-[210px]">
             <img
               src={wordmark}
               alt="Suprabhath"
-              className="block h-auto w-[108px] max-w-full object-contain object-left min-[360px]:w-[118px] sm:w-[175px] md:w-[195px]"
+              className="header-wordmark-image block h-auto w-[clamp(72px,27vw,108px)] max-w-full object-contain object-left min-[360px]:w-[118px] sm:w-[175px] md:w-[195px]"
             />
             <div className="mt-0.5 truncate text-[7px] font-semibold leading-3 text-[#8e6d5e] min-[360px]:text-[8px] sm:mt-1 sm:text-[9px]">
               {tagline}
@@ -139,9 +139,9 @@ export const RestaurantHeader: React.FC = () => {
               rel="noopener noreferrer"
               aria-label="Suprabhath on Instagram"
               title="Instagram"
-              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#e7d4c9] bg-white text-[#674c40] transition hover:border-[#c94a2b] hover:text-[#c33a22] active:scale-95 max-[359px]:h-7 max-[359px]:w-7"
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#e7d4c9] bg-white text-[#674c40] transition hover:border-[#c94a2b] hover:text-[#c33a22] active:scale-95 max-[359px]:h-6 max-[359px]:w-6"
             >
-              <InstagramIcon className="h-3.5 w-3.5" />
+              <InstagramIcon className="h-3.5 w-3.5 max-[359px]:h-3 max-[359px]:w-3" />
             </a>
           )}
           {facebookUrl && (
@@ -153,7 +153,7 @@ export const RestaurantHeader: React.FC = () => {
               title="Facebook"
               className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#e7d4c9] bg-white text-[#674c40] transition hover:border-[#c94a2b] hover:text-[#c33a22] active:scale-95 max-[359px]:h-7 max-[359px]:w-7"
             >
-              <FacebookIcon className="h-3.5 w-3.5" />
+              <FacebookIcon className="h-3.5 w-3.5 max-[359px]:h-3 max-[359px]:w-3" />
             </a>
           )}
         </div>
