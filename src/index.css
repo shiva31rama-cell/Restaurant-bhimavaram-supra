@@ -763,3 +763,31 @@ body,
 #root {
   background: #fff;
 }
+
+/* Small-screen wordmark safety: preserve the complete transparent logo artwork. */
+.header-wordmark-image,
+.menu-hero-wordmark,
+.suprabhath-wordmark-image {
+  display: block;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+.menu-hero-wordmark {
+  padding-inline: 5px;
+  overflow: visible;
+}
+@media (max-width: 359px) {
+  .header-wordmark-image {
+    width: clamp(68px, 25vw, 82px) !important;
+  }
+  .menu-hero-wordmark {
+    width: min(78vw, 360px) !important;
+    padding-inline: 8px;
+  }
+  .suprabhath-wordmark-image {
+    width: min(160px, 100%) !important;
+  }
+}
+
