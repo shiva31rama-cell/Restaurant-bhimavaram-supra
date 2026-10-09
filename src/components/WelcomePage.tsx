@@ -38,7 +38,6 @@ export const WelcomePage: React.FC<Props> = ({
       usedCategoryIds.add(category.id);
     }
     for (const category of categories) {
-      if (entries.length >= 8) break;
       if (usedCategoryIds.has(category.id)) continue;
       const item = category.items.find(
         (candidate) => !usedItemIds.has(candidate.id),
