@@ -34,7 +34,7 @@ export const WelcomePage: React.FC<Props> = ({
       );
       const item = category?.items.find((candidate) => candidate.id === itemId);
       if (!category || !item || usedItemIds.has(item.id)) continue;
-      entries.push({ category, item, image: getCategoryImage(category.name) });
+      entries.push({ category, item, image: item.image ?? getCategoryImage(category.name) });
       usedItemIds.add(item.id);
       usedCategoryIds.add(category.id);
     }
@@ -45,7 +45,7 @@ export const WelcomePage: React.FC<Props> = ({
         (candidate) => !usedItemIds.has(candidate.id),
       );
       if (!item) continue;
-      entries.push({ category, item, image: getCategoryImage(category.name) });
+      entries.push({ category, item, image: item.image ?? getCategoryImage(category.name) });
       usedItemIds.add(item.id);
       usedCategoryIds.add(category.id);
     }
