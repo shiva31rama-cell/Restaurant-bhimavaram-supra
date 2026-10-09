@@ -39,8 +39,6 @@ export const WelcomePage: React.FC<Props> = ({
     }
     return entries;
   }, [categories, restaurant.specialItemIds]);
-  const formatPrice = (item: MenuItemData) =>
-    item.priceLabel ?? (item.price != null ? `₹${item.price}` : "Ask us");
   const handleSpecialLogoError = (
     event: React.SyntheticEvent<HTMLImageElement>,
   ) => {
