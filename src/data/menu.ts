@@ -1475,6 +1475,7 @@ export const MENU_DATA: MenuCategory[] = [
           "Chicken with bone cooked in a spicy, aromatic masala gravy.",
         price: 410,
         isVeg: false,
+        image: "/images/signature-dishes/murgi-masala-curry.jpg",
         isAvailable: true,
       },
       {
@@ -2654,6 +2655,7 @@ export const MENU_DATA: MenuCategory[] = [
           "Creamy yogurt blended with ripe mango for a refreshing fruity drink.",
         price: 110,
         isVeg: true,
+        image: "/images/signature-dishes/mango-lassi.jpg",
         isAvailable: true,
       },
     ],
