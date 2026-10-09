@@ -11,6 +11,17 @@ interface MenuSectionProps {
 export const MenuSection: React.FC<MenuSectionProps> = React.memo(
   ({ category, onItemClick }) => {
     const categoryImage = getCategoryImage(category.name);
+    // The source menu lists each printed column top-to-bottom. Render those
+    // lists as independent columns so CSS cannot interleave their reading order.
+    const defaultBreak = Math.ceil(category.items.length / 2);
+    const breakAt = Math.max(
+      1,
+      Math.min(category.items.length, category.columnBreakAfter ?? defaultBreak),
+    );
+    const columns = [
+      category.items.slice(0, breakAt),
+      category.items.slice(breakAt),
+    ].filter((items) => items.length > 0);
 
     return (
       <section
@@ -51,14 +62,18 @@ export const MenuSection: React.FC<MenuSectionProps> = React.memo(
             </span>
           </header>
 
-          <div className="classic-menu-items" role="list">
-            {category.items.map((item) => (
-              <MenuItem
-                key={item.id}
-                item={item}
-                categoryName={category.name}
-                onClick={onItemClick}
-              />
+          <div className="classic-menu-columns">
+            {columns.map((items, columnIndex) => (
+              <div className="classic-menu-items" role="list" key={columnIndex}>
+                {items.map((item) => (
+                  <MenuItem
+                    key={item.id}
+                    item={item}
+                    categoryName={category.name}
+                    onClick={onItemClick}
+                  />
+                ))}
+              </div>
             ))}
           </div>
         </div>
