@@ -11,13 +11,11 @@ interface MenuSectionProps {
 export const MenuSection: React.FC<MenuSectionProps> = React.memo(
   ({ category, onItemClick }) => {
     const categoryImage = getCategoryImage(category.name);
-    // The source menu lists each printed column top-to-bottom. Render those
-    // lists as independent columns so CSS cannot interleave their reading order.
-    const defaultBreak = Math.ceil(category.items.length / 2);
-    const breakAt = Math.max(
-      1,
-      Math.min(category.items.length, category.columnBreakAfter ?? defaultBreak),
-    );
+    // Fill the left column first, top-to-bottom, then continue at the top
+    // of the right column. Odd counts give the left column one extra item:
+    // 39 items -> 20 left + 19 right. Do not stretch either column to fill
+    // unused vertical space.
+    const breakAt = Math.ceil(category.items.length / 2);
     const columns = [
       category.items.slice(0, breakAt),
       category.items.slice(breakAt),
