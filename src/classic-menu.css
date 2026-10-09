@@ -84,11 +84,16 @@
   font-weight: 700;
   opacity: 0.8;
 }
-.classic-menu-items {
+.classic-menu-columns {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 7px;
   padding-top: 11px;
+}
+.classic-menu-items {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 7px;
 }
 .classic-menu-items .pdf-menu-item {
   min-width: 0;
@@ -274,9 +279,12 @@
   .classic-category-number {
     font-size: 17px;
   }
-  .classic-menu-items {
+  .classic-menu-columns {
     gap: 5px;
     padding-top: 8px;
+  }
+  .classic-menu-items {
+    gap: 5px;
   }
   .classic-menu-items .pdf-menu-item {
     min-height: 49px;
@@ -329,6 +337,9 @@
   .classic-menu-section-inner {
     padding-left: 7px;
     padding-right: 7px;
+  }
+  .classic-menu-columns {
+    column-gap: 4px;
   }
   .classic-menu-items {
     column-gap: 4px;
