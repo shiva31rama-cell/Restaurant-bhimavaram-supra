@@ -160,7 +160,7 @@ function App() {
                   <img
                     src={wordmark}
                     alt="Suprabhath"
-                    className="mx-auto mt-1 h-auto w-[min(88vw,500px)] max-h-[94px] object-contain sm:mt-2 sm:w-[min(82vw,620px)] sm:max-h-[130px]"
+                    className="menu-hero-wordmark mx-auto mt-1 block h-auto w-[min(82vw,460px)] max-w-full object-contain sm:mt-2 sm:w-[min(82vw,620px)]"
                   />
                   <p className="mx-auto mt-0.5 max-w-xl text-[9px] leading-4 text-[#766b5e] sm:text-[12px]">
                     Authentic flavours, generous portions and family-style
