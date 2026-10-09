@@ -51,8 +51,6 @@ export const RESTAURANT_INFO: RestaurantConfig = {
   currencyCode: "INR",
   openingHours: "Monday – Sunday: 11:00 AM – 11:00 PM",
   specialItemIds: [
-    "murgi-masala",
-    "mango-lassi",
     "tandoori-vanjaram",
     "chicken-tikka",
     "unique-chicken",
@@ -61,6 +59,8 @@ export const RESTAURANT_INFO: RestaurantConfig = {
     "chitti-mutyalu-chicken",
     "apricot-delight",
     "kurranika-mitta-with-icecream",
+    "murgi-masala",
+    "mango-lassi",
   ],
   theme: {
     primary: "#BD3024",
