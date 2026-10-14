@@ -300,7 +300,7 @@ export const MENU_DATA: MenuCategory[] = [
   // ============================================================
   {
     id: "veg-starters",
-    name: "Veg Starters",
+    name: "Veg Starters — Chinese",
     columnBreakAfter: 9,
     items: [
       {
