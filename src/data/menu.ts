@@ -394,7 +394,7 @@ export const MENU_DATA: MenuCategory[] = [
       },
       {
         id: "chilly-paneer",
-        name: "Chilly Paneer",
+        name: "Chilli Paneer"
         description:
           "Paneer tossed with chilli, peppers and savoury Indo-Chinese seasoning.",
         price: 380,
@@ -429,7 +429,7 @@ export const MENU_DATA: MenuCategory[] = [
       },
       {
         id: "chilli-mushroom",
-        name: "Chilli Mushroom",
+        name: "Chilli Mushroom"
         description:
           "Tender mushrooms tossed with chilli and savoury seasoning.",
         price: 380,
@@ -438,7 +438,7 @@ export const MENU_DATA: MenuCategory[] = [
       },
       {
         id: "chilli-baby-corn",
-        name: "Chilli Baby Corn",
+        name: "Chilli Baby Corn"
         description:
           "Crispy baby corn tossed with chilli, peppers and savoury seasoning.",
         price: 300,
@@ -447,7 +447,7 @@ export const MENU_DATA: MenuCategory[] = [
       },
       {
         id: "chilli-gobhi",
-        name: "Chilli Gobhi",
+        name: "Chilli Gobhi"
         description:
           "Crispy cauliflower tossed with chilli, peppers and savoury seasoning.",
         price: 280,
@@ -557,7 +557,7 @@ export const MENU_DATA: MenuCategory[] = [
       },
       {
         id: "chillu-chicken",
-        name: "Chillu Chicken",
+        name: "Chilli Chicken"
         description:
           "Chicken prepared with a chilli-forward savoury seasoning.",
         price: 400,
@@ -566,7 +566,7 @@ export const MENU_DATA: MenuCategory[] = [
       },
       {
         id: "chillu-mutton",
-        name: "Chillu Mutton",
+        name: "Chilli Mutton"
         description: "Mutton prepared with a chilli-forward savoury seasoning.",
         price: 530,
         isVeg: false,
@@ -574,7 +574,7 @@ export const MENU_DATA: MenuCategory[] = [
       },
       {
         id: "chillu-prawns",
-        name: "Chillu Prawns",
+        name: "Chilli Prawns"
         description: "Prawns prepared with a chilli-forward savoury seasoning.",
         price: 430,
         isVeg: false,
@@ -725,7 +725,7 @@ export const MENU_DATA: MenuCategory[] = [
       },
       {
         id: "chilli-fish",
-        name: "Chillu Fish",
+        name: "Chilli Fish"
         description:
           "Crispy fish tossed with chilli, peppers and savoury seasoning.",
         price: 410,
@@ -768,7 +768,7 @@ export const MENU_DATA: MenuCategory[] = [
       },
       {
         id: "egg-chilli",
-        name: "Egg Chillu",
+        name: "Egg Chilli"
         description:
           "Egg pieces tossed with chilli, peppers and savoury Indo-Chinese seasoning.",
         price: 290,
@@ -785,7 +785,7 @@ export const MENU_DATA: MenuCategory[] = [
       },
       {
         id: "dragon-chicken",
-        name: "Dragon Chicken",
+        name: "Dragon Chicken"
         description:
           "Crispy chicken tossed in a bold, spicy garlic-chilli style sauce.",
         price: 420,
