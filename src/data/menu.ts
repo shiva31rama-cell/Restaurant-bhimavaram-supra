@@ -300,7 +300,7 @@ export const MENU_DATA: MenuCategory[] = [
   // ============================================================
   {
     id: "veg-starters",
-    name: "Veg Starters — Chinese",
+    name: "Veg Starters — Chinees",
     columnBreakAfter: 9,
     items: [
       {
@@ -421,7 +421,7 @@ export const MENU_DATA: MenuCategory[] = [
       },
       {
         id: "veg-springrool",
-        name: "Veg Spring Roll",
+        name: "Veg SpringRoll",
         description: "Crispy rolls filled with seasoned vegetables.",
         price: 300,
         isVeg: true,
@@ -501,7 +501,7 @@ export const MENU_DATA: MenuCategory[] = [
     items: [
       {
         id: "panner-tikka",
-        name: "Paneer Tikka",
+        name: "Panner Tikka",
         description:
           "Marinated paneer grilled until lightly charred and aromatic.",
         price: 420,
@@ -510,7 +510,7 @@ export const MENU_DATA: MenuCategory[] = [
       },
       {
         id: "grilled-pineapple",
-        name: "Grilled Pineapple",
+        name: "Grilled PineApple",
         description:
           "Pineapple grilled for a lightly caramelised, warm and juicy bite.",
         price: 380,
@@ -534,7 +534,7 @@ export const MENU_DATA: MenuCategory[] = [
   // ============================================================
   {
     id: "non-veg-starters",
-    name: "Non Veg Starters",
+    name: "Non Veg Starters — Chinees",
     columnBreakAfter: 26,
     items: [
       {
@@ -582,7 +582,7 @@ export const MENU_DATA: MenuCategory[] = [
       },
       {
         id: "chicken-magistick",
-        name: "Chicken Magistick",
+        name: "Chicken MagiStick",
         description:
           "Crispy chicken strips seasoned with bold spices for a savoury bite.",
         price: 400,
@@ -1202,7 +1202,7 @@ export const MENU_DATA: MenuCategory[] = [
         name: "Mix Veg Curry",
         description:
           "Mixed vegetables cooked together in a flavourful, spiced gravy.",
-        price: 350,
+        price: 260,
         isVeg: true,
         isAvailable: true,
       },
@@ -1210,7 +1210,7 @@ export const MENU_DATA: MenuCategory[] = [
         id: "aloo-capsicum",
         name: "Aloo Capsicum",
         description: "Potato and capsicum cooked with aromatic spices.",
-        price: 260,
+        price: 240,
         isVeg: true,
         isAvailable: true,
       },
@@ -1234,7 +1234,7 @@ export const MENU_DATA: MenuCategory[] = [
         id: "palak-panner",
         name: "Palak Panner",
         description: "Paneer cooked in a smooth spinach-based gravy.",
-        price: 240,
+        price: 380,
         isVeg: true,
         isAvailable: true,
       },
@@ -1243,7 +1243,7 @@ export const MENU_DATA: MenuCategory[] = [
         name: "Paneer Sahi Kurma",
         description:
           "Paneer cooked in a rich, creamy and mildly spiced kurma gravy.",
-        price: 380,
+        price: 370,
         isVeg: true,
         isAvailable: true,
       },
@@ -1252,7 +1252,7 @@ export const MENU_DATA: MenuCategory[] = [
         name: "Paneer Ki Koffty",
         description:
           "Soft paneer-based kofta dumplings served in a rich gravy.",
-        price: 370,
+        price: 410,
         isVeg: true,
         isAvailable: true,
       },
@@ -1260,7 +1260,7 @@ export const MENU_DATA: MenuCategory[] = [
         id: "paneer-btr-masala",
         name: "Paneer BTR Masala",
         description: "Paneer cooked in a rich buttery masala gravy.",
-        price: 410,
+        price: 380,
         isVeg: true,
         isAvailable: true,
       },
@@ -1918,7 +1918,7 @@ export const MENU_DATA: MenuCategory[] = [
       },
       {
         id: "mini-chitti-mutyalu-chicken-bir",
-        name: "Mini Chitti Mutyalu Chicken Biryani",
+        name: "Mini Chitti Mutyalu Chicken Bir",
         description:
           "A smaller Chitti Mutyalu rice preparation with seasoned chicken.",
         price: 230,
@@ -1967,7 +1967,7 @@ export const MENU_DATA: MenuCategory[] = [
         name: "Sup Spl VG Biryani",
         description:
           "A signature vegetarian biryani with fragrant rice, vegetables and aromatic spices.",
-        price: 380,
+        price: 360,
         isVeg: true,
         isAvailable: true,
       },
@@ -2528,7 +2528,7 @@ export const MENU_DATA: MenuCategory[] = [
       },
       {
         id: "kurranika-mitta-with-icecream",
-        name: "Kurranika Mitta With Ice Cream",
+        name: "Kurbanika Mitta With Ice Cream",
         description:
           "A sweet traditional-style dessert served with a scoop of ice cream.",
         price: 160,
