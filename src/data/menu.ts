@@ -394,7 +394,7 @@ export const MENU_DATA: MenuCategory[] = [
       },
       {
         id: "chilly-paneer",
-        name: "Chilli Paneer",
+        name: "Chilly Paneer",
         description:
           "Paneer tossed with chilli, peppers and savoury Indo-Chinese seasoning.",
         price: 380,
@@ -403,7 +403,7 @@ export const MENU_DATA: MenuCategory[] = [
       },
       {
         id: "paneer-man-dry",
-        name: "Paneer Manchurian Dry",
+        name: "Paneer Man Dry",
         description:
           "Dry paneer preparation with a savoury, aromatic Indo-Chinese-style seasoning.",
         price: 380,
