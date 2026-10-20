@@ -83,13 +83,13 @@ export const RestaurantHeader: React.FC = () => {
               className="pointer-events-none absolute inset-[3px] rounded-full border border-white/45"
             />
           </div>
-          <div className="min-w-0 max-w-[112px] flex-1 leading-none min-[360px]:max-w-[148px] min-[390px]:max-w-[160px] sm:max-w-[210px]">
+          <div className="min-w-0 max-w-[118px] flex-1 leading-none min-[360px]:max-w-[118px] min-[390px]:max-w-[160px] sm:max-w-[175px]">
             <img
               src={wordmark}
               alt="Suprabhath"
-              className="header-wordmark-image block h-auto w-[clamp(72px,27vw,108px)] max-w-full object-contain object-left min-[360px]:w-[118px] sm:w-[175px] md:w-[195px]"
+              className="header-wordmark-image block h-auto w-full max-w-full object-contain object-left"
             />
-            <div className="mt-0.5 truncate text-[7px] font-semibold leading-3 text-[#8e6d5e] min-[360px]:text-[8px] sm:mt-1 sm:text-[9px]">
+            <div className="mt-0.5 w-full whitespace-nowrap text-center text-[6px] font-semibold leading-3 text-[#8e6d5e] min-[360px]:text-[6.5px] sm:mt-1 sm:text-[8px]">
               {tagline}
             </div>
           </div>
