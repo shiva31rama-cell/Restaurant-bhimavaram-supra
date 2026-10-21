@@ -13,7 +13,7 @@ import { AppErrorBoundary } from "./components/AppErrorBoundary";
 import { RESTAURANT_INFO } from "./config/restaurant";
 import { MENU_DATA } from "./data/menu";
 import type { MenuItemData } from "./data/menu";
-import wordmark from "./assets/suprabhath-wordmark.png";
+import wordmark from "./assets/suprabhath-wordmark.jpeg";
 
 export type MenuFilter = "all" | "veg" | "nonveg";
 export type AppPage = "welcome" | "menu";
@@ -208,7 +208,7 @@ function App() {
                 <div className="mx-auto max-w-5xl px-3 py-3 text-center sm:px-5 sm:py-5">
                   <img
                     src={wordmark}
-                    alt="Suprabhath — The Multi cuisine Food Mansion"
+                    alt=" — The Multi cuisine Food Mansion"
                     className="menu-hero-wordmark mx-auto block h-auto w-[min(92vw,620px)] max-w-full object-contain"
                   />
 
