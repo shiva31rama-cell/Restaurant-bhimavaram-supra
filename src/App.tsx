@@ -155,7 +155,7 @@ function App() {
               <section className="menu-hero">
                 <div className="mx-auto max-w-5xl px-3 py-3 text-center sm:px-5 sm:py-5">
                   <p className="mb-0.5 text-[7px] font-bold uppercase tracking-[.26em] text-[#6b7b5c] sm:text-[9px]">
-                    Suprabhath Multi Cuisine Restaurant
+                    Suprabhath Multi Cuisine Food Mansion
                   </p>
                   <img
                     src={wordmark}
