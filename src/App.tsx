@@ -14,9 +14,12 @@ import { RESTAURANT_INFO } from "./config/restaurant";
 import { MENU_DATA } from "./data/menu";
 import type { MenuItemData } from "./data/menu";
 import wordmark from "./assets/suprabhath-wordmark.png";
+
 export type MenuFilter = "all" | "veg" | "nonveg";
 export type AppPage = "welcome" | "menu";
+
 const PAGE_SESSION_KEY = "suprabhath-current-page";
+
 const getInitialPage = (): AppPage => {
   try {
     return sessionStorage.getItem(PAGE_SESSION_KEY) === "menu"
@@ -26,6 +29,7 @@ const getInitialPage = (): AppPage => {
     return "welcome";
   }
 };
+
 const rememberPage = (page: AppPage) => {
   try {
     sessionStorage.setItem(PAGE_SESSION_KEY, page);
@@ -33,18 +37,25 @@ const rememberPage = (page: AppPage) => {
     /* Storage unavailable; keep the app usable. */
   }
 };
+
 function App() {
   const [page, setPage] = useState<AppPage>(getInitialPage);
   const [searchQuery, setSearchQuery] = useState("");
   const [menuFilter, setMenuFilter] = useState<MenuFilter>("all");
   const [selectedItem, setSelectedItem] = useState<MenuItemData | null>(null);
   const [cartOpen, setCartOpen] = useState(false);
+
   useEffect(() => {
     rememberPage(page);
   }, [page]);
+
   useEffect(() => {
     const root = document.documentElement;
-    root.style.setProperty("--color-primary", RESTAURANT_INFO.theme.primary);
+
+    root.style.setProperty(
+      "--color-primary",
+      RESTAURANT_INFO.theme.primary,
+    );
     root.style.setProperty(
       "--color-primary-hover",
       RESTAURANT_INFO.theme.hover,
@@ -53,26 +64,50 @@ function App() {
       "--color-primary-light",
       RESTAURANT_INFO.theme.light,
     );
-    root.style.setProperty("--color-accent", RESTAURANT_INFO.theme.accent);
-    root.style.setProperty("--menu-bg", RESTAURANT_INFO.theme.pageBackground);
-    root.style.setProperty("--menu-surface", RESTAURANT_INFO.theme.surface);
+    root.style.setProperty(
+      "--color-accent",
+      RESTAURANT_INFO.theme.accent,
+    );
+    root.style.setProperty(
+      "--menu-bg",
+      RESTAURANT_INFO.theme.pageBackground,
+    );
+    root.style.setProperty(
+      "--menu-surface",
+      RESTAURANT_INFO.theme.surface,
+    );
   }, []);
+
   const filteredCategories = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
+
     return MENU_DATA.map((category) => {
       const items = category.items.filter((item) => {
         const searchable =
           `${category.name} ${item.name} ${item.description ?? ""} ${item.badge ?? ""}`.toLowerCase();
-        if (query && !searchable.includes(query)) return false;
-        if (menuFilter === "veg") return item.isVeg;
-        if (menuFilter === "nonveg") return !item.isVeg;
+
+        if (query && !searchable.includes(query)) {
+          return false;
+        }
+
+        if (menuFilter === "veg") {
+          return item.isVeg;
+        }
+
+        if (menuFilter === "nonveg") {
+          return !item.isVeg;
+        }
+
         return true;
       });
+
       return items.length ? { ...category, items } : null;
     }).filter(
-      (category): category is NonNullable<typeof category> => category !== null,
+      (category): category is NonNullable<typeof category> =>
+        category !== null,
     );
   }, [searchQuery, menuFilter]);
+
   const totalVisibleItems = useMemo(
     () =>
       filteredCategories.reduce(
@@ -81,39 +116,51 @@ function App() {
       ),
     [filteredCategories],
   );
-  const hasActiveFilter = searchQuery.trim().length > 0 || menuFilter !== "all";
+
+  const hasActiveFilter =
+    searchQuery.trim().length > 0 || menuFilter !== "all";
+
   const clearFilters = useCallback(() => {
     setSearchQuery("");
     setMenuFilter("all");
+
     window.requestAnimationFrame(() =>
       window.scrollTo({ top: 0, behavior: "smooth" }),
     );
   }, []);
+
   const handleFilterChange = useCallback((filter: MenuFilter) => {
     setMenuFilter(filter);
+
     window.requestAnimationFrame(() =>
       window.scrollTo({ top: 0, behavior: "smooth" }),
     );
   }, []);
+
   const handleItemClick = useCallback(
     (item: MenuItemData) => setSelectedItem(item),
     [],
   );
+
   const handleSpecialItemClick = useCallback(
     (item: MenuItemData) => setSelectedItem(item),
     [],
   );
+
   const handleCloseDetails = useCallback(() => setSelectedItem(null), []);
+
   const openMenu = useCallback(() => {
     setPage("menu");
     rememberPage("menu");
     setSelectedItem(null);
     window.scrollTo({ top: 0, behavior: "auto" });
   }, []);
+
   const refreshCurrentPage = useCallback(() => {
     rememberPage(page);
     window.location.reload();
   }, [page]);
+
   const openWelcome = useCallback(() => {
     setPage("welcome");
     rememberPage("welcome");
@@ -123,11 +170,13 @@ function App() {
     setCartOpen(false);
     window.scrollTo({ top: 0, behavior: "auto" });
   }, []);
+
   return (
     <AppErrorBoundary>
       <CartProvider>
         <div className="min-h-screen w-full max-w-full overflow-x-clip bg-[var(--menu-bg)] text-[var(--menu-text)]">
           {page === "menu" && <RestaurantHeader />}
+
           {page === "welcome" ? (
             <WelcomePage
               restaurant={RESTAURANT_INFO}
@@ -148,26 +197,28 @@ function App() {
                     onClick={openWelcome}
                     className="inline-flex items-center gap-1 rounded-full px-2 py-1 text-[9px] font-bold text-[#665a4d] transition hover:bg-[#f4eee2] hover:text-[var(--color-primary)]"
                   >
-                    <ArrowLeft className="h-3 w-3" /> Restaurant Home
+                    <ArrowLeft className="h-3 w-3" />
+                    Restaurant Home
                   </button>
                 </div>
               </div>
+
+              {/* Brand wordmark with its tagline included in the image */}
               <section className="menu-hero">
                 <div className="mx-auto max-w-5xl px-3 py-3 text-center sm:px-5 sm:py-5">
-                  <p className="mb-0.5 text-[7px] font-bold uppercase tracking-[.26em] text-[#6b7b5c] sm:text-[9px]">
-                    Suprabhath Multi Cuisine Food Mansion
-                  </p>
                   <img
                     src={wordmark}
-                    alt="Suprabhath"
-                    className="menu-hero-wordmark mx-auto mt-1 block h-auto w-[min(82vw,460px)] max-w-full object-contain sm:mt-2 sm:w-[min(82vw,620px)]"
+                    alt="Suprabhath — The Multi cuisine Food Mansion"
+                    className="menu-hero-wordmark mx-auto block h-auto w-[min(92vw,620px)] max-w-full object-contain"
                   />
-                  <p className="mx-auto mt-0.5 max-w-xl text-[9px] leading-4 text-[#766b5e] sm:text-[12px]">
+
+                  <p className="mx-auto mt-2 max-w-xl text-[9px] leading-4 text-[#766b5e] sm:mt-3 sm:text-[12px]">
                     Authentic flavours, generous portions and family-style
                     dining in Bhimavaram.
                   </p>
                 </div>
               </section>
+
               <CategoryNavigation
                 categories={filteredCategories}
                 searchQuery={searchQuery}
@@ -176,6 +227,7 @@ function App() {
                 onFilterChange={handleFilterChange}
                 onRefresh={refreshCurrentPage}
               />
+
               {filteredCategories.length > 0 ? (
                 <div className="animate-menu-enter">
                   {filteredCategories.map((category) => (
@@ -192,12 +244,15 @@ function App() {
                     <p className="text-xs font-bold uppercase tracking-[.16em] text-[#9a8b78]">
                       Menu search
                     </p>
+
                     <h2 className="font-display mt-2 text-2xl font-bold">
                       No dishes found
                     </h2>
+
                     <p className="mt-2 text-sm text-[var(--menu-muted)]">
                       Try another dish name or reset the filters.
                     </p>
+
                     <button
                       type="button"
                       onClick={clearFilters}
@@ -208,6 +263,7 @@ function App() {
                   </div>
                 </section>
               )}
+
               {hasActiveFilter && filteredCategories.length > 0 && (
                 <div className="border-t border-[#e6dccd] px-3 py-3">
                   <div className="mx-auto flex max-w-4xl items-center justify-between rounded-xl border border-[#e6dccd] bg-white px-3 py-2">
@@ -218,6 +274,7 @@ function App() {
                       </strong>{" "}
                       {totalVisibleItems === 1 ? "dish" : "dishes"}
                     </p>
+
                     <button
                       type="button"
                       onClick={clearFilters}
@@ -230,15 +287,26 @@ function App() {
               )}
             </main>
           )}
+
           <Footer logoOverride={RESTAURANT_INFO.logo} />
+
           <CartBar onOpen={() => setCartOpen(true)} />
-          <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />
+
+          <CartDrawer
+            open={cartOpen}
+            onClose={() => setCartOpen(false)}
+          />
+
           {selectedItem && (
-            <MenuItemDetails item={selectedItem} onClose={handleCloseDetails} />
+            <MenuItemDetails
+              item={selectedItem}
+              onClose={handleCloseDetails}
+            />
           )}
         </div>
       </CartProvider>
     </AppErrorBoundary>
   );
 }
+
 export default App;
