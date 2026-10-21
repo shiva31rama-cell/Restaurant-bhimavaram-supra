@@ -1,7 +1,7 @@
 import React from "react";
 import { Clock3, MapPin, Navigation, Phone, Mail } from "lucide-react";
 import { RESTAURANT_INFO } from "../config/restaurant";
-import wordmark from "../assets/suprabhath-wordmark.png";
+import wordmark from "../assets/suprabhath-wordmark.jpeg";
 interface FooterProps {
   logoOverride?: string;
 }
