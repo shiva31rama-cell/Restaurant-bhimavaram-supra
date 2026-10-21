@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { MapPin, Phone } from "lucide-react";
 import { RESTAURANT_INFO } from "../config/restaurant";
-import wordmark from "../assets/suprabhath-wordmark.jpeg";
+import wordmark from "../assets/suprabhath-wordmark.png";
 
 const InstagramIcon: React.FC<{ className?: string }> = ({
   className = "h-4 w-4",
