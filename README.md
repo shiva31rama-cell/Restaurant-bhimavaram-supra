@@ -38,6 +38,7 @@ The browser handles search, Veg/Non-Veg filtering, category navigation, item det
 If you want to understand the complete system before changing anything, read:
 
 - [`docs/BEGINNER-GUIDE.md`](docs/BEGINNER-GUIDE.md) — beginner-friendly guide to files, menu edits, UI/UX, image replacement, Git and Cloudflare
+- [`docs/MENU-CONTENT-AND-IMAGES-GUIDE.md`](docs/MENU-CONTENT-AND-IMAGES-GUIDE.md) — step-by-step guide to updating names, prices, item photos, category photos, signature dishes, adding items, and deploying changes
 - [`docs/SYSTEM-STRUCTURE.md`](docs/SYSTEM-STRUCTURE.md) — complete working structure, data flow, Cloudflare burden, multi-restaurant plan, and current-vs-future status
 - [`docs/PROJECT-NOTES.md`](docs/PROJECT-NOTES.md) — plain-language notes
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — technical architecture
