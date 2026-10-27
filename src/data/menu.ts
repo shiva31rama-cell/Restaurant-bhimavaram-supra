@@ -764,6 +764,7 @@ export const MENU_DATA: MenuCategory[] = [
           "A signature chicken preparation with bold, savoury flavours.",
         price: 420,
         isVeg: false,
+        image: "/images/signature-dishes/unique-chicken.png",
         isAvailable: true,
       },
       {
@@ -790,6 +791,7 @@ export const MENU_DATA: MenuCategory[] = [
           "Crispy chicken tossed in a bold, spicy garlic-chilli style sauce.",
         price: 420,
         isVeg: false,
+        image: "images/signature-dishes/dragon-chicken.png",
         isAvailable: true,
       },
       {
@@ -926,6 +928,7 @@ export const MENU_DATA: MenuCategory[] = [
           "Marinated chicken pieces grilled until lightly charred and aromatic.",
         price: 400,
         isVeg: false,
+        image: "images/signature-dishes/chicken-tikka.png",
         isAvailable: true,
       },
       {
@@ -962,6 +965,7 @@ export const MENU_DATA: MenuCategory[] = [
           "Vanjaram fish marinated with aromatic spices and cooked in the tandoor.",
         priceLabel: "As per size",
         isVeg: false,
+        image: "/images/signature-dishes/tandoori-vanjaram.png",
         isAvailable: true,
       },
       {
@@ -2533,6 +2537,7 @@ export const MENU_DATA: MenuCategory[] = [
           "A sweet traditional-style dessert served with a scoop of ice cream.",
         price: 160,
         isVeg: true,
+        image: "/images/signature-dishes/kurbani-ka-meetha-icecream.png",
         isAvailable: true,
       },
     ],
