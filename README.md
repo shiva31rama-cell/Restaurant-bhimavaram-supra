@@ -208,3 +208,6 @@ Replace `<the-files-you-changed>` with the exact changed paths; do not type the 
 - Do not commit passwords, API keys, or other secrets.
 - The current menu is static, so changes require a new build/deployment. This is not a live admin panel.
 
+## Interview walkthrough
+
+For the customer journey, data model, deployment flow, architecture choices and interview questions, see [docs/INTERVIEW_GUIDE.md](docs/INTERVIEW_GUIDE.md).
