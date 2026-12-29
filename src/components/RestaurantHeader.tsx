@@ -66,21 +66,15 @@ export const RestaurantHeader: React.FC = () => {
           aria-label={`${name} home`}
         >
           <div
-            className={`relative h-9 w-9 shrink-0 rounded-full bg-white p-[2px] ring-1 ring-[#eadfd7] shadow-[0_3px_7px_rgba(91,45,27,.20),inset_0_1px_2px_rgba(255,255,255,.95)] sm:h-10 sm:w-10 ${entered ? "motion-safe:animate-brand-logo-in" : "opacity-0"}`}
+            className={`relative h-9 w-9 shrink-0 overflow-hidden rounded-full bg-transparent sm:h-10 sm:w-10 ${entered ? "motion-safe:animate-brand-logo-in" : "opacity-0"}`}
           >
-            <div className="h-full w-full overflow-hidden rounded-full bg-[#fff7d0] shadow-[inset_0_1px_3px_rgba(91,45,27,.16)]">
-              <img
-                src={logo}
-                onError={handleLogoError}
-                alt={`${name} restaurant logo`}
-                className="h-full w-full rounded-full object-cover"
-                width={40}
-                height={40}
-              />
-            </div>
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-[3px] rounded-full border border-white/45"
+            <img
+              src={logo}
+              onError={handleLogoError}
+              alt={`${name} restaurant logo`}
+              className="h-full w-full scale-[1.85] rounded-full object-cover"
+              width={40}
+              height={40}
             />
           </div>
           <div className="min-w-0 max-w-[118px] flex-1 leading-none min-[360px]:max-w-[118px] min-[390px]:max-w-[160px] sm:max-w-[175px]">
