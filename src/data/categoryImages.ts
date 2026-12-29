@@ -8,9 +8,7 @@ import iceCreams from "../assets/categories/Screenshot 2026-09-05 111340.png";
 import mainCourseNonVeg from "../assets/categories/Screenshot 2026-09-05 111414.png";
 import mainCourseVeg from "../assets/categories/Screenshot 2026-09-05 111513.png";
 import mocktails from "../assets/categories/Screenshot 2026-09-05 111548.png";
-import nonVegSoups from "../assets/categories/Screenshot 2026-09-05 111628.png";
 import nonVegStartersTandoori from "../assets/categories/Screenshot 2026-09-05 111931.png";
-import nonVegStarters from "../assets/categories/Screenshot 2026-09-05 112015.png";
 import noodlesNonVeg from "../assets/categories/Screenshot 2026-09-05 112050.png";
 import noodlesVeg from "../assets/categories/Screenshot 2026-09-05 112133.png";
 import riceVarietiesNonVeg from "../assets/categories/Screenshot 2026-09-05 112244.png";
@@ -19,6 +17,11 @@ import salads from "../assets/categories/Screenshot 2026-09-05 112510.png";
 import vegSoups from "../assets/categories/Screenshot 2026-09-05 112536.png";
 import vegStartersTandoori from "../assets/categories/Screenshot 2026-09-05 112637.png";
 import vegStarters from "../assets/categories/Screenshot 2026-09-05 112705.png";
+
+// Reuse existing signature-dish photos as the representative category thumbnails.
+// These files remain in public/images/signature-dishes; no duplicate copies are needed.
+const nonVegSoups = "/images/signature-dishes/Chicken%20Lemon%20Coriander%20Soup.png";
+const nonVegStarters = "/images/signature-dishes/unique-chicken.png";
 
 const categoryImages: Array<[string[], string]> = [
   [["breads"], breads],
