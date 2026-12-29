@@ -51,6 +51,8 @@ export const RESTAURANT_INFO: RestaurantConfig = {
   currencyCode: "INR",
   openingHours: "Monday – Sunday: 11:00 AM – 11:00 PM",
   specialItemIds: [
+    "chicken-hot-sour-soup",
+    "chi-lemon-coriender-soup",
     "tandoori-vanjaram",
     "chicken-tikka",
     "unique-chicken",
