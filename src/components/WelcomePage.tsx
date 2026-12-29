@@ -76,18 +76,16 @@ export const WelcomePage: React.FC<Props> = ({
         </div>
         <div className="mx-auto w-full max-w-5xl px-3 pb-5 pt-16 text-center sm:px-5 sm:pb-8 sm:pt-20">
           <div className="relative mx-auto flex h-[160px] w-full max-w-[565px] items-center justify-center bg-transparent sm:h-[210px] md:h-[245px]">
-            <div className="relative grid h-[142px] w-[142px] place-items-center rounded-full border-[5px] border-white bg-transparent p-1 shadow-[0_14px_38px_rgba(61,24,12,.14)] sm:h-[190px] sm:w-[190px] md:h-[220px] md:w-[220px]">
-              <div className="h-full w-full overflow-hidden rounded-full bg-transparent ring-1 ring-[#e9d9c8]/70">
-                <img
-                  src={restaurant.logo}
-                  onError={handleSpecialLogoError}
-                  alt={`${restaurant.name} restaurant logo`}
-                  width="260"
-                  height="260"
-                  className="h-full w-full rounded-full object-cover"
-                  decoding="async"
-                />
-              </div>
+            <div className="relative h-[142px] w-[142px] overflow-hidden rounded-full bg-transparent sm:h-[190px] sm:w-[190px] md:h-[220px] md:w-[220px]">
+              <img
+                src={restaurant.logo}
+                onError={handleSpecialLogoError}
+                alt={`${restaurant.name} restaurant logo`}
+                width="260"
+                height="260"
+                className="h-full w-full scale-[1.85] rounded-full object-cover"
+                decoding="async"
+              />
             </div>
           </div>
           <div className="mt-2 px-1 sm:mt-3">
