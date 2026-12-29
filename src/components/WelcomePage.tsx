@@ -143,7 +143,7 @@ export const WelcomePage: React.FC<Props> = ({
                     decoding="async"
                     width="640"
                     height="480"
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                    className={`h-full w-full transition duration-500 ${item.id === "unique-chicken" || item.id === "dragon-chicken" ? "object-contain p-2" : "object-cover group-hover:scale-[1.03]"}`}
                   />
                 </div>
                 <div className="p-2.5 sm:p-3.5">
