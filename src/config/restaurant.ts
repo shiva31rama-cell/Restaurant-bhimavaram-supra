@@ -1,5 +1,3 @@
-import logoAsset from "../assets/logo/suprabhath-logo.png";
-
 export interface RestaurantTheme {
   primary: string;
   hover: string;
@@ -30,9 +28,9 @@ export interface RestaurantConfig {
 
 export const RESTAURANT_INFO: RestaurantConfig = {
   name: "SUPRABHATH",
-  logo: logoAsset,
+  logo: "/suprabhath-mark.svg",
   // Production welcome-page brand lockup. Keep this filename for the supplied full logo asset.
-  specialLogo: "/suprabhath-special-logo.png",
+  specialLogo: "/suprabhath-mark.svg",
   tagline: "", // I remove the The Multi Cuisine Food Mansion  here
   description:
     "Explore authentic and delicious multi-cuisine food in Bhimavaram.",

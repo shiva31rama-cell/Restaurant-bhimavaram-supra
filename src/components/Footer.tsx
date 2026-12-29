@@ -28,19 +28,17 @@ export const Footer: React.FC<FooterProps> = ({ logoOverride }) => {
   return (
     <footer id="contact" className="border-t border-[#eadfd7] bg-white">
       <section className="border-y border-[#eadfd7] bg-[#fffaf7] px-5 py-6 text-center sm:py-8">
-        <div className="mx-auto h-32 w-32 rounded-full bg-white p-[3px] ring-1 ring-[#eadfd7] shadow-[0_5px_12px_rgba(91,45,27,.20),inset_0_1px_3px_rgba(255,255,255,.95)] sm:h-36 sm:w-36">
-          <div className="h-full w-full overflow-hidden rounded-full bg-[#fff7d0] shadow-[inset_0_2px_5px_rgba(91,45,27,.16)]">
-            <img
+        <div className="mx-auto h-32 w-32 sm:h-36 sm:w-36">
+          <img
               src={footerLogo}
               onError={handleLogoError}
               alt={`${name} restaurant logo`}
               width={144}
               height={144}
-              className="h-full w-full rounded-full object-cover"
+              className="block h-full w-full object-contain"
               loading="lazy"
               decoding="async"
             />
-          </div>
         </div>
         <p className="mt-3 text-[10px] font-bold uppercase tracking-[.22em] text-[#bd3024]">
           Suprabhath Multi Cuisine Restaurant
@@ -106,19 +104,17 @@ export const Footer: React.FC<FooterProps> = ({ logoOverride }) => {
       <div className="mx-auto max-w-4xl px-5 py-8 sm:px-6 sm:py-9">
         <div id="about" className="grid min-w-0 gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <div className="min-w-0">
-            <div className="h-20 w-20 rounded-full bg-white p-[2px] ring-1 ring-[#eadfd7] shadow-[0_3px_8px_rgba(91,45,27,.18),inset_0_1px_2px_rgba(255,255,255,.95)] sm:h-24 sm:w-24">
-              <div className="h-full w-full overflow-hidden rounded-full bg-[#fff7d0]">
+            <div className="h-20 w-20 sm:h-24 sm:w-24">
                 <img
                   src={footerLogo}
                   onError={handleLogoError}
                   alt={`${name} logo`}
                   width={96}
                   height={96}
-                  className="h-full w-full rounded-full object-cover"
+                  className="block h-full w-full object-contain"
                   loading="lazy"
                   decoding="async"
                 />
-              </div>
             </div>
             <img
               src={wordmark}
