@@ -51,7 +51,7 @@ export const RestaurantHeader: React.FC = () => {
   const handleLogoError = (event: React.SyntheticEvent<HTMLImageElement>) => {
     const image = event.currentTarget;
     image.onerror = null;
-    image.src = "/suprabhath-mark.png";
+    image.src = "/suprabhath-mark.svg";
   };
 
   return (
