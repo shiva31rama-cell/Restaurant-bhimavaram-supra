@@ -793,7 +793,7 @@ export const MENU_DATA: MenuCategory[] = [
           "Crispy chicken tossed in a bold, spicy garlic-chilli style sauce.",
         price: 420,
         isVeg: false,
-        image: "/images/signature-dishes/dragon-chicken.png?v=2",
+        image: "/images/signature-dishes/dragon-chicken.webp?v=3",
         isAvailable: true,
       },
       {
