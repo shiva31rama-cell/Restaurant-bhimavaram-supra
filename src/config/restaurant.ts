@@ -28,9 +28,9 @@ export interface RestaurantConfig {
 
 export const RESTAURANT_INFO: RestaurantConfig = {
   name: "SUPRABHATH",
-  logo: "/suprabhath-mark.png",
+  logo: "/suprabhath-mark.svg",
   // Production welcome-page brand lockup. Keep this filename for the supplied full logo asset.
-  specialLogo: "/suprabhath-mark.png",
+  specialLogo: "/suprabhath-mark.svg",
   tagline: "", // I remove the The Multi Cuisine Food Mansion  here
   description:
     "Explore authentic and delicious multi-cuisine food in Bhimavaram.",
