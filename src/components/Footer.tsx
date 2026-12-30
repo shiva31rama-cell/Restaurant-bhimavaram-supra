@@ -1,6 +1,7 @@
 import React from "react";
 import { Clock3, MapPin, Navigation, Phone, Mail } from "lucide-react";
 import { RESTAURANT_INFO } from "../config/restaurant";
+import wordmark from "../assets/suprabhath-wordmark.png";
 interface FooterProps {
   logoOverride?: string;
 }
@@ -38,6 +39,14 @@ export const Footer: React.FC<FooterProps> = ({ logoOverride }) => {
               decoding="async"
             />
         </div>
+        <img
+          src={wordmark}
+          alt="Suprabhath"
+          width={420}
+          className="mx-auto mt-3 block h-auto w-[min(72vw,290px)] max-h-14 object-contain sm:w-[min(64vw,340px)] sm:max-h-16"
+          loading="lazy"
+          decoding="async"
+        />
         <p className="mt-3 text-[10px] font-bold uppercase tracking-[.22em] text-[#bd3024]">
           Suprabhath Multi Cuisine Restaurant
         </p>
@@ -102,9 +111,14 @@ export const Footer: React.FC<FooterProps> = ({ logoOverride }) => {
       <div className="mx-auto max-w-4xl px-5 py-8 sm:px-6 sm:py-9">
         <div id="about" className="grid min-w-0 gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <div className="min-w-0">
-            <p className="font-display text-lg font-bold tracking-[.12em] text-[#bd3024]">
-              SUPRABHATH
-            </p>
+            <img
+              src={wordmark}
+              alt="Suprabhath"
+              width={230}
+              className="suprabhath-wordmark-image block h-auto w-[min(190px,100%)] max-w-full object-contain object-left sm:w-[230px]"
+              loading="lazy"
+              decoding="async"
+            />
             <p className="mt-2 text-xs leading-5 text-[#84675a]">
               Authentic flavours, generous portions and a warm family
               dining experience.

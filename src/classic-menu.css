@@ -17,6 +17,22 @@
   color: var(--classic-ink);
   border-top: 1px solid var(--classic-line);
 }
+.classic-menu-section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: url("/suprabhath-symbol.png");
+  background-repeat: no-repeat;
+  background-position: right 22px center;
+  background-size: min(42vw, 280px);
+  opacity: 0.045;
+  pointer-events: none;
+}
+.classic-menu-section-inner {
+  position: relative;
+  z-index: 1;
+}
 .classic-menu-section + .classic-menu-section {
   border-top: 6px solid #fff;
 }
@@ -255,6 +271,11 @@
 }
 
 @media (max-width: 639px) {
+  .classic-menu-section::after {
+    background-position: right 10px center;
+    background-size: min(48vw, 190px);
+    opacity: 0.035;
+  }
   .classic-menu-section-inner {
     padding: 12px 9px 14px;
   }

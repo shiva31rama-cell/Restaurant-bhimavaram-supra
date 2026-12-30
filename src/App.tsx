@@ -11,6 +11,7 @@ import { MenuItemDetails } from "./components/MenuItemDetails";
 import { CartProvider } from "./context/CartContext";
 import { AppErrorBoundary } from "./components/AppErrorBoundary";
 import { RESTAURANT_INFO } from "./config/restaurant";
+import wordmark from "./assets/suprabhath-wordmark.png";
 import { MENU_DATA } from "./data/menu";
 import type { MenuItemData } from "./data/menu";
 
@@ -202,7 +203,7 @@ function App() {
                 </div>
               </div>
 
-              {/* Standalone brand emblem; restaurant name remains separate text. */}
+              {/* Suprabhath emblem and original wordmark form one clear brand lockup. */}
               <section className="menu-hero">
                 <div className="mx-auto flex max-w-5xl flex-col items-center px-3 py-3 text-center sm:px-5 sm:py-5">
                   <img
@@ -213,9 +214,13 @@ function App() {
                     className="brand-symbol-image h-20 w-20 object-contain sm:h-24 sm:w-24"
                     decoding="async"
                   />
-                  <p className="mt-1 text-[11px] font-extrabold tracking-[.2em] text-[#bd3024] sm:text-xs">
-                    SUPRABHATH
-                  </p>
+                  <img
+                    src={wordmark}
+                    alt="Suprabhath"
+                    width={420}
+                    className="menu-hero-wordmark mt-1 block h-auto w-[min(78vw,320px)] max-h-14 object-contain sm:w-[min(70vw,380px)] sm:max-h-16"
+                    decoding="async"
+                  />
                   <p className="mx-auto mt-2 max-w-xl text-[9px] leading-4 text-[#766b5e] sm:mt-3 sm:text-[12px]">
                     Authentic flavours, generous portions and family-style
                     dining in Bhimavaram.
