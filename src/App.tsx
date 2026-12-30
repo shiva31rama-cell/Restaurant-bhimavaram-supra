@@ -209,7 +209,7 @@ function App() {
                   <img
                     src={wordmark}
                     alt=" — The Multi cuisine Food Mansion"
-                    className="menu-hero-wordmark mx-auto block h-auto w-[min(92vw,620px)] max-w-full object-contain"
+                    className="menu-hero-wordmark mx-auto block h-auto w-[min(86vw,420px)] max-w-full object-contain"
                   />
 
                   <p className="mx-auto mt-2 max-w-xl text-[9px] leading-4 text-[#766b5e] sm:mt-3 sm:text-[12px]">
