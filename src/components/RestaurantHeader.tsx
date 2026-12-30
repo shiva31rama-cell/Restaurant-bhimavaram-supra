@@ -50,7 +50,7 @@ export const RestaurantHeader: React.FC = () => {
   const handleLogoError = (event: React.SyntheticEvent<HTMLImageElement>) => {
     const image = event.currentTarget;
     image.onerror = null;
-    image.src = "/suprabhath-symbol.png";
+    image.src = "/suprabhath-symbol.png?v=20261230";
   };
 
   return (
@@ -65,13 +65,13 @@ export const RestaurantHeader: React.FC = () => {
           aria-label={`${name} home`}
         >
           <div
-            className={`relative h-9 w-9 shrink-0 sm:h-10 sm:w-10 ${entered ? "motion-safe:animate-brand-logo-in" : "opacity-0"}`}
+            className="relative flex h-11 w-11 shrink-0 items-center justify-center sm:h-12 sm:w-12"
           >
             <img
               src={logo}
               onError={handleLogoError}
               alt={`${name} restaurant logo`}
-              className="block h-full w-full object-contain"
+              className="brand-symbol-image block h-full w-full object-contain"
               width={40}
               height={40}
             />
