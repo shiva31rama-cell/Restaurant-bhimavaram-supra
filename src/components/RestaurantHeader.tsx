@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { MapPin, Phone } from "lucide-react";
 import { RESTAURANT_INFO } from "../config/restaurant";
-import wordmark from "../assets/suprabhath-wordmark.png";
 
 const InstagramIcon: React.FC<{ className?: string }> = ({
   className = "h-4 w-4",
@@ -51,7 +50,7 @@ export const RestaurantHeader: React.FC = () => {
   const handleLogoError = (event: React.SyntheticEvent<HTMLImageElement>) => {
     const image = event.currentTarget;
     image.onerror = null;
-    image.src = "/suprabhath-mark.png";
+    image.src = "/suprabhath-symbol.png";
   };
 
   return (
@@ -77,15 +76,15 @@ export const RestaurantHeader: React.FC = () => {
               height={40}
             />
           </div>
-          <div className="min-w-0 max-w-[118px] flex-1 leading-none min-[360px]:max-w-[118px] min-[390px]:max-w-[160px] sm:max-w-[175px]">
-            <img
-              src={wordmark}
-              alt="Suprabhath"
-              className="header-wordmark-image block h-auto w-full max-w-full object-contain object-left"
-            />
-            <div className="mt-0.5 w-full whitespace-nowrap text-center text-[6px] font-semibold leading-3 text-[#8e6d5e] min-[360px]:text-[6.5px] sm:mt-1 sm:text-[8px]">
-              {tagline}
-            </div>
+          <div className="min-w-0 flex-1 leading-tight">
+            <span className="block truncate text-[11px] font-extrabold tracking-[.12em] text-[#bd3024] min-[360px]:text-xs sm:text-sm">
+              SUPRABHATH
+            </span>
+            {tagline && (
+              <span className="mt-0.5 block truncate text-[7px] font-medium text-[#8e6d5e] sm:text-[9px]">
+                {tagline}
+              </span>
+            )}
           </div>
         </a>
         <nav
