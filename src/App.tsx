@@ -210,7 +210,7 @@ function App() {
                     alt="Suprabhath flame emblem"
                     width="112"
                     height="112"
-                    className="menu-hero-symbol h-16 w-16 object-contain sm:h-20 sm:w-20"
+                    className="brand-symbol-image h-20 w-20 object-contain sm:h-24 sm:w-24"
                     decoding="async"
                   />
                   <p className="mt-1 text-[11px] font-extrabold tracking-[.2em] text-[#bd3024] sm:text-xs">
