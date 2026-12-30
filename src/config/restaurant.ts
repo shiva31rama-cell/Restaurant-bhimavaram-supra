@@ -1,3 +1,5 @@
+import brandSymbol from "../assets/suprabhath-symbol.png";
+
 export interface RestaurantTheme {
   primary: string;
   hover: string;
@@ -28,9 +30,9 @@ export interface RestaurantConfig {
 
 export const RESTAURANT_INFO: RestaurantConfig = {
   name: "SUPRABHATH",
-  logo: "/suprabhath-symbol.png",
-  // Production welcome-page brand lockup. Keep this filename for the supplied full logo asset.
-  specialLogo: "/suprabhath-symbol.png",
+  logo: brandSymbol,
+  // The standalone flame emblem is bundled by Vite for a stable production asset URL.
+  specialLogo: brandSymbol,
   tagline: "", // I remove the The Multi Cuisine Food Mansion  here
   description:
     "Explore authentic and delicious multi-cuisine food in Bhimavaram.",
