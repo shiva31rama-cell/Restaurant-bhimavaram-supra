@@ -13,7 +13,6 @@ import { AppErrorBoundary } from "./components/AppErrorBoundary";
 import { RESTAURANT_INFO } from "./config/restaurant";
 import { MENU_DATA } from "./data/menu";
 import type { MenuItemData } from "./data/menu";
-import wordmark from "./assets/suprabhath-wordmark.png";
 
 export type MenuFilter = "all" | "veg" | "nonveg";
 export type AppPage = "welcome" | "menu";
@@ -203,15 +202,20 @@ function App() {
                 </div>
               </div>
 
-              {/* Brand wordmark with its tagline included in the image */}
+              {/* Standalone brand emblem; restaurant name remains separate text. */}
               <section className="menu-hero">
-                <div className="mx-auto max-w-5xl px-3 py-3 text-center sm:px-5 sm:py-5">
+                <div className="mx-auto flex max-w-5xl flex-col items-center px-3 py-3 text-center sm:px-5 sm:py-5">
                   <img
-                    src={wordmark}
-                    alt=" — The Multi cuisine Food Mansion"
-                    className="menu-hero-wordmark mx-auto block h-auto w-[min(86vw,420px)] max-w-full object-contain"
+                    src={RESTAURANT_INFO.logo}
+                    alt="Suprabhath flame emblem"
+                    width="112"
+                    height="112"
+                    className="menu-hero-symbol h-16 w-16 object-contain sm:h-20 sm:w-20"
+                    decoding="async"
                   />
-
+                  <p className="mt-1 text-[11px] font-extrabold tracking-[.2em] text-[#bd3024] sm:text-xs">
+                    SUPRABHATH
+                  </p>
                   <p className="mx-auto mt-2 max-w-xl text-[9px] leading-4 text-[#766b5e] sm:mt-3 sm:text-[12px]">
                     Authentic flavours, generous portions and family-style
                     dining in Bhimavaram.
