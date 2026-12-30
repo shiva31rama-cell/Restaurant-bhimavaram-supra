@@ -40,13 +40,6 @@ export const WelcomePage: React.FC<Props> = ({
     }
     return entries;
   }, [categories, restaurant.specialItemIds]);
-  const handleSpecialLogoError = (
-    event: React.SyntheticEvent<HTMLImageElement>,
-  ) => {
-    const image = event.currentTarget;
-    image.onerror = null;
-    image.src = restaurant.logo;
-  };
   const heroImage = categories.length
     ? getCategoryImage(categories[0].name)
     : undefined;
