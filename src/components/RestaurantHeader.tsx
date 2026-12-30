@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { MapPin, Phone } from "lucide-react";
 import { RESTAURANT_INFO } from "../config/restaurant";
 
@@ -42,11 +42,6 @@ export const RestaurantHeader: React.FC = () => {
     facebookUrl,
     logo,
   } = RESTAURANT_INFO;
-  const [entered, setEntered] = useState(false);
-  useEffect(() => {
-    const timer = window.setTimeout(() => setEntered(true), 20);
-    return () => window.clearTimeout(timer);
-  }, []);
   const handleLogoError = (event: React.SyntheticEvent<HTMLImageElement>) => {
     const image = event.currentTarget;
     image.onerror = null;
