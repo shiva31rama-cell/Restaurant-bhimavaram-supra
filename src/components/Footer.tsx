@@ -22,7 +22,7 @@ export const Footer: React.FC<FooterProps> = ({ logoOverride }) => {
   const handleLogoError = (event: React.SyntheticEvent<HTMLImageElement>) => {
     const image = event.currentTarget;
     image.onerror = null;
-    image.src = logo;
+    image.src = "/suprabhath-symbol.png?v=20261230";
   };
   return (
     <footer id="contact" className="border-t border-[#eadfd7] bg-white">
@@ -34,7 +34,7 @@ export const Footer: React.FC<FooterProps> = ({ logoOverride }) => {
               alt={`${name} restaurant logo`}
               width={144}
               height={144}
-              className="block h-full w-full object-contain"
+              className="brand-symbol-image block h-full w-full object-contain"
               loading="lazy"
               decoding="async"
             />
