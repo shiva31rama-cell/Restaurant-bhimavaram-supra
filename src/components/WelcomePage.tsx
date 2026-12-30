@@ -75,31 +75,22 @@ export const WelcomePage: React.FC<Props> = ({
           </div>
         </div>
         <div className="mx-auto w-full max-w-5xl px-3 pb-5 pt-16 text-center sm:px-5 sm:pb-8 sm:pt-20">
-          <div className="relative mx-auto flex h-[160px] w-full max-w-[565px] items-center justify-center bg-transparent sm:h-[210px] md:h-[245px]">
-            <div className="relative h-[148px] w-[148px] bg-transparent sm:h-[190px] sm:w-[190px] md:h-[220px] md:w-[220px]">
-              <img
-                src={restaurant.logo}
-                onError={handleSpecialLogoError}
-                alt={`${restaurant.name} restaurant logo`}
-                width="260"
-                height="260"
-                className="block h-full w-full object-contain"
-                decoding="async"
-              />
-            </div>
-          </div>
-          <div className="mt-2 px-1 sm:mt-3">
+          <div className="mx-auto flex w-full max-w-[390px] items-center justify-center px-3">
             <img
               src={wordmarkAsset}
-              alt="Suprabhath Multi Cuisine Restaurant"
+              alt="Suprabhath — The Multi cuisine Food Mansion"
               width="420"
-              className="mx-auto mb-1 block h-auto w-[min(78vw,320px)] max-h-16 object-contain sm:w-[min(70vw,380px)] sm:max-h-20"
+              height="116"
+              className="welcome-brand-wordmark block h-auto w-full max-w-[360px] object-contain"
               decoding="async"
+              fetchPriority="high"
             />
-            <h1 className="mt-1 font-display text-[28px] font-bold leading-tight text-[#263b2c] sm:text-4xl">
+          </div>
+          <div className="mt-5 px-1 sm:mt-6">
+            <h1 className="font-display text-[28px] font-bold leading-[1.15] text-[#263b2c] sm:text-4xl">
               Good Food, Happy Moments
             </h1>
-            <p className="mx-auto mt-1 max-w-md text-[9px] leading-5 text-[#766b5e] sm:text-xs">
+            <p className="mx-auto mt-2 max-w-md text-[10px] leading-5 text-[#766b5e] sm:text-xs">
               Authentic flavours, generous portions and family-style dining in
               Bhimavaram.
             </p>
