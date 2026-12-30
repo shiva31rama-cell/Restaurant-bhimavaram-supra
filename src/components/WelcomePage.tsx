@@ -3,7 +3,6 @@ import { ArrowRight, MapPin, Phone, RefreshCw, Sparkles } from "lucide-react";
 import type { MenuCategory, MenuItemData } from "../data/menu";
 import type { RestaurantConfig } from "../config/restaurant";
 import { getCategoryImage } from "../data/categoryImages";
-import wordmarkAsset from "../assets/suprabhath-wordmark.png";
 
 interface Props {
   restaurant: RestaurantConfig;
@@ -68,13 +67,13 @@ export const WelcomePage: React.FC<Props> = ({
           </div>
         </div>
         <div className="mx-auto w-full max-w-5xl px-3 pb-5 pt-16 text-center sm:px-5 sm:pb-8 sm:pt-20">
-          <div className="mx-auto flex w-full max-w-[390px] items-center justify-center px-3">
+          <div className="mx-auto flex w-full items-center justify-center px-3">
             <img
-              src={wordmarkAsset}
-              alt="Suprabhath — The Multi cuisine Food Mansion"
-              width="420"
-              height="116"
-              className="welcome-brand-wordmark block h-auto w-full max-w-[360px] object-contain"
+              src={restaurant.logo}
+              alt="Suprabhath flame emblem"
+              width="160"
+              height="160"
+              className="welcome-brand-symbol block h-24 w-24 shrink-0 object-contain sm:h-28 sm:w-28"
               decoding="async"
               fetchPriority="high"
             />
