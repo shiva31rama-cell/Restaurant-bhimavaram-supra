@@ -7,7 +7,6 @@ interface FooterProps {
 export const Footer: React.FC<FooterProps> = ({ logoOverride }) => {
   const {
     name,
-    tagline,
     logo,
     address,
     phone,
