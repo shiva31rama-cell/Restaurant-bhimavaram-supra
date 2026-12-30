@@ -73,7 +73,7 @@ export const WelcomePage: React.FC<Props> = ({
               alt="Suprabhath flame emblem"
               width="160"
               height="160"
-              className="welcome-brand-symbol block h-24 w-24 shrink-0 object-contain sm:h-28 sm:w-28"
+              className="brand-symbol-image block h-28 w-28 shrink-0 object-contain sm:h-32 sm:w-32"
               decoding="async"
               fetchPriority="high"
             />
